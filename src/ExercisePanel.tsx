@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from './language-context'
 import { pick } from './lib/language'
 import type { Lesson } from './lib/lesson'
@@ -27,6 +27,13 @@ export function ExercisePanel({ exercise, solved, onSolved }: ExercisePanelProps
   const [answer, setAnswer] = useState('')
   const [hintsUsed, setHintsUsed] = useState(0)
   const [result, setResult] = useState<'none' | 'correct' | 'wrong'>('none')
+  const statusRef = useRef<HTMLParagraphElement>(null)
+
+  // A right answer removes the Check button, which had keyboard focus.
+  // Move focus to the message so keyboard and screen-reader users are not dropped to the top of the page.
+  useEffect(() => {
+    if (result === 'correct') statusRef.current?.focus()
+  }, [result])
 
   // Reported in the click and not in an effect, so switching steps never reports twice.
   function checkAnswer() {
@@ -124,6 +131,8 @@ export function ExercisePanel({ exercise, solved, onSolved }: ExercisePanelProps
 
       {result !== 'none' && (
         <p
+          ref={statusRef}
+          tabIndex={-1}
           role="status"
           className={
             'mt-4 font-semibold ' + (result === 'correct' ? 'text-success' : 'text-review')
