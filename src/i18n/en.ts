@@ -43,6 +43,7 @@ export const en = {
   nodeChoosingWithTernary: 'Choosing with ? :',
   nodeCeilingWithMathMin: 'A ceiling with Math.min',
   nodeBestWithMathMax: 'Keeping the best with Math.max',
+  nodeCheckingListWithSome: 'Checking a list with .some',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

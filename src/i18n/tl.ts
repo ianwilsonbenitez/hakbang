@@ -45,6 +45,7 @@ export const tl: typeof en = {
   nodeChoosingWithTernary: 'Pagpili gamit ang ? :',
   nodeCeilingWithMathMin: 'Ceiling gamit ang Math.min',
   nodeBestWithMathMax: 'Pag-keep ng best gamit ang Math.max',
+  nodeCheckingListWithSome: 'Pag-check ng list gamit ang .some',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

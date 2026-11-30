@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Vertical flow diagram from top to bottom: two inputs (acceptedAnswers = [&quot;oo&quot;, &quot;yes&quot;] and answer = &quot;yes&quot;) go into the function box isAcceptedAnswer(acceptedAnswers, answer), where .some checks each item in the list—&quot;oo&quot; is no match, &quot;yes&quot; matches—and returns true.">
+  <title>Vertical flow diagram from top to bottom: two inputs (acceptedAnswers = ["oo", "yes"] and answer = "yes") go into the function box isAcceptedAnswer(acceptedAnswers, answer), where .some checks each item in the list—"oo" is no match, "yes" matches—and returns true.</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Box 1: Inputs -->
+    <rect x="24" y="16" width="312" height="82" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="42" text-anchor="middle" font-size="16" font-weight="600">1. List and answer in ( )</text>
+    <text x="180" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.85">acceptedAnswers = ["oo", "yes"]</text>
+    <text x="180" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.85">answer = "yes"</text>
+
+    <!-- Arrow 1: Inputs -> Function -->
+    <line x1="180" y1="104" x2="180" y2="142" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="174,135 180,143 186,135" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="196" y="128" text-anchor="start" font-size="14" opacity="0.82">go into ( )</text>
+
+    <!-- Box 2: Function box -->
+    <rect x="24" y="150" width="312" height="118" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="2" />
+    <text x="180" y="178" text-anchor="middle" font-size="16" font-weight="600">2. Function: isAcceptedAnswer</text>
+    <text x="180" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">acceptedAnswers.some(...)</text>
+    <text x="180" y="226" text-anchor="middle" font-size="13" opacity="0.85">item 1: "oo" matches "yes"? false</text>
+    <text x="180" y="250" text-anchor="middle" font-size="13" font-weight="600">item 2: "yes" matches "yes"? true</text>
+
+    <!-- Arrow 2: Function -> Output -->
+    <line x1="180" y1="274" x2="180" y2="310" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="174,303 180,311 186,303" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="196" y="295" text-anchor="start" font-size="14" opacity="0.82">at least one match</text>
+
+    <!-- Box 3: Output -->
+    <rect x="24" y="318" width="312" height="68" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="346" text-anchor="middle" font-size="16" font-weight="600">3. True or false out</text>
+    <text x="180" y="370" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">true</text>
+  </g>
+</svg>

@@ -60,6 +60,12 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeBestWithMathMax',
     lessonId: 'unit-05-markcheckscore',
   },
+  {
+    id: 'checking-a-list-with-some',
+    column: 'javascript',
+    titleKey: 'nodeCheckingListWithSome',
+    lessonId: 'unit-06-isacceptedanswer',
+  },
   { id: 'decisions-in-code', column: 'javascript', titleKey: 'nodeDecisionsInCode', lessonId: null },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
 ]

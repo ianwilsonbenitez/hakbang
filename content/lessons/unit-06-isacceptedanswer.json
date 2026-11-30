@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-06-isacceptedanswer",
+  "unit": 6,
+  "title": {
+    "en": "Checking a list with .some",
+    "tl": "Pag-check sa list gamit ang .some"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-06-isacceptedanswer.svg",
+    "alt": {
+      "en": "Vertical flow diagram from top to bottom: two inputs (acceptedAnswers = [\"oo\", \"yes\"] and answer = \"yes\") go into the function box isAcceptedAnswer(acceptedAnswers, answer), where .some checks each item in the list—\"oo\" is no match, \"yes\" matches—and returns true.",
+      "tl": "Patayong diagram mula taas pababa: papasok ang dalawang input (acceptedAnswers = [\"oo\", \"yes\"] at answer = \"yes\") sa function box na isAcceptedAnswer(acceptedAnswers, answer), kung saan chine-check ng .some ang bawat item sa list—hindi tugma ang \"oo\", tugma ang \"yes\"—at nagre-return ng true."
+    }
+  },
+  "explain": [
+    {
+      "en": "Many exercises in Hakbang accept more than one right answer. When you tap \"Check answer\", Hakbang runs a real function named isAcceptedAnswer (from src/lib/exercise.ts). Here we look at a simplified version—the real function in exercise.ts also trims extra spaces first.",
+      "tl": "Maraming exercise sa Hakbang na tumatanggap ng higit sa isang tamang sagot. Kapag pinindot mo ang \"Check answer\", pinatatakbo ng Hakbang ang totoong function na isAcceptedAnswer (mula sa src/lib/exercise.ts). Pinasimpleng version ang titingnan natin dito—inaalis din muna kasi ng totoong function sa exercise.ts ang sobrang spaces."
+    },
+    {
+      "en": "To hold several values in one place, JavaScript uses square brackets [ ] to make a list (called an array), with commas between items—for example, [\"oo\", \"yes\"] holds two text values. Next, the dot in acceptedAnswers.some(...) attaches a built-in list helper named .some onto that list.",
+      "tl": "Para maglagay ng maraming value sa iisang lalagyan, gumagamit ang JavaScript ng square brackets [ ] para gumawa ng list (tinatawag na array), na may comma sa pagitan ng bawat item—halimbawa, hawak ng [\"oo\", \"yes\"] ang dalawang text value. Sunod, idinudugtong ng dot sa acceptedAnswers.some(...) ang built-in list helper na .some sa list na iyon."
+    },
+    {
+      "en": "The helper .some asks one question: \"Is AT LEAST ONE item in the list a match?\" Inside its round brackets ( ), we pass a tiny arrow function: (accepted) => accepted === answer. The arrow => reads like \"take accepted and give back this check\": the name on the left is the current item, and the right side is the check to run on it. This tiny function runs once for each item in the list, with accepted holding the current item, and uses === (our exact-match check from Unit 2) to compare accepted with answer.",
+      "tl": "Isang tanong lang ang sinasagot ng .some: \"May KAHIT ISA bang item sa list na tugma?\" Sa loob ng round brackets ( ) nito, nagpapasa tayo ng maliit na arrow function: (accepted) => accepted === answer. Parang \"kunin ang accepted at ibigay pabalik ang check na ito\" ang basa sa arrow =>: ang pangalan sa kaliwa ang kasalukuyang item, at ang nasa kanan naman ang check na patatakbuhin dito. Tumatakbo ang maliit na function na ito nang isang beses sa bawat item sa list, kung saan hawak ng accepted ang kasalukuyang item, at ginagamit ang === (ang exact-match check natin mula Unit 2) para i-compare ang accepted sa answer."
+    },
+    {
+      "en": "As soon as one item gives true, .some stops checking and gives back true; if it checks every item and none match, .some gives back false. For example, with acceptedAnswers = [\"oo\", \"yes\"] and answer = \"yes\", .some checks \"oo\" (false), then checks \"yes\" (true), and return sends true back out.",
+      "tl": "Oras na may isang item na magbigay ng true, hihinto na sa pag-check ang .some at magbabalik ng true; kung na-check na nito ang lahat ng item at walang tumugma, false ang ibabalik ng .some. Halimbawa, kung acceptedAnswers = [\"oo\", \"yes\"] at answer = \"yes\", iche-check ng .some ang \"oo\" (false), sunod ang \"yes\" (true), at ipapadala pabalik ng return ang true."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "[ ] (array / list)",
+      "en": "Square brackets that group several values in order into one list, separated by commas, such as [\"oo\", \"yes\"].",
+      "tl": "Square brackets na nagtitipon ng ilang value nang sunod-sunod sa isang list na may comma sa pagitan, gaya ng [\"oo\", \"yes\"]."
+    },
+    {
+      "term": ".some",
+      "en": "A list helper that runs a check on items one by one and returns true if at least one item matches, or false if none match.",
+      "tl": "Isang list helper na nagpapatakbo ng check sa bawat item at nagre-return ng true kapag may kahit isang tumugma, o false kapag wala."
+    },
+    {
+      "term": "(item) => ...",
+      "en": "A short arrow function passed into helpers like .some; item holds the current list item being checked.",
+      "tl": "Isang maikling arrow function na ipinapasa sa helpers gaya ng .some; hawak ng item ang kasalukuyang item sa list na chine-check."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A commuter app stores routes = [\"Divisoria\", \"Cubao\", \"Monumento\"] and runs routes.some((route) => route === \"Cubao\") to check if at least one jeep goes to Cubao. What does it give back?",
+      "tl": "Naka-save sa isang commuter app ang routes = [\"Divisoria\", \"Cubao\", \"Monumento\"] at pinatakbo nito ang routes.some((route) => route === \"Cubao\") para i-check kung may kahit isang jeep pa-Cubao. Ano ang ibinabalik nito?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "false, because the first item \"Divisoria\" does not match \"Cubao\"",
+          "tl": "false, dahil hindi tugma sa \"Cubao\" ang unang item na \"Divisoria\""
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "\"Cubao\", because .some gives back the matching text from the list",
+          "tl": "\"Cubao\", dahil ang mismong tumugmang text sa list ang ibinabalik ng .some"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "true, because at least one item in routes matches \"Cubao\"",
+          "tl": "true, dahil may kahit isang item sa routes na tugma sa \"Cubao\""
+        }
+      }
+    ],
+    "answer": "c",
+    "why": {
+      "en": "First .some checks \"Divisoria\" (false), then moves to \"Cubao\" (true). Because at least one item matched, .some stops there and gives back true.",
+      "tl": "Una, chine-check ng .some ang \"Divisoria\" (false), tapos lumilipat sa \"Cubao\" (true). Dahil may kahit isang item na tumugma, humihinto na ang .some at nagbabalik ng true."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank inside the arrow function so .some checks whether the current item accepted matches answer.",
+      "tl": "Punan ang patlang sa loob ng arrow function para i-check ng .some kung tugma ang kasalukuyang item na accepted sa answer."
+    },
+    "code": "function isAcceptedAnswer(acceptedAnswers, answer) {\n  return acceptedAnswers.some((accepted) => ____);\n}",
+    "acceptedAnswers": [
+      "accepted === answer",
+      "answer === accepted"
+    ],
+    "hints": [
+      {
+        "en": "Compare the current list item and the learner's answer using three equals signs.",
+        "tl": "I-compare ang kasalukuyang item sa list at ang answer ng learner gamit ang tatlong equals signs."
+      },
+      {
+        "en": "Put === between accepted and answer.",
+        "tl": "Maglagay ng === sa pagitan ng accepted at answer."
+      },
+      {
+        "en": "Type accepted === answer in the blank.",
+        "tl": "I-type ang accepted === answer sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This function should return true only when the learner's answer matches at least one item in acceptedAnswers, and false when it does not. Tap the line with the bug.",
+      "tl": "Dapat mag-return lang ng true ang function na ito kapag tumugma ang answer ng learner sa kahit isang item sa acceptedAnswers, at false kapag hindi. Pindutin ang line na may bug."
+    },
+    "code": "function isAcceptedAnswer(acceptedAnswers, answer) {\n  return acceptedAnswers.some((accepted) => answer === answer);\n}",
+    "bugLine": 2,
+    "why": {
+      "en": "Line 2 compares answer with itself (answer === answer), which is always true—so even a wrong answer gets accepted as long as the list is not empty. It should compare accepted === answer so each list item is checked against the learner's answer.",
+      "tl": "Kino-compare ng line 2 ang answer sa sarili nito (answer === answer), na laging true—kaya kahit maling sagot ay tinatanggap basta may laman ang list. Dapat accepted === answer ang nakasulat para ma-check ang bawat item sa list laban sa sagot ng learner."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "An exercise accepts [\"tama\", \"correct\"] and the learner types \"correct\". What does isAcceptedAnswer([\"tama\", \"correct\"], \"correct\") return?",
+        "tl": "Tumatanggap ang isang exercise ng [\"tama\", \"correct\"] at tinype ng learner ang \"correct\". Ano ang ire-return ng isAcceptedAnswer([\"tama\", \"correct\"], \"correct\")?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "false, because the first item \"tama\" did not match",
+            "tl": "false, dahil hindi tumugma ang unang item na \"tama\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because .some keeps going and matches the second item \"correct\"",
+            "tl": "true, dahil nagpapatuloy ang .some at tumutugma sa pangalawang item na \"correct\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because .some requires every item in the list to match",
+            "tl": "false, dahil kailangan ng .some na tumugma ang lahat ng item sa list"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "When the first item \"tama\" gives false, .some moves on to the second item. Since \"correct\" === \"correct\" is true, .some returns true.",
+        "tl": "Kapag false ang unang item na \"tama\", tumutuloy ang .some sa pangalawang item. Dahil true ang \"correct\" === \"correct\", nagre-return ng true ang .some."
+      }
+    },
+    {
+      "question": {
+        "en": "Using the same list [\"tama\", \"correct\"], the learner types \"no\". What does isAcceptedAnswer([\"tama\", \"correct\"], \"no\") return?",
+        "tl": "Gamit ang parehong list na [\"tama\", \"correct\"], tinype ng learner ang \"no\". Ano ang ire-return ng isAcceptedAnswer([\"tama\", \"correct\"], \"no\")?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "false, because neither item in the list matches \"no\"",
+            "tl": "false, dahil walang item sa list na tugma sa \"no\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because \"no\" shares the letter o with \"correct\" in the list",
+            "tl": "true, dahil parehong may titik o ang \"no\" at ang \"correct\" sa list"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"no\", because .some echoes back the wrong answer",
+            "tl": "\"no\", dahil ibinabalik ng .some ang maling sagot"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": ".some checks \"tama\" (false) and \"correct\" (false). Because it reached the end of the list with zero matches, it returns false.",
+        "tl": "Chine-check ng .some ang \"tama\" (false) at \"correct\" (false). Dahil nakarating ito sa dulo ng list nang walang tumugma, false ang nire-return nito."
+      }
+    },
+    {
+      "question": {
+        "en": "A shop checks sizes = [\"S\", \"M\", \"L\"] using sizes.some((size) => size === \"M\"). What kind of value does .some always give back?",
+        "tl": "Nag-check ang isang shop sa sizes = [\"S\", \"M\", \"L\"] gamit ang sizes.some((size) => size === \"M\"). Anong klaseng value ang laging ibinabalik ng .some?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The matching text item from the list, such as \"M\"",
+            "tl": "Ang mismong tumugmang text item mula sa list, gaya ng \"M\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A number counting how many items matched inside the list, such as 1",
+            "tl": "Isang number na bumibilang kung ilang item ang tumugma sa list, gaya ng 1"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Either true or false",
+            "tl": "Alinman sa true o false"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "The helper .some only answers a yes-or-no question—is at least one item a match?—so it always gives back true or false, never the item itself.",
+        "tl": "Yes-or-no question lang ang sinasagot ng .some—may kahit isa bang item na tugma?—kaya laging true o false lang ang ibinabalik nito, hindi ang mismong item."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function isAcceptedAnswer(acceptedAnswers, answer) {\n  return acceptedAnswers.some(\n    (accepted) => accepted === answer\n  );\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does isAcceptedAnswer return when acceptedAnswers is [\"oo\", \"yes\"] and answer is \"yes\"?",
+        "tl": "Bago i-step: ano ang ire-return ng isAcceptedAnswer kapag [\"oo\", \"yes\"] ang acceptedAnswers at \"yes\" ang answer?"
+      },
+      "answer": {
+        "en": "true, because .some checks \"oo\" (false), then checks \"yes\" (true), and returns true.",
+        "tl": "true, dahil chine-check muna ng .some ang \"oo\" (false), sunod ang \"yes\" (true), at nagre-return ng true."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "acceptedAnswers": "[\"oo\", \"yes\"]",
+          "answer": "\"yes\""
+        },
+        "note": {
+          "en": "The function starts with acceptedAnswers set to [\"oo\", \"yes\"] and answer set to \"yes\".",
+          "tl": "Nagsimula ang function kung saan [\"oo\", \"yes\"] ang acceptedAnswers at \"yes\" ang answer."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "acceptedAnswers": "[\"oo\", \"yes\"]",
+          "answer": "\"yes\"",
+          "accepted": "\"oo\""
+        },
+        "condition": "\"oo\" === \"yes\" → false",
+        "note": {
+          "en": ".some checks item 1 first: accepted is \"oo\". Since \"oo\" === \"yes\" is false, .some keeps going to the next item.",
+          "tl": "Unang chine-check ng .some ang item 1: \"oo\" ang accepted. Dahil false ang \"oo\" === \"yes\", tutuloy ang .some sa susunod na item."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "acceptedAnswers": "[\"oo\", \"yes\"]",
+          "answer": "\"yes\"",
+          "accepted": "\"yes\""
+        },
+        "condition": "\"yes\" === \"yes\" → true",
+        "note": {
+          "en": "Next, .some checks item 2: accepted is \"yes\". Now \"yes\" === \"yes\" is true—a match!",
+          "tl": "Sunod na chine-check ng .some ang item 2: \"yes\" ang accepted. Ngayon ay true na ang \"yes\" === \"yes\"—tugma!"
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "acceptedAnswers": "[\"oo\", \"yes\"]",
+          "answer": "\"yes\""
+        },
+        "note": {
+          "en": "Because at least one item gave true, .some stops and jumps back to the return on line 2, which gives back true.",
+          "tl": "Dahil may kahit isang item na nagbigay ng true, huminto na ang .some at bumalik sa return sa line 2, na nagbibigay pabalik ng true."
+        }
+      }
+    ]
+  }
+}

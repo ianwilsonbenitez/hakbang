@@ -28,8 +28,8 @@ function progressWith(entry: Progress['lessons'][string]): Progress {
 }
 
 describe('SKILL_NODES', () => {
-  it('has exactly nine nodes', () => {
-    expect(SKILL_NODES).toHaveLength(9)
+  it('has exactly ten nodes', () => {
+    expect(SKILL_NODES).toHaveLength(10)
   })
 
   it('gives every node its own id', () => {
