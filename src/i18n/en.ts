@@ -42,6 +42,7 @@ export const en = {
   nodeComparingWithEquals: 'Comparing with ===',
   nodeChoosingWithTernary: 'Choosing with ? :',
   nodeCeilingWithMathMin: 'A ceiling with Math.min',
+  nodeBestWithMathMax: 'Keeping the best with Math.max',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

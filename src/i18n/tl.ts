@@ -44,6 +44,7 @@ export const tl: typeof en = {
   nodeComparingWithEquals: 'Pag-compare gamit ang ===',
   nodeChoosingWithTernary: 'Pagpili gamit ang ? :',
   nodeCeilingWithMathMin: 'Ceiling gamit ang Math.min',
+  nodeBestWithMathMax: 'Pag-keep ng best gamit ang Math.max',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

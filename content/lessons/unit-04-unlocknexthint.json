@@ -45,8 +45,8 @@
     },
     {
       "term": "const",
-      "en": "Creates a named value like let, except its value is fixed and never changes.",
-      "tl": "Gumagawa ng may-pangalang value gaya ng let, pero fixed na ang laman nito at hindi na nagbabago."
+      "en": "Gives a value a name that never changes.",
+      "tl": "Nagbibigay ng pangalan sa isang value na hindi na nagbabago."
     }
   ],
   "task": {
@@ -172,22 +172,22 @@
         {
           "id": "a",
           "text": {
-            "en": "1, because 1 is smaller than 3",
-            "tl": "1, dahil mas maliit ang 1 kaysa sa 3"
+            "en": "1, because Math.min keeps hintsUsed at 1 when 1 is below 3",
+            "tl": "1, dahil pinapanatili ng Math.min sa 1 ang hintsUsed kapag mas mababa sa 3"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "2, because 1 + 1 is 2, and Math.min(2, 3) gives back 2",
-            "tl": "2, dahil 2 ang 1 + 1, at 2 ang ibinabalik ng Math.min(2, 3)"
+            "en": "2, because 1 + 1 is 2 and Math.min(2, 3) picks the smaller 2",
+            "tl": "2, dahil 2 ang 1 + 1 at pinipili ng Math.min(2, 3) ang mas maliit na 2"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "3, because MAX_HINTS replaces any smaller number",
-            "tl": "3, dahil pinapalitan ng MAX_HINTS ang kahit anong mas maliit na number"
+            "en": "3, because MAX_HINTS always replaces any number below 3",
+            "tl": "3, dahil laging pinapalitan ng MAX_HINTS ang kahit anong mas mababa sa 3"
           }
         }
       ],

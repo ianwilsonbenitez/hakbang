@@ -54,6 +54,12 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeCeilingWithMathMin',
     lessonId: 'unit-04-unlocknexthint',
   },
+  {
+    id: 'best-with-math-max',
+    column: 'javascript',
+    titleKey: 'nodeBestWithMathMax',
+    lessonId: 'unit-05-markcheckscore',
+  },
   { id: 'decisions-in-code', column: 'javascript', titleKey: 'nodeDecisionsInCode', lessonId: null },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
 ]
