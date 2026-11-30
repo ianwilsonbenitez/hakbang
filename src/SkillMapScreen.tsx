@@ -37,10 +37,11 @@ const actionKeys: Record<LessonAction, 'lessonStart' | 'lessonContinue' | 'lesso
 }
 
 // A finished node gets a mint border. The status text and the pips say the same,
-// so the colour is never the only signal. The selected node also gets an indigo ring.
+// so the colour is never the only signal. The selected node also gets an indigo ring,
+// with a gap so it does not look like the indigo border of an in-progress node.
 function nodeClass(status: NodeStatus, selected: boolean): string {
   const base = 'min-h-11 w-full rounded-lg border p-4 text-left '
-  const ring = selected ? 'ring-2 ring-accent ' : ''
+  const ring = selected ? 'ring-2 ring-accent ring-offset-4 ring-offset-surface ' : ''
   if (status === 'finished') return base + ring + 'border-success bg-surface-raised'
   if (status === 'inProgress') return base + ring + 'border-accent bg-surface-raised'
   if (status === 'comingSoon') return base + 'border-border bg-surface opacity-70'
