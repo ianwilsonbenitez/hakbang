@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-07-getnodestatus",
+  "unit": 7,
+  "title": {
+    "en": "Decisions in code: order of if checks matters",
+    "tl": "Mga desisyon sa code: mahalaga ang pagkakasunod ng if checks"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-07-getnodestatus.svg",
+    "alt": {
+      "en": "Vertical flow diagram from top to bottom: two inputs (lessonId = \"unit-07\" and pipsOn = 3) go into the function box getNodeStatus(lessonId, pipsOn), which checks each if from top to bottom—check 1 (lessonId is null) is false, check 2 (pipsOn is 3) is true and stops right away, skipping check 3 (pipsOn > 0)—and returns \"finished\".",
+      "tl": "Patayong diagram mula taas pababa: papasok ang dalawang input (lessonId = \"unit-07\" at pipsOn = 3) sa function box na getNodeStatus(lessonId, pipsOn), na nagche-check ng bawat if mula taas pababa—false ang check 1 (lessonId ay null), true ang check 2 (pipsOn ay 3) kaya hihinto agad at lalaktawan ang check 3 (pipsOn > 0)—at magre-return ng \"finished\"."
+    }
+  },
+  "explain": [
+    {
+      "en": "On Hakbang's skill map, each skill card shows a status like \"Coming soon\", \"Not started\", \"In progress\", or \"Finished\". To decide which status a card gets, Hakbang runs a real function named getNodeStatus (from src/lib/skill-map.ts). Here we read a simplified look-alike that takes lessonId (or null when a lesson is not written yet) and pipsOn (0 to 3 mastery pips lit up).",
+      "tl": "Sa skill map ng Hakbang, may status ang bawat skill card gaya ng \"Coming soon\", \"Not started\", \"In progress\", o \"Finished\". Para malaman kung anong status ang ibibigay sa card, pinatatakbo ng Hakbang ang totoong function na getNodeStatus (mula sa src/lib/skill-map.ts). Dito ay babasahin natin ang isang pinasimpleng kamukha nito na tumatanggap ng lessonId (o null kapag hindi pa nasusulat ang lesson) at pipsOn (0 hanggang 3 mastery pips na nakailaw)."
+    },
+    {
+      "en": "Inside the function, each if check asks a true-or-false question inside round brackets ( ), and runs the lines inside { } only when that check is true. The new symbol in this lesson is > (greater than), which asks if the left number is bigger than the right number—for example, 3 > 0 is true, while 0 > 0 is false.",
+      "tl": "Sa loob ng function, nagtatanong ng true-or-false question ang bawat if check sa loob ng round brackets ( ), at pinatatakbo lang ang mga linya sa loob ng { } kapag true ang check na iyon. Ang bagong symbol sa lesson na ito ay > (greater than), na nagtatanong kung mas malaki ba ang number sa kaliwa kaysa sa kanan—halimbawa, true ang 3 > 0, habang false naman ang 0 > 0."
+    },
+    {
+      "en": "Remember that return sends the answer back and stops the function right away, skipping every line below it. Because the computer reads if checks from top to bottom, the FIRST check that is true wins—if no if check is true, the final line at the bottom returns \"notStarted\".",
+      "tl": "Tandaan na ipinapadala pabalik ng return ang sagot at pinapahinto agad ang function, kaya nilalaktawan na ang lahat ng linya sa ibaba nito. Dahil binabasa ng computer ang if checks mula taas pababa, ang UNANG check na magiging true ang mananalo—at kung walang if check na maging true, ang huling linya sa pinakababa ang magre-return ng \"notStarted\"."
+    },
+    {
+      "en": "That is why the order of checks matters when two rules overlap. Notice that when pipsOn is 3, both pipsOn === 3 and pipsOn > 0 are true! Checking pipsOn === 3 BEFORE pipsOn > 0 makes sure 3 pips returns \"finished\" first, leaving pipsOn > 0 to catch 1 or 2 pips as \"inProgress\".",
+      "tl": "Kaya mahalaga ang pagkakasunod ng checks kapag nagsasapawan ang dalawang rule. Pansinin na kapag 3 ang pipsOn, parehong true ang pipsOn === 3 at ang pipsOn > 0! Dahil nauuna ang pipsOn === 3 BAGO ang pipsOn > 0, siguradong \"finished\" muna ang ire-return ng 3 pips, at masasalo naman ng pipsOn > 0 ang 1 o 2 pips bilang \"inProgress\"."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "> (greater than)",
+      "en": "Compares two numbers and gives back true when the left number is bigger than the right number (for example, 2 > 0 is true).",
+      "tl": "Nagko-compare ng dalawang number at nagbibigay ng true kapag mas malaki ang number sa kaliwa kaysa sa kanan (halimbawa, true ang 2 > 0)."
+    },
+    {
+      "term": "order of if checks",
+      "en": "JavaScript checks each if from top to bottom; when an if block runs return, the function stops and never reaches later checks.",
+      "tl": "Chine-check ng JavaScript ang bawat if mula taas pababa; kapag nag-return ang isang if block, hihinto na ang function at hindi na aabot sa mga susunod na check."
+    },
+    {
+      "term": "getNodeStatus",
+      "en": "The real function in Hakbang (src/lib/skill-map.ts) that decides whether a skill node is comingSoon, finished, inProgress, or notStarted.",
+      "tl": "Ang totoong function sa Hakbang (src/lib/skill-map.ts) na nagde-decide kung comingSoon, finished, inProgress, o notStarted ang isang skill node."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A cafe loyalty app checks rewards from top to bottom: first if (stamps === 10) { return \"Free Meal\"; } and next if (stamps > 4) { return \"Free Drink\"; }. A regular customer has stamps = 10. What does the function return?",
+      "tl": "Nagche-check ng rewards mula taas pababa ang isang cafe loyalty app: una ang if (stamps === 10) { return \"Free Meal\"; } at sunod ang if (stamps > 4) { return \"Free Drink\"; }. May stamps = 10 ang isang suki. Ano ang ire-return ng function?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "\"Free Drink\", because 10 > 4 is also true and runs after the first check",
+          "tl": "\"Free Drink\", dahil true din ang 10 > 4 at tumatakbo ito pagkatapos ng una"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "\"Free Meal\", because stamps === 10 wins first and return stops the function",
+          "tl": "\"Free Meal\", dahil unang panalo ang stamps === 10 at hihinto na sa return"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "\"Free Meal\" and \"Free Drink\" together, because both if checks are true",
+          "tl": "\"Free Meal\" at \"Free Drink\" nang sabay, dahil parehong true ang if checks"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "Even though both 10 === 10 and 10 > 4 are true, the computer checks from top to bottom. The first check (stamps === 10) wins and return \"Free Meal\" stops the function right away.",
+      "tl": "Kahit parehong true ang 10 === 10 at 10 > 4, mula taas pababa mag-check ang computer. Panalo ang unang check (stamps === 10) at pinapahinto agad ng return \"Free Meal\" ang function."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank on line 5 so getNodeStatus returns \"finished\" when all 3 pips are on—before it reaches the pipsOn > 0 check.",
+      "tl": "Punan ang patlang sa line 5 para mag-return ng \"finished\" ang getNodeStatus kapag nakailaw ang lahat ng 3 pips—bago pa ito umabot sa check na pipsOn > 0."
+    },
+    "code": "function getNodeStatus(lessonId, pipsOn) {\n  if (lessonId === null) {\n    return \"comingSoon\";\n  }\n  if (____) {\n    return \"finished\";\n  }\n  if (pipsOn > 0) {\n    return \"inProgress\";\n  }\n  return \"notStarted\";\n}",
+    "acceptedAnswers": [
+      "pipsOn === 3",
+      "3 === pipsOn"
+    ],
+    "hints": [
+      {
+        "en": "Compare pipsOn with the number 3 using three equals signs.",
+        "tl": "I-compare ang pipsOn sa number na 3 gamit ang tatlong equals signs."
+      },
+      {
+        "en": "Put === between pipsOn and 3 inside the round brackets ( ).",
+        "tl": "Maglagay ng === sa pagitan ng pipsOn at 3 sa loob ng round brackets ( )."
+      },
+      {
+        "en": "Type pipsOn === 3 in the blank.",
+        "tl": "I-type ang pipsOn === 3 sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This function should return \"finished\" when pipsOn is 3, and \"inProgress\" when pipsOn is 1 or 2. Tap the first line of the check that comes too early.",
+      "tl": "Dapat mag-return ang function na ito ng \"finished\" kapag 3 ang pipsOn, at \"inProgress\" kapag 1 o 2 ang pipsOn. Pindutin ang unang line ng check na napaaga ang pwesto."
+    },
+    "code": "function getNodeStatus(lessonId, pipsOn) {\n  if (lessonId === null) {\n    return \"comingSoon\";\n  }\n  if (pipsOn > 0) {\n    return \"inProgress\";\n  }\n  if (pipsOn === 3) {\n    return \"finished\";\n  }\n  return \"notStarted\";\n}",
+    "bugLine": 5,
+    "why": {
+      "en": "Line 5 checks pipsOn > 0 before pipsOn === 3, so when pipsOn is 3, 3 > 0 is already true and the function returns \"inProgress\" early. The pipsOn === 3 check must come before pipsOn > 0 so 3 pips returns \"finished\".",
+      "tl": "Nauuna sa line 5 ang check na pipsOn > 0 bago ang pipsOn === 3, kaya kapag 3 ang pipsOn, true na agad ang 3 > 0 at maagang nagre-return ng \"inProgress\" ang function. Dapat mauna ang pipsOn === 3 bago ang pipsOn > 0 para \"finished\" ang i-return ng 3 pips."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "getNodeStatus(lessonId, pipsOn) checks in this order: (1) lessonId === null returns \"comingSoon\"; (2) pipsOn === 3 returns \"finished\"; (3) pipsOn > 0 returns \"inProgress\"; otherwise \"notStarted\". What does getNodeStatus(\"unit-04\", 0) return?",
+        "tl": "Nagche-check ang getNodeStatus(lessonId, pipsOn) sa ganitong pagkakasunod: (1) lessonId === null ay nagre-return ng \"comingSoon\"; (2) pipsOn === 3 ay \"finished\"; (3) pipsOn > 0 ay \"inProgress\"; kung wala sa tatlo, \"notStarted\". Ano ang ire-return ng getNodeStatus(\"unit-04\", 0)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"comingSoon\", because 0 pips works the same as null",
+            "tl": "\"comingSoon\", dahil pareho lang ang 0 pips at ang null"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"inProgress\", because 0 > 0 is true in JavaScript",
+            "tl": "\"inProgress\", dahil true ang 0 > 0 sa JavaScript"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"notStarted\", because all three if checks are false",
+            "tl": "\"notStarted\", dahil false ang lahat ng tatlong if check"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Let's check top to bottom: \"unit-04\" === null is false, 0 === 3 is false, and 0 > 0 is false. All three if blocks are skipped, so the last line returns \"notStarted\".",
+        "tl": "I-check natin mula taas pababa: false ang \"unit-04\" === null, false ang 0 === 3, at false din ang 0 > 0. Nilaktawan ang tatlong if block, kaya \"notStarted\" ang nire-return ng huling linya."
+      }
+    },
+    {
+      "question": {
+        "en": "Using the same order—(1) lessonId === null → \"comingSoon\", (2) pipsOn === 3 → \"finished\", (3) pipsOn > 0 → \"inProgress\", otherwise \"notStarted\"—what does getNodeStatus(\"unit-02\", 2) return?",
+        "tl": "Gamit ang parehong pagkakasunod—(1) lessonId === null → \"comingSoon\", (2) pipsOn === 3 → \"finished\", (3) pipsOn > 0 → \"inProgress\", kung wala ay \"notStarted\"—ano ang ire-return ng getNodeStatus(\"unit-02\", 2)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"inProgress\", because 2 === 3 is false and 2 > 0 is true",
+            "tl": "\"inProgress\", dahil false ang 2 === 3 at true ang 2 > 0"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"finished\", because any number above 0 passes check 2 first",
+            "tl": "\"finished\", dahil papasa agad sa check 2 ang lampas sa 0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"notStarted\", because the function runs down to the last line",
+            "tl": "\"notStarted\", dahil tutuloy ang function hanggang sa dulo"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "First \"unit-02\" === null is false, and next 2 === 3 is false. Then 2 > 0 is true, so return \"inProgress\" runs and stops the function.",
+        "tl": "Una, false ang \"unit-02\" === null, at sunod ay false din ang 2 === 3. Pagdating sa 2 > 0 ay true na ito, kaya tumatakbo ang return \"inProgress\" at humihinto na ang function."
+      }
+    },
+    {
+      "question": {
+        "en": "A cinema app gives a \"Free Ticket\" at 10 points and a \"Small Popcorn\" for more than 3 points (points > 3). Which order of if checks works for someone with 10 points?",
+        "tl": "Nagbibigay ang isang cinema app ng \"Free Ticket\" kapag 10 points at \"Small Popcorn\" kapag higit sa 3 points (points > 3). Aling pagkakasunod ng if checks ang tama para sa may 10 points?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Check points > 3 first, then check points === 10 second",
+            "tl": "Unahin ang check na points > 3, tapos isunod ang points === 10"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Check points === 10 first, then check points > 3 second",
+            "tl": "Unahin ang check na points === 10, tapos isunod ang points > 3"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Either order gives the same result because JavaScript picks the stricter rule",
+            "tl": "Kahit alin ang mauna ay pareho lang dahil pinipili ng JavaScript ang mas eksaktong rule"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "When points is 10, both points === 10 and points > 3 are true. Putting points === 10 first makes sure 10 points wins \"Free Ticket\" before points > 3 can catch it.",
+        "tl": "Kapag 10 ang points, parehong true ang points === 10 at points > 3. Kapag inuna ang points === 10, panalo agad ang \"Free Ticket\" bago pa ito masalo ng points > 3."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function getNodeStatus(lessonId, pipsOn) {\n  if (lessonId === null) {\n    return \"comingSoon\";\n  }\n  if (pipsOn === 3) {\n    return \"finished\";\n  }\n  if (pipsOn > 0) {\n    return \"inProgress\";\n  }\n  return \"notStarted\";\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does getNodeStatus return when lessonId is \"unit-07\" and pipsOn is 3?",
+        "tl": "Bago i-step: ano ang ire-return ng getNodeStatus kapag \"unit-07\" ang lessonId at 3 ang pipsOn?"
+      },
+      "answer": {
+        "en": "\"finished\", because line 5 (3 === 3) is the first true check, so line 6 returns \"finished\" and skips lines 8 to 11.",
+        "tl": "\"finished\", dahil ang line 5 (3 === 3) ang unang check na naging true, kaya nagre-return ng \"finished\" ang line 6 at nilalaktawan ang lines 8 hanggang 11."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "lessonId": "\"unit-07\"",
+          "pipsOn": "3"
+        },
+        "note": {
+          "en": "The function starts with lessonId set to \"unit-07\" and pipsOn set to 3.",
+          "tl": "Nagsimula ang function kung saan \"unit-07\" ang lessonId at 3 ang pipsOn."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "lessonId": "\"unit-07\"",
+          "pipsOn": "3"
+        },
+        "condition": "\"unit-07\" === null → false",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Check 1 asks if lessonId is null: \"unit-07\" === null is false, so line 3 is skipped.",
+          "tl": "Tinatanong ng check 1 kung null ba ang lessonId: false ang \"unit-07\" === null, kaya nilaktawan ang line 3."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "lessonId": "\"unit-07\"",
+          "pipsOn": "3"
+        },
+        "condition": "3 === 3 → true",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Check 2 asks if pipsOn is 3: 3 === 3 is true! The computer enters this if block.",
+          "tl": "Tinatanong ng check 2 kung 3 ba ang pipsOn: true ang 3 === 3! Papasok ang computer sa if block na ito."
+        }
+      },
+      {
+        "line": 6,
+        "vars": {
+          "lessonId": "\"unit-07\"",
+          "pipsOn": "3"
+        },
+        "skippedLines": [
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "note": {
+          "en": "Line 6 returns \"finished\" and stops the function right away—even though pipsOn > 0 on line 8 would also have been true, lines 8 to 11 are skipped.",
+          "tl": "Nagre-return ng \"finished\" ang line 6 at pinapahinto agad ang function—kahit magiging true din sana ang pipsOn > 0 sa line 8, nilaktawan na ang lines 8 hanggang 11."
+        }
+      }
+    ]
+  }
+}

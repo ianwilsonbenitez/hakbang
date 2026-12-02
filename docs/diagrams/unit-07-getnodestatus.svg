@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Vertical flow diagram from top to bottom: two inputs (lessonId = &quot;unit-07&quot; and pipsOn = 3) go into the function box getNodeStatus(lessonId, pipsOn), which checks each if from top to bottom—check 1 (lessonId is null) is false, check 2 (pipsOn is 3) is true and stops right away, skipping check 3 (pipsOn &gt; 0)—and returns &quot;finished&quot;.">
+  <title>Vertical flow diagram from top to bottom: two inputs (lessonId = "unit-07" and pipsOn = 3) go into the function box getNodeStatus(lessonId, pipsOn), which checks each if from top to bottom—check 1 (lessonId is null) is false, check 2 (pipsOn is 3) is true and stops right away, skipping check 3 (pipsOn &gt; 0)—and returns "finished".</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Box 1: Inputs -->
+    <rect x="24" y="14" width="312" height="80" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="40" text-anchor="middle" font-size="16" font-weight="600">1. Inputs in ( )</text>
+    <text x="180" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.85">lessonId = "unit-07"</text>
+    <text x="180" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.85">pipsOn = 3</text>
+
+    <!-- Arrow 1: Inputs -> Function -->
+    <line x1="180" y1="100" x2="180" y2="136" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="174,129 180,137 186,129" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="196" y="122" text-anchor="start" font-size="14" opacity="0.82">top to bottom</text>
+
+    <!-- Box 2: Function box -->
+    <rect x="24" y="144" width="312" height="126" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="2" />
+    <text x="180" y="170" text-anchor="middle" font-size="16" font-weight="600">2. Function: getNodeStatus</text>
+    <text x="180" y="194" text-anchor="middle" font-size="13" opacity="0.82">check 1: lessonId is null? false</text>
+    <text x="180" y="218" text-anchor="middle" font-size="13" font-weight="600">check 2: pipsOn is 3? true (wins!)</text>
+    <text x="180" y="242" text-anchor="middle" font-size="13" opacity="0.5">check 3: pipsOn &gt; 0 (skipped)</text>
+    <text x="180" y="260" text-anchor="middle" font-size="12" opacity="0.5">fallback: "notStarted" (skipped)</text>
+
+    <!-- Arrow 2: Function -> Output -->
+    <line x1="180" y1="276" x2="180" y2="312" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="174,305 180,313 186,305" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="196" y="298" text-anchor="start" font-size="14" opacity="0.82">first true returns</text>
+
+    <!-- Box 3: Output -->
+    <rect x="24" y="320" width="312" height="66" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="346" text-anchor="middle" font-size="16" font-weight="600">3. Status out</text>
+    <text x="180" y="370" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">"finished"</text>
+  </g>
+</svg>

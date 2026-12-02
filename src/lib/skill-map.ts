@@ -66,7 +66,12 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeCheckingListWithSome',
     lessonId: 'unit-06-isacceptedanswer',
   },
-  { id: 'decisions-in-code', column: 'javascript', titleKey: 'nodeDecisionsInCode', lessonId: null },
+  {
+    id: 'decisions-in-code',
+    column: 'javascript',
+    titleKey: 'nodeDecisionsInCode',
+    lessonId: 'unit-07-getnodestatus',
+  },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
 ]
 
