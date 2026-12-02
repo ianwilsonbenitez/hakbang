@@ -65,7 +65,7 @@ Later, with the Review screen: Level 3 is "confirmed" only when the check is pas
 
 This answers the Milestone 1 line "Ian can explain, without AI, what each main file does", and it is the portfolio story: *the app's lessons trace the app's own code.*
 
-16. **Lessons from our own functions** (Gemini writes them, in the normal format; these are our own code, so no privacy issue):
+16. **(done)** **Lessons from our own functions** (Gemini writes them, in the normal format; these are our own code, so no privacy issue):
 
     | Function | File | Idea it teaches |
     | --- | --- | --- |
