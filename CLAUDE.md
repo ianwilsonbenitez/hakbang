@@ -7,6 +7,7 @@ Read this whole file at the start of every session. It replaces the planning cha
 - **Ian** is the owner and decision-maker. He is a career shifter learning to become an AI-assisted developer.
 - He has shipped real apps with AI help (a lab system and a mobile app on Google Play) but is still learning to read, explain and debug code on his own.
 - He learns best **slowly, visually, one idea at a time**. Explain in plain words. Short sentences. No jargon without a one-line meaning.
+- **Build first, study later (Dec 2, 2026).** Ian is not studying yet. Sessions are for moving the project forward. When Hakbang is finished, he will study from zero using the app itself. So: no quizzes or explain-back during sessions (one short optional question at most), and every lesson must teach a true beginner, basic first (see "Lesson order" below).
 - Reply in the language he writes in: English, or Taglish (Tagalog + English mix). Keep code and technical terms (commit, function, variable) in English either way.
 
 ## What Hakbang is
@@ -75,8 +76,16 @@ When it is a good moment to commit, say so and suggest a short commit message.
 - Small steps: one feature or fix at a time.
 - After each change, tell Ian in 2–3 lines **which file changed and why**, in plain words.
 - Every logic function (hints, scoring, validation, storage, tracer) gets Vitest tests.
-- End a task with one short "check your understanding" question about what was just built. Don't answer it for him.
-- Repetition is wanted. Ian learns best when ideas, quizzes and tests come back again, each time with a different example. When he recalls terms from earlier, check what he got right, fill gaps with a new example, and bring a term back later in a new setting. Explain gaps in plain English words (he finds English easier than Tagalog for technical terms).
+- End a task with what changed and the next step. A "check your understanding" question is optional and never blocks progress.
+- Repetition belongs inside the app: lessons and checks bring ideas back with new examples. In chat, explain in plain English words (he finds English easier than Tagalog for technical terms).
+
+## Lesson order (basic → advanced)
+
+Ian will learn from these lessons with zero coding knowledge, so they must work for a true beginner.
+- Each lesson adds about **one** new idea and uses only ideas taught in an earlier lesson.
+- Every question must be answerable from what the screen shows.
+- Check each new lesson against this before it is committed (lesson-checker agent).
+- The Dec 2, 2026 review (Claude and Gemini agreed) suggested this order for the existing lessons: 0A, 0B, 2, 1, 7, 3, 4, 5, 6, and these missing lessons: if / else; comparisons (< > <= >=); && || !; objects and the dot; lists [ ]; loops.
 - Bigger design or scope questions → use the `hakbang-architect` agent. Before Ian commits a feature → offer the `hakbang-reviewer` agent.
 - If Ian asks "what does this do?" about any file or command → use the `explainer` agent.
 
@@ -88,7 +97,7 @@ Read `docs/improvement-plan.md` at the start of every session. It is the agreed 
 - One item per session. Plan it with a small picture first and wait for Ian's "go".
 - When an item is finished and committed, ask Ian whether to mark it `(done)` in that file.
 - Items that change `docs/lesson-schema.md` or add a library still need Ian's OK first. Items in Phase H are for Gemini: describe them to Ian, do not edit lesson files.
-- Keep Ian active: ask him to predict before showing code, explain each new symbol in one line, and offer one "Ian writes 3 to 5 lines against a failing test" moment per session (item 17).
+- Keep sessions moving: explain each new symbol in one line when it comes up. Predict-first questions, explain-back and item 17 ("Ian writes 3 to 5 lines") are paused while Ian is building, not studying.
 
 ## Code style
 
