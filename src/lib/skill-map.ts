@@ -52,6 +52,12 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeIfAndElse',
     lessonId: 'unit-08-if-else',
   },
+  {
+    id: 'comparing-numbers',
+    column: 'javascript',
+    titleKey: 'nodeComparingNumbers',
+    lessonId: 'unit-09-comparisons',
+  },
   // Before the ternary, because ? : is a short if.
   {
     id: 'decisions-in-code',

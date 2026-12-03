@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-09-comparisons",
+  "unit": 9,
+  "title": {
+    "en": "Comparing numbers with <, >, <=, >= and !==",
+    "tl": "Pag-compare ng numbers gamit ang <, >, <=, >= at !=="
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-09-comparisons.svg",
+    "alt": {
+      "en": "Number line for a 30-day warranty showing days <= 30 (from 0 up to and including 30 with a solid dot at 30) as true and days > 30 as false, followed by a chart of the 5 comparison symbols: <, >, <=, >=, and !==.",
+      "tl": "Number line para sa 30-day warranty na nagpapakita na true ang days <= 30 (mula 0 hanggang kasama ang 30 na may solid dot sa 30) at false ang days > 30, na may kasamang chart ng 5 comparison symbols: <, >, <=, >=, at !==."
+    }
+  },
+  "explain": [
+    {
+      "en": "In Unit 2 you learned === to check if two values are the same. For numbers, JavaScript also has < (less than) and > (greater than), which give back true or false (you will often use them inside an if ( ) condition)—for example, 10 < 30 is true and 35 > 30 is true, while 30 < 30 is false.",
+      "tl": "Sa Unit 2, natutunan mo ang === para i-check kung magkapareho ang dalawang value. Para sa numbers, may < (less than) at > (greater than) din ang JavaScript na nagbibigay ng true o false (madalas mo silang gagamitin sa loob ng if ( ) condition)—halimbawa, true ang 10 < 30 at true ang 35 > 30, habang false naman ang 30 < 30."
+    },
+    {
+      "en": "Adding = makes <= (less than OR equal) and >= (greater than OR equal), which include the exact number you compare against (the edge). That is why 30 <= 30 is true and 30 >= 30 is true—so for a 30-day store warranty that still counts on day 30, days <= 30 gives true on day 30 while days < 30 would wrongly give false.",
+      "tl": "Kapag dinagdagan ng =, nagiging <= (less than OR equal) at >= (greater than OR equal) ito, kaya kasama na ang mismong number na kino-compare mo (ang edge). Kaya true ang 30 <= 30 at true ang 30 >= 30—para sa 30-day store warranty na valid pa rin sa day 30, true ang ibinibigay ng days <= 30 sa day 30 habang false naman ang days < 30."
+    },
+    {
+      "en": "JavaScript also has !== (not equal), which is the opposite of ===. It asks if two values are different and gives back true when they do NOT match, or false when they DO match—for example, 5 !== 3 is true and \"Packed\" !== \"Cancelled\" is true, while 3 !== 3 is false.",
+      "tl": "May !== (not equal) din ang JavaScript, na eksaktong kabaligtaran ng ===. Tinatanong nito kung magkaiba ba ang dalawang value at nagbibigay ng true kapag HINDI sila tugma, o false kapag TUGMA sila—halimbawa, true ang 5 !== 3 at true ang \"Packed\" !== \"Cancelled\", habang false naman ang 3 !== 3."
+    },
+    {
+      "en": "Inside an if / else function like checkWarranty(days), these checks decide which path runs: if (days <= 30) { return \"Valid\" } else { return \"Expired\" } returns \"Valid\" from day 0 through day 30, and skips to else to return \"Expired\" on day 31 and above.",
+      "tl": "Sa loob ng if / else function gaya ng checkWarranty(days), ang mga check na ito ang nagde-decide kung aling path ang tatakbo: ang if (days <= 30) { return \"Valid\" } else { return \"Expired\" } ay nagre-return ng \"Valid\" mula day 0 hanggang day 30, at lumilipat sa else para mag-return ng \"Expired\" mula day 31 pataas."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "< and >",
+      "en": "Less than (<) and greater than (>) compare two numbers and give true or false, leaving out equal values (30 < 30 is false).",
+      "tl": "Ang less than (<) at greater than (>) ay nagko-compare ng dalawang number at nagbibigay ng true o false, pero hindi kasama ang parehong value (false ang 30 < 30)."
+    },
+    {
+      "term": "<= and >=",
+      "en": "Less than or equal (<=) and greater than or equal (>=) include the exact edge number, so 30 <= 30 and 30 >= 30 are both true.",
+      "tl": "Kasama sa less than or equal (<=) at greater than or equal (>=) ang mismong edge number, kaya parehong true ang 30 <= 30 at 30 >= 30."
+    },
+    {
+      "term": "!==",
+      "en": "Not equal—the opposite of ===. Gives true when two values are different, and false when they match.",
+      "tl": "Not equal—ang kabaligtaran ng ===. Nagbibigay ng true kapag magkaiba ang dalawang value, at false kapag magkapareho."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A bus app gives a senior discount when age >= 60 is true. A passenger is exactly 60 years old. What does 60 >= 60 give back?",
+      "tl": "Nagbibigay ng senior discount ang isang bus app kapag true ang age >= 60. Eksaktong 60 years old ang isang pasahero. Ano ang ibinabalik ng 60 >= 60?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "false, because 60 is not bigger than 60",
+          "tl": "false, dahil hindi mas malaki ang 60 sa 60"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "60, because >= gives back the number on the left",
+          "tl": "60, dahil ibinabalik ng >= ang number sa kaliwa"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "true, because >= means greater than or equal",
+          "tl": "true, dahil greater than or equal ang >="
+        }
+      }
+    ],
+    "answer": "c",
+    "why": {
+      "en": "The >= symbol means greater than OR equal. Because 60 equals 60, 60 >= 60 gives back true so the passenger gets the discount.",
+      "tl": "Greater than OR equal ang ibig sabihin ng >=. Dahil pareho ang 60 at 60, true ang ibinabalik ng 60 >= 60 kaya makakakuha ng discount ang pasahero."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so the warranty is \"Valid\" up to and including day 30.",
+      "tl": "Punan ang patlang para \"Valid\" ang warranty hanggang at kasama ang day 30."
+    },
+    "code": "function checkWarranty(days) {\n  if (____) {\n    return \"Valid\"\n  } else {\n    return \"Expired\"\n  }\n}",
+    "acceptedAnswers": [
+      "days <= 30",
+      "days<=30",
+      "30 >= days",
+      "30>=days"
+    ],
+    "hints": [
+      {
+        "en": "Compare days with 30 so that 30 itself also gives true.",
+        "tl": "I-compare ang days sa 30 para true rin ang resulta kapag eksaktong 30."
+      },
+      {
+        "en": "Put <= (less than or equal) between days and 30.",
+        "tl": "Maglagay ng <= (less than or equal) sa pagitan ng days at 30."
+      },
+      {
+        "en": "Type days <= 30 in the blank.",
+        "tl": "I-type ang days <= 30 sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "A store offers free returns for up to 30 days, including day 30. This function should return \"Valid\" on days 1 through 30, and \"Expired\" after day 30. Tap the line with the bug.",
+      "tl": "Nag-aalok ang isang tindahan ng free returns hanggang 30 araw, kasama ang day 30. Dapat mag-return ng \"Valid\" ang function na ito mula day 1 hanggang 30, at \"Expired\" pagkatapos ng day 30. Pindutin ang line na may bug."
+    },
+    "code": "function checkWarranty(days) {\n  if (days < 30) {\n    return \"Valid\"\n  } else {\n    return \"Expired\"\n  }\n}",
+    "bugLine": 2,
+    "why": {
+      "en": "Line 2 uses < instead of <=, so when days is 30, 30 < 30 is false and day 30 wrongly returns \"Expired\". It should use days <= 30 so that day 30 is included as \"Valid\".",
+      "tl": "< ang gamit sa line 2 imbes na <=, kaya kapag 30 ang days, false ang 30 < 30 at maling \"Expired\" ang ire-return sa day 30. Dapat days <= 30 ang nakasulat para kasama ang day 30 sa \"Valid\"."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at checkWarranty(days) above. A customer brings a receipt on day 31. What does checkWarranty(31) return?",
+        "tl": "Tingnan ang checkWarranty(days) sa itaas. Nagdala ng resibo ang customer sa day 31. Ano ang ire-return ng checkWarranty(31)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Valid\", because 31 is close enough to 30 to pass",
+            "tl": "\"Valid\", dahil malapit lang naman ang 31 sa 30"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Expired\", because 31 <= 30 is false so else runs",
+            "tl": "\"Expired\", dahil false ang 31 <= 30 kaya else ang tatakbo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because the function returns the <= check",
+            "tl": "false, dahil ang resulta ng <= check ang nire-return nito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "On day 31, the condition 31 <= 30 is false. The computer skips the if block and runs the else block, returning \"Expired\".",
+        "tl": "Sa day 31, false ang condition na 31 <= 30. Nilalaktawan ng computer ang if block at pinatatakbo ang else block, kaya \"Expired\" ang nire-return."
+      }
+    },
+    {
+      "question": {
+        "en": "A delivery app checks if (status !== \"Cancelled\") { return \"Send\" } else { return \"Stop\" }. When status is \"Packed\", what does it return?",
+        "tl": "Nagche-check ang isang delivery app ng if (status !== \"Cancelled\") { return \"Send\" } else { return \"Stop\" }. Kapag \"Packed\" ang status, ano ang ire-return nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Send\", because \"Packed\" !== \"Cancelled\" is true",
+            "tl": "\"Send\", dahil true ang \"Packed\" !== \"Cancelled\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Stop\", because \"Packed\" !== \"Cancelled\" is false",
+            "tl": "\"Stop\", dahil false ang \"Packed\" !== \"Cancelled\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Stop\", because !== only matches two equal values",
+            "tl": "\"Stop\", dahil parehong value lang ang tugma sa !=="
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "The !== symbol checks if two values are different. Because \"Packed\" and \"Cancelled\" do not match, \"Packed\" !== \"Cancelled\" is true, so the if block returns \"Send\".",
+        "tl": "Chine-check ng !== kung magkaiba ang dalawang value. Dahil hindi magkapareho ang \"Packed\" at \"Cancelled\", true ang \"Packed\" !== \"Cancelled\", kaya \"Send\" ang nire-return ng if block."
+      }
+    },
+    {
+      "question": {
+        "en": "A parking gate opens for free when minutes is 15 or less. Compare minutes < 15 and minutes <= 15 when minutes is exactly 15.",
+        "tl": "Libreng bumubukas ang parking gate kapag 15 minutes o mas mababa. I-compare ang minutes < 15 at minutes <= 15 kapag eksaktong 15 ang minutes."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Both give true, because < and <= treat 15 the same",
+            "tl": "Parehong true, dahil pareho lang ang < at <= sa 15"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both give false, because 15 is not smaller than 15",
+            "tl": "Parehong false, dahil hindi mas maliit ang 15 sa 15"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "15 < 15 is false, while 15 <= 15 is true",
+            "tl": "false ang 15 < 15, habang true ang 15 <= 15"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Because 15 is not strictly smaller than 15, 15 < 15 is false. Adding = in <= includes equal numbers, so 15 <= 15 is true.",
+        "tl": "Dahil hindi naman mas maliit ang 15 sa 15, false ang 15 < 15. Kapag may = sa <=, kasama ang parehong number, kaya true ang 15 <= 15."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function checkWarranty(days) {\n  if (days <= 30) {\n    return \"Valid\"\n  } else {\n    return \"Expired\"\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does checkWarranty return when days is 30?",
+        "tl": "Bago i-step: ano ang ire-return ng checkWarranty kapag 30 ang days?"
+      },
+      "answer": {
+        "en": "\"Valid\", because 30 <= 30 is true, so line 3 runs and line 5 inside else is skipped.",
+        "tl": "\"Valid\", dahil true ang 30 <= 30, kaya tatakbo ang line 3 at lalaktawan ang line 5 sa loob ng else."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "days": "30"
+        },
+        "note": {
+          "en": "The function checkWarranty starts with days set to 30 inside the round brackets ( ).",
+          "tl": "Nagsimula ang function na checkWarranty kung saan 30 ang days sa loob ng round brackets ( )."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "days": "30"
+        },
+        "condition": "30 <= 30 → true",
+        "skippedLines": [
+          5
+        ],
+        "note": {
+          "en": "Line 2 checks 30 <= 30. Because <= means less than OR equal, 30 <= 30 is true, so line 5 inside else will be skipped.",
+          "tl": "Chine-check ng line 2 ang 30 <= 30. Dahil less than OR equal ang <=, true ang 30 <= 30, kaya lalaktawan ang line 5 sa loob ng else."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "days": "30"
+        },
+        "skippedLines": [
+          5
+        ],
+        "note": {
+          "en": "Inside the if block, line 3 runs and returns \"Valid\". Line 5 is skipped.",
+          "tl": "Sa loob ng if block, tumatakbo ang line 3 at nagre-return ng \"Valid\". Nilaktawan ang line 5."
+        }
+      }
+    ]
+  }
+}
