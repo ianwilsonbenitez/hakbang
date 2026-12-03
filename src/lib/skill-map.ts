@@ -17,6 +17,8 @@ export type SkillNode = {
   lessonId: string | null
 }
 
+// Beginner order: each lesson uses only ideas from the lessons before it.
+// The first unfinished node is suggested next, so this order guides the learner.
 export const SKILL_NODES: SkillNode[] = [
   {
     id: 'values-and-variables',
@@ -30,17 +32,25 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeFunctionAndReturn',
     lessonId: 'unit-00b-function-and-return',
   },
+  // Before "how web apps work", because its exercise uses ===.
+  {
+    id: 'comparing-with-equals',
+    column: 'foundations',
+    titleKey: 'nodeComparingWithEquals',
+    lessonId: 'unit-02-isbugline',
+  },
   {
     id: 'how-web-apps-work',
     column: 'foundations',
     titleKey: 'nodeHowWebAppsWork',
     lessonId: 'unit-01-how-web-apps-work',
   },
+  // Before the ternary, because ? : is a short if.
   {
-    id: 'comparing-with-equals',
+    id: 'decisions-in-code',
     column: 'javascript',
-    titleKey: 'nodeComparingWithEquals',
-    lessonId: 'unit-02-isbugline',
+    titleKey: 'nodeDecisionsInCode',
+    lessonId: 'unit-07-getnodestatus',
   },
   {
     id: 'choosing-with-ternary',
@@ -65,12 +75,6 @@ export const SKILL_NODES: SkillNode[] = [
     column: 'javascript',
     titleKey: 'nodeCheckingListWithSome',
     lessonId: 'unit-06-isacceptedanswer',
-  },
-  {
-    id: 'decisions-in-code',
-    column: 'javascript',
-    titleKey: 'nodeDecisionsInCode',
-    lessonId: 'unit-07-getnodestatus',
   },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
 ]

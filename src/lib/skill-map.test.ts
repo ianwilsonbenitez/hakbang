@@ -122,7 +122,19 @@ describe('getNodesInColumn', () => {
     expect(nodes.map((node) => node.id)).toEqual([
       'values-and-variables',
       'function-and-return',
+      'comparing-with-equals',
       'how-web-apps-work',
+    ])
+  })
+
+  it('keeps the JavaScript lessons in beginner order, if before the ternary', () => {
+    const nodes = getNodesInColumn('javascript')
+    expect(nodes.map((node) => node.id)).toEqual([
+      'decisions-in-code',
+      'choosing-with-ternary',
+      'ceiling-with-math-min',
+      'best-with-math-max',
+      'checking-a-list-with-some',
     ])
   })
 
