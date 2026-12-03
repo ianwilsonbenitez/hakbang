@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Every time you tap a line in a Hakbang bug check, the app runs a real function named isBugLine (from src/lib/bug-check.ts) to check whether you tapped the right line. It takes two inputs inside its round brackets ( ), separated by a comma: function isBugLine(bugLine, tappedLine).",
-      "tl": "Tuwing pumipindot ka ng linya sa bug check ng Hakbang, nagpapatakbo ang app ng totoong function na isBugLine (mula sa src/lib/bug-check.ts) para i-check kung tama ang napindot mong linya. Tumatanggap ito ng dalawang input sa loob ng round brackets ( ), na pinaghihiwalay ng comma: function isBugLine(bugLine, tappedLine)."
+      "en": "The new symbol in this lesson is === (three equals signs). It compares two values—numbers or text—to ask whether they are the same, and gives back true when they match or false when they do not (for example, 2 === 2 gives true, \"Yes\" === \"Yes\" gives true, and 3 === 2 gives false).",
+      "tl": "Ang bagong symbol sa lesson na ito ay === (tatlong equals signs). Kino-compare nito ang dalawang value—number man o text—para itanong kung magkapareho sila, at nagbibigay ng true kapag tugma o false kapag hindi (halimbawa, true ang 2 === 2, true ang \"Yes\" === \"Yes\", at false ang 3 === 2)."
     },
     {
-      "en": "The new symbol in this lesson is === (three equals signs). It compares two values to ask whether they are the same, and gives back true when they match or false when they do not (for example, 2 === 2 gives true, while 3 === 2 gives false).",
-      "tl": "Ang bagong symbol sa lesson na ito ay === (tatlong equals signs). Kino-compare nito ang dalawang value para itanong kung magkapareho sila, at nagbibigay ng true kapag tugma o false kapag hindi (halimbawa, true ang 2 === 2, habang false naman ang 3 === 2)."
+      "en": "Every time you tap a line in a Hakbang bug check, the app runs a function named isBugLine(bugLine, tappedLine). A comma separates the two inputs inside the round brackets ( ): the first number goes into the first name and the second goes into the second—so running isBugLine(4, 1) puts 4 into bugLine and 1 into tappedLine.",
+      "tl": "Tuwing pumipindot ka ng linya sa bug check ng Hakbang, nagpapatakbo ang app ng function na isBugLine(bugLine, tappedLine). Pinaghihiwalay ng comma ang dalawang input sa loob ng round brackets ( ): ang unang number ay napupunta sa unang pangalan at ang pangalawa ay sa pangalawa—kaya ang pag-run ng isBugLine(4, 1) ay naglalagay ng 4 sa bugLine at 1 sa tappedLine."
     },
     {
       "en": "Do not confuse === with a single =. As you learned in Unit 0A, a single = stores a new value into a variable name, while === only compares two values without changing either one.",
       "tl": "Huwag ipagpalit ang === sa isang = lang. Gaya ng natutunan mo sa Unit 0A, ang isang = ay nagtatabi ng bagong value sa isang variable name, habang ang === ay nagko-compare lang ng dalawang value nang hindi binabago ang kahit alin sa kanila."
     },
     {
-      "en": "Because tappedLine === bugLine already gives back true or false on its own, the real function in src/lib/bug-check.ts returns that answer directly in one line: return tappedLine === bugLine. In the tracer, you will step through this exact function with two different numbers to see it return false.",
-      "tl": "Dahil nagbibigay na agad ng true o false ang tappedLine === bugLine, direkta na itong nire-return ng totoong function sa src/lib/bug-check.ts sa isang linya: return tappedLine === bugLine. Sa tracer, i-step mo ang eksaktong function na ito gamit ang dalawang magkaibang number para makita itong mag-return ng false."
+      "en": "Because tappedLine === bugLine works out to true or false on its own, writing return tappedLine === bugLine makes return give back true or false directly. In the tracer, you will step through isBugLine with two different numbers to see it give back false.",
+      "tl": "Dahil true o false agad ang resulta ng tappedLine === bugLine, ang pagsulat ng return tappedLine === bugLine ay nagpapabalik agad ng true o false gamit ang return. Sa tracer, i-step mo ang isBugLine gamit ang dalawang magkaibang number para makita itong magbalik ng false."
     }
   ],
   "glossary": [
@@ -42,11 +42,6 @@
       "term": "= vs ===",
       "en": "A single = stores a value into a variable name; === compares two values without changing them.",
       "tl": "Ang isang = ay nagtatabi ng value sa variable name; ang === ay nagko-compare lang ng dalawang value nang hindi sila binabago."
-    },
-    {
-      "term": "isBugLine",
-      "en": "The real function in Hakbang (src/lib/bug-check.ts) that checks whether the line number you tapped matches the lesson's bugLine.",
-      "tl": "Ang totoong function sa Hakbang (src/lib/bug-check.ts) na nagche-check kung tugma ang line number na pinindot mo sa bugLine ng lesson."
     }
   ],
   "task": {
@@ -58,29 +53,29 @@
       {
         "id": "a",
         "text": {
-          "en": "true, because 2 === 2 compares two matching numbers",
-          "tl": "true, dahil nagko-compare ang 2 === 2 ng dalawang magkaparehong number"
+          "en": "2, because 2 === 2 gives back the right-hand number",
+          "tl": "2, dahil ibinabalik ng 2 === 2 ang number sa kanan"
         }
       },
       {
         "id": "b",
         "text": {
-          "en": "false, because === only works on text inside quotation marks",
-          "tl": "false, dahil gumagana lang ang === sa text na nasa loob ng quotation marks"
+          "en": "true, because 2 === 2 is true for equal numbers",
+          "tl": "true, dahil true ang 2 === 2 sa parehong number"
         }
       },
       {
         "id": "c",
         "text": {
-          "en": "2, because === gives back the number on the right side",
-          "tl": "2, dahil ibinabalik ng === ang number na nasa kanang bahagi"
+          "en": "false, because 2 === 2 only works on text values",
+          "tl": "false, dahil gumagana lang ang 2 === 2 sa text value"
         }
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "why": {
-      "en": "The === symbol compares tappedLine (2) and bugLine (2). Since both numbers match, tappedLine === bugLine gives back true.",
-      "tl": "Kino-compare ng === symbol ang tappedLine (2) at bugLine (2). Dahil magkapareho ang dalawang number, true ang ibinabalik ng tappedLine === bugLine."
+      "en": "The === symbol compares tappedLine (2) and bugLine (2). Since both numbers are equal, 2 === 2 gives back true.",
+      "tl": "Kino-compare ng === symbol ang tappedLine (2) at bugLine (2). Dahil pareho ang dalawang number, true ang ibinabalik ng 2 === 2."
     }
   },
   "exercise": {
@@ -95,12 +90,12 @@
     ],
     "hints": [
       {
-        "en": "Compare the two input names using three equals signs.",
-        "tl": "I-compare ang dalawang input name gamit ang tatlong equals signs."
+        "en": "Use the comparison symbol from this lesson to compare the two inputs.",
+        "tl": "Gamitin ang comparison symbol sa lesson na ito para i-compare ang dalawang input."
       },
       {
-        "en": "Put === between tappedLine and bugLine.",
-        "tl": "Maglagay ng === sa pagitan ng tappedLine at bugLine."
+        "en": "Write one input name, then ===, then the other input name.",
+        "tl": "Isulat ang isang input name, sunod ang ===, tapos ang isa pang input name."
       },
       {
         "en": "Type tappedLine === bugLine in the blank.",
@@ -113,114 +108,114 @@
       "en": "This function should give back true only when tappedLine and bugLine are the same line. Tap the line with the bug.",
       "tl": "Dapat magbalik lang ng true ang function na ito kapag parehong line ang tappedLine at bugLine. Pindutin ang line na may bug."
     },
-    "code": "function isBugLine(bugLine, tappedLine) {\n  return tappedLine = bugLine\n}",
-    "bugLine": 2,
+    "code": "function isBugLine(bugLine, tappedLine) {\n  let expected = bugLine\n  return tappedLine = expected\n}",
+    "bugLine": 3,
     "why": {
-      "en": "Line 2 uses a single =, which overwrites tappedLine with bugLine instead of comparing them. It should use === (return tappedLine === bugLine) so it gives back true or false.",
-      "tl": "Isang = lang ang gamit sa line 2, kaya pinapalitan nito ang tappedLine ng laman ng bugLine imbes na i-compare sila. Dapat === ang gamit (return tappedLine === bugLine) para true o false ang i-return nito."
+      "en": "Line 3 uses a single =, which puts expected into tappedLine and gives back a number instead of true or false. It should use === (return tappedLine === expected) to compare them and give back true or false.",
+      "tl": "Isang = lang ang gamit sa line 3, kaya inilalagay nito ang expected sa tappedLine at number ang ibinabalik imbes na true o false. Dapat === ang gamit (return tappedLine === expected) para i-compare sila at magbalik ng true o false."
     }
   },
   "check": [
     {
       "question": {
-        "en": "In a lesson where bugLine is 4, the learner taps line 1. What does isBugLine(4, 1) return?",
-        "tl": "Sa isang lesson kung saan 4 ang bugLine, pinindot ng learner ang line 1. Ano ang ire-return ng isBugLine(4, 1)?"
+        "en": "Look at isBugLine(bugLine, tappedLine) above. In a lesson, a learner runs isBugLine(5, 5). What does it return?",
+        "tl": "Tingnan ang isBugLine(bugLine, tappedLine) sa itaas. Sa isang lesson, ni-run ang isBugLine(5, 5). Ano ang ire-return nito?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "false, because 1 and 4 do not match",
-            "tl": "false, dahil magkaiba ang 1 at 4"
+            "en": "5, because 5 === 5 gives back the matching number",
+            "tl": "5, dahil ibinabalik ng 5 === 5 ang tugmang number"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "true, because both inputs are whole numbers",
-            "tl": "true, dahil parehong number ang dalawang input"
+            "en": "false, because 5 === 5 only works for different numbers",
+            "tl": "false, dahil gumagana lang ang 5 === 5 sa magkaibang number"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "4, because bugLine is bigger than tappedLine",
-            "tl": "4, dahil mas malaki ang bugLine kaysa tappedLine"
+            "en": "true, because 5 === 5 is true when both are 5",
+            "tl": "true, dahil true ang 5 === 5 kapag parehong 5"
           }
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "why": {
-        "en": "Inside isBugLine(4, 1), tappedLine is 1 and bugLine is 4. Since 1 and 4 do not match, 1 === 4 gives back false.",
-        "tl": "Sa loob ng isBugLine(4, 1), 1 ang tappedLine at 4 ang bugLine. Dahil hindi magkapareho ang 1 at 4, false ang ibinabalik ng 1 === 4."
+        "en": "Running isBugLine(5, 5) puts 5 into bugLine and 5 into tappedLine. Because both numbers are equal, 5 === 5 returns true.",
+        "tl": "Ang pag-run ng isBugLine(5, 5) ay naglalagay ng 5 sa bugLine at 5 sa tappedLine. Dahil pareho ang dalawang number, true ang ire-return ng 5 === 5."
       }
     },
     {
       "question": {
-        "en": "In another lesson, what does isBugLine(3, 7) return, and why?",
-        "tl": "Sa isa pang lesson, ano ang ire-return ng isBugLine(3, 7), at bakit?"
+        "en": "A survey app checks return reply === \"Yes\" when reply is \"Yes\". What value does \"Yes\" === \"Yes\" give back?",
+        "tl": "Nagche-check ang isang survey app ng return reply === \"Yes\" kapag \"Yes\" ang reply. Anong value ang ibinibigay ng \"Yes\" === \"Yes\"?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "3, because 3 is the first input inside ( )",
-            "tl": "3, dahil 3 ang unang input sa loob ng ( )"
+            "en": "\"Yes\", because \"Yes\" === \"Yes\" gives back the text",
+            "tl": "\"Yes\", dahil ibinabalik ng \"Yes\" === \"Yes\" ang text"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "false, because 7 === 3 is not a match",
-            "tl": "false, dahil hindi tugma ang 7 === 3"
+            "en": "true, because \"Yes\" === \"Yes\" compares equal text",
+            "tl": "true, dahil parehong text ang sa \"Yes\" === \"Yes\""
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "true, because 7 is bigger than 3 inside ( )",
-            "tl": "true, dahil mas malaki ang 7 kaysa sa 3"
+            "en": "false, because \"Yes\" === \"Yes\" only checks numbers",
+            "tl": "false, dahil sa numbers lang gumagana ang \"Yes\" === \"Yes\""
           }
         }
       ],
       "answer": "b",
       "why": {
-        "en": "In isBugLine(3, 7), the first input bugLine is 3 and the second input tappedLine is 7. Since 7 and 3 do not match, 7 === 3 returns false.",
-        "tl": "Sa isBugLine(3, 7), 3 ang unang input na bugLine at 7 ang pangalawang input na tappedLine. Dahil hindi magkapareho ang 7 at 3, false ang ire-return ng 7 === 3."
+        "en": "The === symbol works on text as well as numbers. Since both text values are \"Yes\", \"Yes\" === \"Yes\" gives back true.",
+        "tl": "Gumagana ang === sa text pati sa numbers. Dahil parehong \"Yes\" ang dalawang text value, true ang ibinabalik ng \"Yes\" === \"Yes\"."
       }
     },
     {
       "question": {
-        "en": "At a lab front desk, a function checks return ticketNumber === 12 when ticketNumber is 8. What happens to ticketNumber, and what value is returned?",
-        "tl": "Sa front desk ng isang lab, nagche-check ang isang function ng return ticketNumber === 12 kapag 8 ang ticketNumber. Ano ang mangyayari sa ticketNumber, at anong value ang ire-return?"
+        "en": "At a bakery queue, a function checks return ticketNumber === 12 when ticketNumber is 8. What value is returned?",
+        "tl": "Sa pila ng isang bakery, nagche-check ang isang function ng return ticketNumber === 12 kapag 8 ang ticketNumber. Anong value ang ire-return?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "ticketNumber stays 8, and the function returns false",
-            "tl": "Mananatiling 8 ang ticketNumber, at magre-return ang function ng false"
+            "en": "false, because 8 === 12 is false for 8 and 12",
+            "tl": "false, dahil hindi tugma ang 8 === 12"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "ticketNumber changes to 12, and the function returns true",
-            "tl": "Magiging 12 ang ticketNumber, at magre-return ang function ng true"
+            "en": "true, because 8 === 12 changes ticketNumber to 12",
+            "tl": "true, dahil binabago ng 8 === 12 ang 8 sa 12"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "ticketNumber changes to false, and the function returns 12",
-            "tl": "Magiging false ang ticketNumber, at magre-return ang function ng 12"
+            "en": "8, because 8 === 12 gives back the original number",
+            "tl": "8, dahil ibinabalik ng 8 === 12 ang dating 8"
           }
         }
       ],
       "answer": "a",
       "why": {
-        "en": "Unlike a single =, the === symbol only compares values without changing ticketNumber. Because 8 and 12 do not match, it returns false.",
-        "tl": "Hindi gaya ng isang =, nagko-compare lang ng values ang === symbol nang hindi binabago ang ticketNumber. Dahil hindi tugma ang 8 at 12, false ang ire-return nito."
+        "en": "Unlike a single =, === compares values without changing ticketNumber. Because 8 and 12 are different, 8 === 12 returns false.",
+        "tl": "Hindi gaya ng isang =, nagko-compare lang ng values ang === nang hindi binabago ang ticketNumber. Dahil magkaiba ang 8 at 12, false ang ire-return ng 8 === 12."
       }
     }
   ],

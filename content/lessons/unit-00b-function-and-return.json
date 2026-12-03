@@ -24,12 +24,12 @@
       "tl": "Sa loob ng function, ang { } ang bumabalot sa steps ng function, at ang + ay nagdadagdag ng dalawang number (ito lang ang math sa lesson na ito). Halimbawa, sa function addFee(price), kinukuha ng linyang let total = price + 50 ang input na price, dinadagdagan ng 50 pesos na delivery fee, at itinatabi ang bagong number sa total."
     },
     {
-      "en": "The word return gives one final value back out of the function, like a cashier handing back your total at the counter (for example, return total). As soon as return runs, the function stops right away—any line written after return inside that function is skipped.",
-      "tl": "Ang salitang return ang nagbibigay pabalik ng isang final value mula sa function, parang kahera na nag-aabot ng total mo sa counter (halimbawa, return total). Oras na tumakbo ang return, hihinto na agad ang function—kahit anong linya na nakasulat pagkatapos ng return sa loob ng function ay lalaktawan."
+      "en": "To run a function means telling the computer to start its steps with a real value inside the round brackets ( ). When we run addFee(100), the computer puts 100 inside price and reads the lines inside { }—so total becomes 150 (and running addFee(200) makes total 250).",
+      "tl": "Ang ibig sabihin ng i-run ang function ay utusan ang computer na simulan ang mga step nito gamit ang totoong value sa loob ng round brackets ( ). Kapag ni-run natin ang addFee(100), inilalagay ng computer ang 100 sa loob ng price at binabasa ang mga linya sa loob ng { }—kaya nagiging 150 ang total (at ang pag-run ng addFee(200) ay ginagawang 250 ang total)."
     },
     {
-      "en": "You can reuse the same function by putting different input values inside the round brackets ( ). Running addFee(100) gives back 150, while running addFee(200) gives back 250.",
-      "tl": "Pwede mong gamitin ulit ang parehong function sa paglalagay ng iba't ibang input value sa loob ng round brackets ( ). Ang pagpapatakbo ng addFee(100) ay magre-return ng 150, habang ang addFee(200) naman ay magre-return ng 250."
+      "en": "The word return gives back one final value (the output) from the function, like a cashier handing back your total at the counter (for example, return total gives back 150 when you run addFee(100)). As soon as return runs, the function stops right away—any line written after return inside that function is skipped.",
+      "tl": "Ang salitang return ang nagbibigay pabalik ng isang final value (ang output) mula sa function, parang kahera na nag-aabot ng total mo sa counter (halimbawa, nagbibigay pabalik ng 150 ang return total kapag ni-run mo ang addFee(100)). Oras na tumakbo ang return, hihinto na agad ang function—kahit anong linya na nakasulat pagkatapos ng return sa loob ng function ay lalaktawan."
     }
   ],
   "glossary": [
@@ -56,36 +56,36 @@
   ],
   "task": {
     "question": {
-      "en": "A rice shop app has this one-line function: function addSackWeight(kilos) { return kilos + 1 }. What is kilos inside the round brackets ( ), and what value does return give back when kilos is 25?",
-      "tl": "May ganitong function ang isang rice shop app: function addSackWeight(kilos) { return kilos + 1 }. Ano ang kilos sa loob ng round brackets ( ), at anong value ang ibinabalik ng return kapag 25 ang kilos?"
+      "en": "A bakery app has a function getNextQueue(current). Line 2 is let next = current + 1, and line 3 is return next. What value does running getNextQueue(14) give back?",
+      "tl": "May function na getNextQueue(current) ang isang bakery app. Ang line 2 ay let next = current + 1, at ang line 3 ay return next. Anong value ang ibinabalik kapag ni-run ang getNextQueue(14)?"
     },
     "options": [
       {
         "id": "a",
         "text": {
-          "en": "kilos is the input, and return gives back 26",
-          "tl": "Ang kilos ang input, at 26 ang ibinabalik ng return"
+          "en": "14, because current stays 14 inside the function",
+          "tl": "14, dahil nananatiling 14 ang current sa loob"
         }
       },
       {
         "id": "b",
         "text": {
-          "en": "addSackWeight is the input, and return gives back 25",
-          "tl": "Ang addSackWeight ang input, at 25 ang ibinabalik ng return"
+          "en": "15, because next stores 14 + 1 and is given back",
+          "tl": "15, dahil 14 + 1 ang nasa next na ibinabalik"
         }
       },
       {
         "id": "c",
         "text": {
-          "en": "return is the input, and kilos gives back 1",
-          "tl": "Ang return ang input, at 1 ang ibinabalik ng kilos"
+          "en": "1, because return gives back the number added on",
+          "tl": "1, dahil ang 1 na idinagdag lang ang ibinabalik"
         }
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "why": {
-      "en": "The round brackets ( ) after addSackWeight hold the input variable kilos. When kilos is 25, return kilos + 1 gives back 26.",
-      "tl": "Hawak ng round brackets ( ) pagkatapos ng addSackWeight ang input variable na kilos. Kapag 25 ang kilos, 26 ang ibinabalik ng return kilos + 1."
+      "en": "Running getNextQueue(14) puts 14 into current. Line 2 stores 15 in next, and line 3 gives back next (15).",
+      "tl": "Inilalagay ng getNextQueue(14) ang 14 sa current. Itinatabi ng line 2 ang 15 sa next, at ibinabalik ng line 3 ang next (15)."
     }
   },
   "bugCheck": {
@@ -103,104 +103,104 @@
   "check": [
     {
       "question": {
-        "en": "In the line function addSoapFee(loadPrice), why is loadPrice written inside the round brackets ( )?",
-        "tl": "Sa linyang function addSoapFee(loadPrice), bakit nakasulat ang loadPrice sa loob ng round brackets ( )?"
+        "en": "In the line function showGreeting(guestName), what is the job of guestName inside the round brackets ( )?",
+        "tl": "Sa linyang function showGreeting(guestName), ano ang trabaho ng guestName sa loob ng round brackets ( )?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "It is the input variable that receives the value passed into the function",
-            "tl": "Ito ang input variable na tumatanggap ng value na ipinapasa papasok sa function"
+            "en": "It is the input box that holds the value passed in",
+            "tl": "Ito ang input box na humahawak sa value na ipinasa"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "It is the final answer that the function sends back after finishing",
-            "tl": "Ito ang final answer na ipinapadala pabalik ng function pagkatapos tumakbo"
+            "en": "It is the final output the function gives back out",
+            "tl": "Ito ang final output na ibinabalik ng function"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "It is a plain text value because round brackets work the same as quotation marks",
-            "tl": "Isa itong text value dahil pareho lang ang round brackets at quotation marks"
+            "en": "It is plain text because round brackets act like quotes",
+            "tl": "Isa itong plain text dahil parang quotes ang round brackets"
           }
         }
       ],
       "answer": "a",
       "why": {
         "en": "The round brackets ( ) right after the function name hold the input variable that receives a value when the function runs.",
-        "tl": "Ang round brackets ( ) pagkatapos ng function name ang humahawak sa input variable na tumatanggap ng value kapag pinatakbo ang function."
+        "tl": "Ang round brackets ( ) pagkatapos ng function name ang humahawak sa input variable na tumatanggap ng value kapag ni-run ang function."
       }
     },
     {
       "question": {
-        "en": "A parking app has this function: function addParkingTax(rate) { return rate + 10 }. What value does addParkingTax(40) give back?",
-        "tl": "May ganitong function ang isang parking app: function addParkingTax(rate) { return rate + 10 }. Anong value ang ibinabalik ng addParkingTax(40)?"
+        "en": "A reading app has this function: function addPages(pagesRead) { return pagesRead + 5 }. What value does running addPages(12) give back?",
+        "tl": "May ganitong function ang isang reading app: function addPages(pagesRead) { return pagesRead + 5 }. Anong value ang ibinabalik kapag ni-run ang addPages(12)?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "40, because the input value never changes inside a function",
-            "tl": "40, dahil hindi nagbabago ang input value sa loob ng function"
+            "en": "12, because pagesRead stays 12 and 5 is not returned",
+            "tl": "12, dahil 12 lang ang pagesRead at hindi sinama ang 5"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "50, because rate starts at 40 and return gives back 40 + 10",
-            "tl": "50, dahil nagsimula ang rate sa 40 at ibinabalik ng return ang 40 + 10"
+            "en": "17, because pagesRead gets 12 and 12 + 5 is 17",
+            "tl": "17, dahil 12 ang pagesRead at 17 ang 12 + 5"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "10, because return only sends back the last number on the line",
-            "tl": "10, dahil ang huling number lang sa linya ang ibinabalik ng return"
+            "en": "5, because return only gives back the 5 at the end",
+            "tl": "5, dahil ang 5 lang sa dulo ang ibinabalik ng return"
           }
         }
       ],
       "answer": "b",
       "why": {
-        "en": "Passing 40 into addParkingTax(40) puts 40 into the input rate, and return rate + 10 gives back 50.",
-        "tl": "Ang pagpasa ng 40 sa addParkingTax(40) ay naglalagay ng 40 sa input na rate, at 50 ang ibinabalik ng return rate + 10."
+        "en": "Running addPages(12) puts 12 into pagesRead, and return pagesRead + 5 gives back 17.",
+        "tl": "Inilalagay ng addPages(12) ang 12 sa pagesRead, at 17 ang ibinabalik ng return pagesRead + 5."
       }
     },
     {
       "question": {
-        "en": "A cinema app runs function getTicketCost(seatPrice) with seatPrice set to 200. Inside the function, line 2 is let cost = seatPrice + 30, line 3 is return cost, and line 4 is cost = 0. What value does the function give back?",
-        "tl": "Pinatakbo ng isang cinema app ang function getTicketCost(seatPrice) kung saan 200 ang seatPrice. Sa loob ng function, ang line 2 ay let cost = seatPrice + 30, ang line 3 ay return cost, at ang line 4 ay cost = 0. Anong value ang ibinabalik ng function?"
+        "en": "A step-counter app runs getSteps(300) where morningSteps is the input. Line 2 is let totalSteps = morningSteps + 100, line 3 is return totalSteps, and line 4 is totalSteps = 0. What value does it give back?",
+        "tl": "Ni-run ng isang step-counter app ang getSteps(300) kung saan morningSteps ang input. Ang line 2 ay let totalSteps = morningSteps + 100, ang line 3 ay return totalSteps, at ang line 4 ay totalSteps = 0. Anong value ang ibinabalik nito?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "0, because line 4 replaces cost with 0 before the function finishes",
-            "tl": "0, dahil pinapalitan ng line 4 ng 0 ang cost bago matapos ang function"
+            "en": "0, because line 4 changes totalSteps from 400 to 0",
+            "tl": "0, dahil binabago ng line 4 ang totalSteps mula 400 sa 0"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "200, because return always gives back the original input",
-            "tl": "200, dahil laging ang original input ang ibinabalik ng return"
+            "en": "300, because return always gives back the input 300",
+            "tl": "300, dahil laging 300 na input ang ibinabalik ng return"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "230, because return on line 3 gives back cost right away and skips line 4",
-            "tl": "230, dahil ibinabalik agad ng return sa line 3 ang cost at nilalaktawan ang line 4"
+            "en": "400, because line 3 gives back 400 and skips line 4",
+            "tl": "400, dahil bigay agad ng line 3 ang 400, laktaw line 4"
           }
         }
       ],
       "answer": "c",
       "why": {
-        "en": "Line 2 stores 230 in cost, and line 3 runs return cost, which sends back 230 and stops the function immediately before line 4 can run.",
-        "tl": "Itinabi ng line 2 ang 230 sa cost, at pinatakbo ng line 3 ang return cost na nagbabalik agad ng 230 at nagpapahinto sa function bago pa tumakbo ang line 4."
+        "en": "Line 2 stores 400 in totalSteps, and line 3 runs return totalSteps, which gives back 400 and stops the function right away before line 4 can run.",
+        "tl": "Itinabi ng line 2 ang 400 sa totalSteps, at pinatakbo ng line 3 ang return totalSteps na nagbibigay pabalik ng 400 at nagpapahinto agad sa function bago pa tumakbo ang line 4."
       }
     }
   ],
@@ -208,12 +208,12 @@
     "code": "function addFee(price) {\n  let total = price + 50\n  return total\n  total = 0\n}",
     "predict": {
       "question": {
-        "en": "Before stepping: what value does addFee return when price is 100?",
-        "tl": "Bago i-step: anong value ang ire-return ng addFee kapag 100 ang price?"
+        "en": "Before stepping: what value does addFee give back when price is 100?",
+        "tl": "Bago i-step: anong value ang ibinabalik ng addFee kapag 100 ang price?"
       },
       "answer": {
-        "en": "150, because line 2 stores 150 in total and line 3 returns it right away, skipping line 4.",
-        "tl": "150, dahil itinabi ng line 2 ang 150 sa total at ni-return agad ito ng line 3, kaya nalaktawan ang line 4."
+        "en": "150, because line 2 stores 150 in total and line 3 gives it back right away, skipping line 4.",
+        "tl": "150, dahil itinabi ng line 2 ang 150 sa total at ibinalik agad ito ng line 3, kaya nalaktawan ang line 4."
       }
     },
     "steps": [
@@ -248,8 +248,8 @@
           4
         ],
         "note": {
-          "en": "Line 3 runs return total, which gives back 150 and stops the function immediately, so line 4 is skipped.",
-          "tl": "Pinatakbo ng line 3 ang return total, na nag-return ng 150 at nagpahinto agad sa function, kaya nilaktawan ang line 4."
+          "en": "Line 3 runs return total, which gives back 150 to where addFee(100) was run and stops the function right away, so line 4 is skipped.",
+          "tl": "Pinatakbo ng line 3 ang return total, na nagbibigay pabalik ng 150 sa pinag-runan ng addFee(100) at nagpapahinto agad sa function, kaya nilaktawan ang line 4."
         }
       }
     ]
