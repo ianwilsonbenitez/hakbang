@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   MAX_HINTS,
+  answerKey,
   answerToShow,
   canUnlockMoreHints,
   isAcceptedAnswer,
@@ -43,6 +44,37 @@ describe('isAcceptedAnswer', () => {
 
   it('rejects an empty answer', () => {
     expect(isAcceptedAnswer(accepted, '   ')).toBe(false)
+  })
+
+  it('accepts an answer with no spaces around symbols', () => {
+    expect(isAcceptedAnswer(['days <= 30'], 'days<=30')).toBe(true)
+    expect(isAcceptedAnswer(['Math.min(hintsUsed + 1, MAX_HINTS)'], 'Math.min(hintsUsed+1,MAX_HINTS)')).toBe(true)
+  })
+
+  it("treats ' and \" as the same quote", () => {
+    expect(isAcceptedAnswer(['"tl" : "en"'], "'tl':'en'")).toBe(true)
+  })
+
+  it('ignores a final semicolon', () => {
+    expect(isAcceptedAnswer(['tappedLine === bugLine'], 'tappedLine === bugLine;')).toBe(true)
+  })
+
+  it('still needs the space between two words', () => {
+    expect(isAcceptedAnswer(['return true'], 'returntrue')).toBe(false)
+  })
+
+  it('does not turn = = = into ===', () => {
+    expect(isAcceptedAnswer(['a === b'], 'a = = = b')).toBe(false)
+  })
+
+  it('rejects an answer that is only a semicolon', () => {
+    expect(isAcceptedAnswer(['else'], ' ; ')).toBe(false)
+  })
+})
+
+describe('answerKey', () => {
+  it('drops spaces next to symbols, unifies quotes and drops a final ;', () => {
+    expect(answerKey("  'tl'  :  'en' ; ")).toBe('"tl":"en"')
   })
 })
 

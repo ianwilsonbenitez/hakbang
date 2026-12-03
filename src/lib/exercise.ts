@@ -8,9 +8,39 @@ export function normalizeAnswer(text: string): string {
   return text.trim().replace(/\s+/g, ' ')
 }
 
+const OPERATOR_CHARS = '=<>!&|+-*/%'
+
+function isWordChar(char: string): boolean {
+  return /\w/.test(char)
+}
+
+// A space only matters between two words ("return true") or two operator
+// characters ("= =" is not "=="). Every other space can go: "days <= 30" and
+// "days<=30" mean the same thing.
+function isSpaceNeeded(before: string, after: string): boolean {
+  if (isWordChar(before) && isWordChar(after)) return true
+  return OPERATOR_CHARS.includes(before) && OPERATOR_CHARS.includes(after)
+}
+
+// The form two answers are compared in, so a beginner is not marked wrong for
+// spacing, ' versus ", or a final ; that does not change what the code means.
+export function answerKey(text: string): string {
+  const squeezed = normalizeAnswer(text)
+    .replace(/'/g, '"')
+    .replace(/[\s;]+$/, '')
+  let key = ''
+  for (let i = 0; i < squeezed.length; i++) {
+    const char = squeezed[i]
+    if (char === ' ' && !isSpaceNeeded(squeezed[i - 1], squeezed[i + 1])) continue
+    key += char
+  }
+  return key
+}
+
 export function isAcceptedAnswer(acceptedAnswers: string[], answer: string): boolean {
-  const cleaned = normalizeAnswer(answer)
-  return acceptedAnswers.some((accepted) => normalizeAnswer(accepted) === cleaned)
+  const key = answerKey(answer)
+  if (key === '') return false
+  return acceptedAnswers.some((accepted) => answerKey(accepted) === key)
 }
 
 // Hints unlock in order: 0 -> 1 -> 2 -> 3, and stop at 3.

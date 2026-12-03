@@ -100,7 +100,7 @@ The importer rejects a lesson if any such field is missing `en` or `tl`.
 - `check`: exactly 3 questions, each shaped like `task`. The app shows them with no hints.
 - `answer` (in `task` and in every `check` question) must match one option `id`.
 - `bugLine` counts from 1 and must be inside the code (not more than its number of lines).
-- `exercise.acceptedAnswers`: 1 or more strings. The app trims the learner's answer and squeezes repeated spaces before comparing, so list only real alternatives, not spacing variants.
+- `exercise.acceptedAnswers`: 1 or more strings. Before comparing, the app ignores spaces next to symbols (`days<=30` = `days <= 30`), treats `'` and `"` as the same, and ignores a final `;`. So list only real alternatives (for example `a === b` and `b === a`), not spacing, quote or semicolon variants. (Ian approved, Dec 3, 2026.)
 - Code strings use `\n` for new lines, under 15 lines.
 
 ## Diagram
