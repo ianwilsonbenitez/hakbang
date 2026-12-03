@@ -5,44 +5,22 @@ const allParts = { hasTracer: true, hasExercise: true, hasBugCheck: true }
 const noParts = { hasTracer: false, hasExercise: false, hasBugCheck: false }
 
 describe('getLessonSteps', () => {
-  it('gives all seven steps in order for a lesson with every part', () => {
-    expect(getLessonSteps(allParts)).toEqual([
-      'picture',
-      'explain',
-      'task',
-      'trace',
-      'build',
-      'check',
-      'debug',
-    ])
+  it('gives all six steps in order for a lesson with every part: read and debug before building', () => {
+    expect(getLessonSteps(allParts)).toEqual(['picture', 'explain', 'trace', 'debug', 'build', 'check'])
   })
 
-  it('gives only the four basic steps when there are no optional parts', () => {
-    expect(getLessonSteps(noParts)).toEqual(['picture', 'explain', 'task', 'check'])
+  it('gives only the three basic steps when there are no optional parts', () => {
+    expect(getLessonSteps(noParts)).toEqual(['picture', 'explain', 'check'])
   })
 
   it('leaves out only the steps the lesson does not have', () => {
-    expect(getLessonSteps({ ...noParts, hasTracer: true })).toEqual([
-      'picture',
-      'explain',
-      'task',
-      'trace',
-      'check',
-    ])
-    expect(getLessonSteps({ ...noParts, hasExercise: true })).toEqual([
-      'picture',
-      'explain',
-      'task',
-      'build',
-      'check',
-    ])
-    expect(getLessonSteps({ ...noParts, hasBugCheck: true })).toEqual([
-      'picture',
-      'explain',
-      'task',
-      'check',
-      'debug',
-    ])
+    expect(getLessonSteps({ ...noParts, hasTracer: true })).toEqual(['picture', 'explain', 'trace', 'check'])
+    expect(getLessonSteps({ ...noParts, hasExercise: true })).toEqual(['picture', 'explain', 'build', 'check'])
+    expect(getLessonSteps({ ...noParts, hasBugCheck: true })).toEqual(['picture', 'explain', 'debug', 'check'])
+  })
+
+  it('has no separate task step: the task sits on the Explain step', () => {
+    expect(getLessonSteps(allParts)).not.toContain('task')
   })
 })
 
@@ -51,7 +29,7 @@ describe('nextStep', () => {
 
   it('goes forward one step at a time', () => {
     expect(nextStep(steps, 'picture')).toBe('explain')
-    expect(nextStep(steps, 'task')).toBe('check')
+    expect(nextStep(steps, 'explain')).toBe('check')
   })
 
   it('stays on the last step of a short list', () => {
@@ -63,7 +41,7 @@ describe('previousStep', () => {
   const steps = getLessonSteps(allParts)
 
   it('goes back one step at a time', () => {
-    expect(previousStep(steps, 'debug')).toBe('check')
+    expect(previousStep(steps, 'debug')).toBe('trace')
     expect(previousStep(steps, 'explain')).toBe('picture')
   })
 
@@ -79,9 +57,9 @@ describe('isStepDone', () => {
     }
   })
 
-  it('task follows taskPassed', () => {
-    expect(isStepDone('task', { taskPassed: true })).toBe(true)
-    expect(isStepDone('task', { taskPassed: false })).toBe(false)
+  it('explain follows taskPassed, because the task sits on the Explain step', () => {
+    expect(isStepDone('explain', { taskPassed: true })).toBe(true)
+    expect(isStepDone('explain', { taskPassed: false })).toBe(false)
   })
 
   it('build follows exerciseSolved', () => {
@@ -99,10 +77,9 @@ describe('isStepDone', () => {
     expect(isStepDone('debug', { bugCheckPassed: true, bugCheckExplained: true })).toBe(true)
   })
 
-  it('picture, explain and trace are never done', () => {
+  it('picture and trace are never done', () => {
     const full = { taskPassed: true, exerciseSolved: true, checkBestScore: 3 }
     expect(isStepDone('picture', full)).toBe(false)
-    expect(isStepDone('explain', full)).toBe(false)
     expect(isStepDone('trace', full)).toBe(false)
   })
 })

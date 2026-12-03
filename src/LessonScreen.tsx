@@ -176,7 +176,6 @@ export function LessonScreen({
   const stepLabels: Record<LessonStep, string> = {
     picture: t.stepPicture,
     explain: t.stepExplain,
-    task: t.stepTask,
     trace: t.stepTrace,
     build: t.stepBuild,
     check: t.stepCheck,
@@ -225,7 +224,8 @@ export function LessonScreen({
       <div className="mt-6">
         {step === 'picture' && <PictureStep lesson={lesson} />}
         {step === 'explain' && <ExplainStep lesson={lesson} />}
-        <div className={stepClass('task')}>
+        {/* The task sits under the explanation, so one screen holds "read it, then try it". */}
+        <div className={'mt-6 ' + stepClass('explain')}>
           <TaskStep lesson={lesson} onTaskPassed={onTaskPassed} />
         </div>
         {lesson.tracer !== undefined && (
