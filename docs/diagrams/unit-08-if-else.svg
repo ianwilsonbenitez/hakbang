@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Fork diagram for if / else: input language = &quot;tl&quot; enters the condition check (is language &quot;tl&quot;?), which is true. The flow splits into two paths: the true path runs the if block (return &quot;Kumusta&quot;), while the false path (else block, return &quot;Hello&quot;) is skipped. Only one path runs, returning &quot;Kumusta&quot;.">
+  <title>Fork diagram for if / else: input language = "tl" enters the condition check (is language "tl"?), which is true. The flow splits into two paths: the true path runs the if block (return "Kumusta"), while the false path (else block, return "Hello") is skipped. Only one path runs, returning "Kumusta".</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Box 1: Input -->
+    <rect x="24" y="12" width="312" height="62" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="36" text-anchor="middle" font-size="15" font-weight="600">1. Input in ( )</text>
+    <text x="180" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" opacity="0.85">language = "tl"</text>
+
+    <!-- Arrow 1: Input -> Condition -->
+    <line x1="180" y1="78" x2="180" y2="100" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="174,93 180,101 186,93" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Box 2: Condition -->
+    <rect x="24" y="106" width="312" height="68" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="2" />
+    <text x="180" y="132" text-anchor="middle" font-size="15" font-weight="600">2. Check condition in if ( )</text>
+    <text x="180" y="157" text-anchor="middle" font-size="14" opacity="0.9">is language "tl"? → true</text>
+
+    <!-- Fork Arrow Left (true path - taken) -->
+    <line x1="132" y1="178" x2="94" y2="214" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    <polyline points="92,205 93,215 103,213" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="96" y="194" text-anchor="end" font-size="14" font-weight="600">true</text>
+
+    <!-- Fork Arrow Right (false path - skipped) -->
+    <line x1="228" y1="178" x2="266" y2="214" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45" stroke-linecap="round" />
+    <polyline points="257,213 267,215 268,205" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="264" y="194" text-anchor="start" font-size="14" opacity="0.78">false</text>
+
+    <!-- Left Box: if block (runs) -->
+    <rect x="18" y="220" width="152" height="102" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" />
+    <text x="94" y="246" text-anchor="middle" font-size="14" font-weight="600">if { } runs</text>
+    <text x="94" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">return "Kumusta"</text>
+    <text x="94" y="302" text-anchor="middle" font-size="13" opacity="0.85">path taken</text>
+
+    <!-- Right Box: else block (skipped) -->
+    <rect x="190" y="220" width="152" height="102" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="266" y="246" text-anchor="middle" font-size="14" font-weight="600" opacity="0.78">else { } skipped</text>
+    <text x="266" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" opacity="0.78">return "Hello"</text>
+    <text x="266" y="302" text-anchor="middle" font-size="13" opacity="0.78">not run</text>
+
+    <!-- Bottom summary box -->
+    <rect x="24" y="340" width="312" height="46" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="180" y="368" text-anchor="middle" font-size="14" font-weight="600">Output: "Kumusta" (one path only)</text>
+  </g>
+</svg>

@@ -44,6 +44,7 @@ export const en = {
   nodeCeilingWithMathMin: 'A ceiling with Math.min',
   nodeBestWithMathMax: 'Keeping the best with Math.max',
   nodeCheckingListWithSome: 'Checking a list with .some',
+  nodeIfAndElse: 'Choosing with if / else',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

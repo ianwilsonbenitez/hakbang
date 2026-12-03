@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-08-if-else",
+  "unit": 8,
+  "title": {
+    "en": "Two paths with if / else",
+    "tl": "Dalawang path gamit ang if / else"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-08-if-else.svg",
+    "alt": {
+      "en": "Fork diagram for if / else: input language = \"tl\" enters the condition check (is language \"tl\"?), which is true. The flow splits into two paths: the true path runs the if block (return \"Kumusta\"), while the false path (else block, return \"Hello\") is skipped. Only one path runs, returning \"Kumusta\".",
+      "tl": "Fork diagram para sa if / else: papasok ang input na language = \"tl\" sa condition check (\"tl\" ba ang language?), na true. Nahahati ang daloy sa dalawang path: tatakbo ang if block sa true path (return \"Kumusta\"), habang nilalaktawan ang false path (else block, return \"Hello\"). Isang path lang ang tumatakbo, kaya \"Kumusta\" ang nire-return."
+    }
+  },
+  "explain": [
+    {
+      "en": "Many programs need to choose between two actions—like greeting a user in Taglish or in English. In JavaScript, if and else create a fork in the road where the computer picks ONE of two paths, and never runs both.",
+      "tl": "Maraming program ang kailangang pumili sa pagitan ng dalawang action—gaya ng pagbati sa user sa Taglish o sa English. Sa JavaScript, gumagawa ang if at else ng sanga sa daan kung saan ISA lang sa dalawang path ang pinipili ng computer, at hindi kailanman sabay."
+    },
+    {
+      "en": "Right after if, we write a condition inside round brackets ( )—a check that gives back true or false, such as language === \"tl\" (remember === from Unit 2 compares two values, like numbers or text, to see if they match). Right after the condition, curly braces { } wrap a block of code lines that belong together.",
+      "tl": "Pagkatapos ng if, nagsusulat tayo ng condition sa loob ng round brackets ( )—isang check na nagbibigay ng true o false, gaya ng language === \"tl\" (tandaan na ang === mula Unit 2 ay nagko-compare ng dalawang value, gaya ng number o text, kung magkapareho sila). Pagkatapos ng condition, binabalot ng curly braces { } ang isang block ng mga linya ng code na magkakasama."
+    },
+    {
+      "en": "When the condition in if ( ) is true, the computer runs the lines inside the if block and completely skips the else block. When the condition is false, the computer skips the if block and runs the else block instead.",
+      "tl": "Kapag true ang condition sa loob ng if ( ), pinatatakbo ng computer ang mga linya sa loob ng if block at nilalaktawan nang buo ang else block. Kapag false naman ang condition, nilalaktawan ng computer ang if block at ang else block ang pinatatakbo nito."
+    },
+    {
+      "en": "For example, in greet(language), if (language === \"tl\") { return \"Kumusta\" } else { return \"Hello\" } gives back \"Kumusta\" for \"tl\", and \"Hello\" for any other value. Every time the function runs, exactly one block runs—and return hands that answer back right away.",
+      "tl": "Halimbawa, sa greet(language), ang if (language === \"tl\") { return \"Kumusta\" } else { return \"Hello\" } ay nagbabalik ng \"Kumusta\" para sa \"tl\", at \"Hello\" para sa kahit anong ibang value. Tuwing tumatakbo ang function, eksaktong isang block lang ang tatakbo—at agad na ibinabalik ng return ang sagot."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "if",
+      "en": "Starts a check in round brackets ( ) and runs its { } block only when the condition is true.",
+      "tl": "Nagsisimula ng check sa loob ng round brackets ( ) at pinatatakbo lang ang { } block nito kapag true ang condition."
+    },
+    {
+      "term": "else",
+      "en": "Follows an if block and holds the backup { } block that runs whenever the if condition is false.",
+      "tl": "Kasunod ng if block. Ito ang backup na { } block na tumatakbo tuwing false ang if condition."
+    },
+    {
+      "term": "condition",
+      "en": "The check inside round brackets ( ) after if that gives back true or false, such as language === \"tl\".",
+      "tl": "Ang check sa loob ng round brackets ( ) pagkatapos ng if na nagbibigay ng true o false, gaya ng language === \"tl\"."
+    },
+    {
+      "term": "block",
+      "en": "A group of code lines wrapped inside curly braces { } that run together or get skipped together.",
+      "tl": "Isang grupo ng mga linya ng code na nakabalot sa curly braces { } na sabay tumatakbo o sabay nilalaktawan."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A neighborhood shop has this function: function getDeliveryFee(area) { if (area === \"local\") { return 30 } else { return 80 } }. A customer orders from \"provincial\". What does getDeliveryFee(\"provincial\") return?",
+      "tl": "May ganitong function ang isang tindahan: function getDeliveryFee(area) { if (area === \"local\") { return 30 } else { return 80 } }. Umorder ang customer mula sa \"provincial\". Ano ang ire-return ng getDeliveryFee(\"provincial\")?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "30, because the if block always runs before the else block",
+          "tl": "30, dahil laging nauunang tumakbo ang if block bago ang else"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "80, because the condition is false so else runs",
+          "tl": "80, dahil false ang condition kaya ang else ang tatakbo"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "30 and 80, because both the if block and else block run once",
+          "tl": "30 at 80, dahil parehong tumatakbo ang if block at else block"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "Because \"provincial\" === \"local\" is false, the computer skips the if block (return 30) and runs only the else block, returning 80.",
+      "tl": "Dahil false ang \"provincial\" === \"local\", nilalaktawan ng computer ang if block (return 30) at ang else block lang ang pinatatakbo, kaya 80 ang nire-return."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so the function returns \"Hello\" whenever the if condition is false.",
+      "tl": "Punan ang patlang para mag-return ng \"Hello\" ang function tuwing false ang if condition."
+    },
+    "code": "function greet(language) {\n  if (language === \"tl\") {\n    return \"Kumusta\"\n  } ____ {\n    return \"Hello\"\n  }\n}",
+    "acceptedAnswers": [
+      "else"
+    ],
+    "hints": [
+      {
+        "en": "Use the word that starts the second path, the one that runs when the if condition is false.",
+        "tl": "Gamitin ang salita na nagsisimula ng pangalawang path, ang tumatakbo kapag false ang if condition."
+      },
+      {
+        "en": "It is a four-letter word placed right between } and {.",
+        "tl": "Isa itong apat na letrang salita na inilalagay sa pagitan ng } at {."
+      },
+      {
+        "en": "Type else in the blank.",
+        "tl": "I-type ang else sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This shop function should return \"Welcome\" when status is \"open\", and \"Closed\" for anything else. Tap the line with the bug.",
+      "tl": "Dapat mag-return ng \"Welcome\" ang shop function na ito kapag \"open\" ang status, at \"Closed\" kapag iba. Pindutin ang line na may bug."
+    },
+    "code": "function checkStore(status) {\n  if (status === \"open\") {\n    return \"Welcome\"\n  } else {\n    return \"Welcome\"\n  }\n}",
+    "bugLine": 5,
+    "why": {
+      "en": "Line 5 inside the else block returns \"Welcome\", so the function says \"Welcome\" even when status is not \"open\". It should say return \"Closed\" so the false path returns the right message.",
+      "tl": "Nagre-return ng \"Welcome\" ang line 5 sa loob ng else block, kaya \"Welcome\" pa rin ang sagot kahit hindi \"open\" ang status. Dapat return \"Closed\" ang nakasulat para tamang mensahe ang ibalik ng false path."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at greet(language) above. When language is \"tl\", what does greet(\"tl\") return and what happens to the else block?",
+        "tl": "Tingnan ang greet(language) sa itaas. Kapag \"tl\" ang language, ano ang ire-return ng greet(\"tl\") at ano ang mangyayari sa else block?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Hello\", because the else block always runs last in the function",
+            "tl": "\"Hello\", dahil laging huling tumatakbo ang else block sa function"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Kumusta\" and \"Hello\", because both blocks run top to bottom",
+            "tl": "\"Kumusta\" at \"Hello\", dahil parehong tumatakbo ang dalawang block"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Kumusta\", because the condition is true and else is skipped",
+            "tl": "\"Kumusta\", dahil true ang condition at nilalaktawan ang else"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "When language is \"tl\", the condition \"tl\" === \"tl\" is true. The computer runs the if block (returning \"Kumusta\") and skips the else block.",
+        "tl": "Kapag \"tl\" ang language, true ang condition na \"tl\" === \"tl\". Pinatatakbo ng computer ang if block (nire-return ang \"Kumusta\") at nilalaktawan ang else block."
+      }
+    },
+    {
+      "question": {
+        "en": "Look at greet(language) above. What does greet(\"jp\") return when language is \"jp\"?",
+        "tl": "Tingnan ang greet(language) sa itaas. Ano ang ire-return ng greet(\"jp\") kapag \"jp\" ang language?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Hello\", because \"jp\" === \"tl\" is false so the else block runs",
+            "tl": "\"Hello\", dahil false ang \"jp\" === \"tl\" kaya ang else block ang tatakbo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Kumusta\", because \"jp\" is text so the if block runs by default",
+            "tl": "\"Kumusta\", dahil text ang \"jp\" kaya ang if block ang tatakbo agad"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, because else only runs when language is exactly \"en\"",
+            "tl": "Wala, dahil tatakbo lang ang else kapag eksaktong \"en\" ang language"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "The else block catches every case where the condition is false. Because \"jp\" === \"tl\" is false, the if block is skipped and else returns \"Hello\".",
+        "tl": "Sinasalo ng else block ang lahat ng pagkakataon na false ang condition. Dahil false ang \"jp\" === \"tl\", nilalaktawan ang if block at \"Hello\" ang nire-return ng else."
+      }
+    },
+    {
+      "question": {
+        "en": "In any if / else check, how many of the two { } blocks can run during one function call?",
+        "tl": "Sa kahit anong if / else check, ilan sa dalawang { } block ang pwedeng tumakbo sa isang pagtawag ng function?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Both blocks run in order whenever the condition is true",
+            "tl": "Parehong block ang tumatakbo nang sunod kapag true ang condition"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Exactly one block runs—either if or else, never both",
+            "tl": "Eksaktong isang block lang—if o else lang, hindi sabay"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Zero blocks can run if the condition gives back false",
+            "tl": "Walang block na tatakbo kapag false ang resulta ng condition"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "An if / else fork always picks one path: if the condition is true, only the if block runs; if it is false, only the else block runs.",
+        "tl": "Laging isang path lang ang pinipili ng if / else: kapag true ang condition, ang if block lang ang tatakbo; kapag false, ang else block lang."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function greet(language) {\n  if (language === \"tl\") {\n    return \"Kumusta\"\n  } else {\n    return \"Hello\"\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does greet return when language is \"en\"?",
+        "tl": "Bago i-step: ano ang ire-return ng greet kapag \"en\" ang language?"
+      },
+      "answer": {
+        "en": "\"Hello\", because \"en\" === \"tl\" is false, so the computer skips line 3 and runs line 5 inside else.",
+        "tl": "\"Hello\", dahil false ang \"en\" === \"tl\", kaya nilalaktawan ng computer ang line 3 at pinatatakbo ang line 5 sa loob ng else."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "language": "\"en\""
+        },
+        "note": {
+          "en": "The function greet starts with language set to \"en\" inside the round brackets ( ).",
+          "tl": "Nagsimula ang function na greet kung saan \"en\" ang language sa loob ng round brackets ( )."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "language": "\"en\""
+        },
+        "condition": "\"en\" === \"tl\" → false",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Line 2 checks the condition \"en\" === \"tl\", which is false. The computer skips the if block on line 3 and moves to else.",
+          "tl": "Chine-check ng line 2 ang condition na \"en\" === \"tl\", na false. Nilalaktawan ng computer ang if block sa line 3 at lumilipat sa else."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "language": "\"en\""
+        },
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Inside the else block, line 5 runs and returns \"Hello\". Only this path ran.",
+          "tl": "Sa loob ng else block, tumatakbo ang line 5 at nagre-return ng \"Hello\". Itong path lang ang tumakbo."
+        }
+      }
+    ]
+  }
+}

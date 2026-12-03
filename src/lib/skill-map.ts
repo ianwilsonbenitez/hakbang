@@ -45,6 +45,13 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeHowWebAppsWork',
     lessonId: 'unit-01-how-web-apps-work',
   },
+  // if / else on its own first; the order of several ifs comes after.
+  {
+    id: 'if-and-else',
+    column: 'javascript',
+    titleKey: 'nodeIfAndElse',
+    lessonId: 'unit-08-if-else',
+  },
   // Before the ternary, because ? : is a short if.
   {
     id: 'decisions-in-code',
