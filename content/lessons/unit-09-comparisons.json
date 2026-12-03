@@ -221,7 +221,7 @@
       ],
       "answer": "c",
       "why": {
-        "en": "Because 15 is not strictly smaller than 15, 15 < 15 is false. Adding = in <= includes equal numbers, so 15 <= 15 is true.",
+        "en": "Because 15 is not smaller than 15, 15 < 15 is false. Adding = in <= includes equal numbers, so 15 <= 15 is true.",
         "tl": "Dahil hindi naman mas maliit ang 15 sa 15, false ang 15 < 15. Kapag may = sa <=, kasama ang parehong number, kaya true ang 15 <= 15."
       }
     }

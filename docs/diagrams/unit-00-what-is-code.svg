@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Two-part beginner guide: Top box shows a computer reading 3 numbered steps from top to bottom (1 Boil hot water with the ▶ arrow pointing to it, 2 Pour coffee into mug, 3 Add hot water and stir). Bottom box shows Hakbang's 3 skill map pips: Level 1 Understands, Level 2 Builds with AI, and Level 3 Debugs and explains alone.">
+  <title>Two-part beginner guide: Top box shows a computer reading 3 numbered steps from top to bottom (1 Boil hot water with the ▶ arrow pointing to it, 2 Pour coffee into mug, 3 Add hot water and stir). Bottom box shows Hakbang's 3 skill map pips: Level 1 Understands, Level 2 Builds with AI, and Level 3 Debugs and explains alone.</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Box 1: Top-to-bottom reading -->
+    <rect x="20" y="14" width="320" height="202" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.8" stroke-width="1.75" />
+    <text x="180" y="40" text-anchor="middle" font-size="15.5" font-weight="600">Code runs top to bottom</text>
+
+    <!-- Highlight box on line 1 -->
+    <rect x="36" y="56" width="288" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5" />
+    <text x="50" y="78" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">▶ 1  Boil hot water</text>
+
+    <!-- Downward arrow showing order -->
+    <line x1="56" y1="96" x2="56" y2="112" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="52,108 56,113 60,108" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Line 2 -->
+    <text x="66" y="128" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.88">2  Pour coffee into mug</text>
+
+    <!-- Downward arrow -->
+    <line x1="56" y1="136" x2="56" y2="152" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="52,148 56,153 60,148" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Line 3 -->
+    <text x="66" y="168" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.88">3  Add hot water and stir</text>
+
+    <!-- Caption -->
+    <text x="180" y="200" text-anchor="middle" font-size="12.5" opacity="0.85">Lines start at 1. ▶ = line being read now</text>
+
+    <!-- Box 2: 3 mastery pips -->
+    <rect x="20" y="230" width="320" height="156" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5" />
+    <text x="180" y="256" text-anchor="middle" font-size="15" font-weight="600">Your 3 pips on the skill map</text>
+
+    <!-- Pip Row 1: Level 1 -->
+    <circle cx="42" cy="288" r="5" fill="currentColor" />
+    <circle cx="58" cy="288" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <circle cx="74" cy="288" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <text x="92" y="293" text-anchor="start" font-size="13" font-weight="600">Level 1: Understands</text>
+
+    <!-- Pip Row 2: Level 2 -->
+    <circle cx="42" cy="322" r="5" fill="currentColor" />
+    <circle cx="58" cy="322" r="5" fill="currentColor" />
+    <circle cx="74" cy="322" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <text x="92" y="327" text-anchor="start" font-size="13" font-weight="600">Level 2: Builds with AI</text>
+
+    <!-- Pip Row 3: Level 3 -->
+    <circle cx="42" cy="356" r="5" fill="currentColor" />
+    <circle cx="58" cy="356" r="5" fill="currentColor" />
+    <circle cx="74" cy="356" r="5" fill="currentColor" />
+    <text x="92" y="361" text-anchor="start" font-size="13" font-weight="600">Level 3: Debugs and explains alone</text>
+  </g>
+</svg>

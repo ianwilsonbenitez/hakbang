@@ -20,6 +20,13 @@ export type SkillNode = {
 // Beginner order: each lesson uses only ideas from the lessons before it.
 // The first unfinished node is suggested next, so this order guides the learner.
 export const SKILL_NODES: SkillNode[] = [
+  // The very first lesson: how code is read, and how to use Hakbang itself.
+  {
+    id: 'what-is-code',
+    column: 'foundations',
+    titleKey: 'nodeWhatIsCode',
+    lessonId: 'unit-00-what-is-code',
+  },
   {
     id: 'values-and-variables',
     column: 'foundations',
@@ -32,18 +39,11 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeFunctionAndReturn',
     lessonId: 'unit-00b-function-and-return',
   },
-  // Before "how web apps work", because its exercise uses ===.
   {
     id: 'comparing-with-equals',
     column: 'foundations',
     titleKey: 'nodeComparingWithEquals',
     lessonId: 'unit-02-isbugline',
-  },
-  {
-    id: 'how-web-apps-work',
-    column: 'foundations',
-    titleKey: 'nodeHowWebAppsWork',
-    lessonId: 'unit-01-how-web-apps-work',
   },
   // if / else on its own first; the order of several ifs comes after.
   {
@@ -57,6 +57,13 @@ export const SKILL_NODES: SkillNode[] = [
     column: 'javascript',
     titleKey: 'nodeComparingNumbers',
     lessonId: 'unit-09-comparisons',
+  },
+  // After if / else and ===, because its exercise, tracer and bug check use both.
+  {
+    id: 'how-web-apps-work',
+    column: 'javascript',
+    titleKey: 'nodeHowWebAppsWork',
+    lessonId: 'unit-01-how-web-apps-work',
   },
   // Before the ternary, because ? : is a short if.
   {

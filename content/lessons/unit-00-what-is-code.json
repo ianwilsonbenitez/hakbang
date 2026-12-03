@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-00-what-is-code",
+  "unit": 0,
+  "title": {
+    "en": "What is code?",
+    "tl": "Ano ang code?"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-00-what-is-code.svg",
+    "alt": {
+      "en": "Two-part beginner guide: Top box shows a computer reading 3 numbered steps from top to bottom (1 Boil hot water with the ▶ arrow pointing to it, 2 Pour coffee into mug, 3 Add hot water and stir). Bottom box shows Hakbang's 3 skill map pips: Level 1 Understands, Level 2 Builds with AI, and Level 3 Debugs and explains alone.",
+      "tl": "Dalawang bahaging gabay para sa beginner: Ipinapakita ng box sa itaas ang computer na nagbabasa ng 3 linyang may numero mula taas pababa (1 Boil hot water na tinuturo ng ▶ arrow, 2 Pour coffee into mug, 3 Add hot water and stir). Ipinapakita ng box sa ibaba ang 3 pips sa skill map ng Hakbang: Level 1 Understands, Level 2 Builds with AI, at Level 3 Debugs and explains alone."
+    }
+  },
+  "explain": [
+    {
+      "en": "Code is simply a list of step-by-step instructions written for a computer, much like a recipe for coffee or rice. Normally, the computer reads your instructions from TOP TO BOTTOM, one line at a time, in exact order—later lessons show ways to skip lines.",
+      "tl": "Ang code ay simpleng listahan ng sunod-sunod na instructions para sa computer, parang recipe ng kape o sinaing. Karaniwan, binabasa ng computer ang instructions mula TAAS PABABA, paisa-isang linya, sa eksaktong ayos—sa mga susunod na lesson, makikita mo kung paano nilalaktawan ang ilang linya."
+    },
+    {
+      "en": "Every line of code gets a line number starting at 1 (line 1, line 2, line 3, and so on), so you can point to an exact line—or spot a bug (a mistake in the steps). In Hakbang's code tracer, the ▶ arrow points at the line the computer is reading right now, normally moving down one line each time you step. The table next to the code shows what the computer remembers at each step—you will learn more about it in the next lesson.",
+      "tl": "May line number ang bawat linya ng code na nagsisimula sa 1 (line 1, line 2, line 3, at tuloy-tuloy), para madaling ituro ang eksaktong linya—o makahanap ng bug (mali sa mga hakbang). Sa code tracer ng Hakbang, itinuturo ng ▶ arrow ang linya na binabasa ng computer ngayon, na karaniwang bumababa nang paisa-isang linya bawat step mo. Ipinapakita ng table sa tabi ng code kung ano ang tinatandaan ng computer sa bawat step—mas matututunan mo ito sa susunod na lesson."
+    },
+    {
+      "en": "On Hakbang's skill map, each lesson has 3 small dots called pips that track your progress. Pip 1 (Level 1) means Understands, Pip 2 (Level 2) means Builds with AI, and Pip 3 (Level 3) means Debugs and explains alone.",
+      "tl": "Sa skill map ng Hakbang, may 3 maliliit na tuldok na tinatawag na pips ang bawat lesson para makita ang progress mo. Ang Pip 1 (Level 1) ay Understands, ang Pip 2 (Level 2) ay Builds with AI, at ang Pip 3 (Level 3) ay Debugs and explains alone."
+    },
+    {
+      "en": "You do not need to memorize anything here. Each short lesson starts with a picture, explains one small idea in plain words, lets you step through lines in the tracer, and ends with a 3-question check so the idea sticks.",
+      "tl": "Hindi mo kailangang mag-memorize dito. Nagsisimula ang bawat maikling lesson sa isang picture, nagpapaliwanag ng isang maliit na ideya sa simpleng salita, hinahayaan kang i-step ang mga linya sa tracer, at nagtatapos sa 3-question check para tumatak ang ideya."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "code",
+      "en": "A list of step-by-step instructions that a computer normally reads from top to bottom, one line at a time.",
+      "tl": "Isang listahan ng sunod-sunod na instructions na karaniwang binabasa ng computer mula taas pababa, paisa-isang linya."
+    },
+    {
+      "term": "line number",
+      "en": "The number next to each line of code, starting at 1, used to point to an exact step.",
+      "tl": "Ang numero sa tabi ng bawat linya ng code, nagsisimula sa 1, na gamit para ituro ang eksaktong step."
+    },
+    {
+      "term": "▶ (tracer arrow)",
+      "en": "The arrow in Hakbang's code tracer that shows which line the computer is reading right now.",
+      "tl": "Ang arrow sa code tracer ng Hakbang na nagpapakita kung aling linya ang binabasa ng computer ngayon."
+    },
+    {
+      "term": "bug",
+      "en": "A mistake in the instructions—such as a step put on the wrong line—that makes the result wrong.",
+      "tl": "Isang mali sa instructions—gaya ng step na nasa maling linya—na nagiging dahilan ng maling resulta."
+    },
+    {
+      "term": "pips (3 levels)",
+      "en": "The 3 progress dots on each skill card: Level 1 Understands, Level 2 Builds with AI, Level 3 Debugs and explains alone.",
+      "tl": "Ang 3 progress dots sa bawat skill card: Level 1 Understands, Level 2 Builds with AI, Level 3 Debugs and explains alone."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A computer reads a 3-line list of instructions. In what order does it read the lines?",
+      "tl": "Nagbabasa ang computer ng 3-line na listahan ng instructions. Sa anong ayos nito binabasa ang mga linya?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "From bottom to top, starting on line 3 and ending on line 1",
+          "tl": "Mula baba pataas, nagsisimula sa line 3 hanggang line 1"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "From top to bottom, one line at a time, starting on line 1",
+          "tl": "Mula taas pababa, paisa-isang linya mula sa line 1"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "All 3 lines at the exact same moment in any random order",
+          "tl": "Sabay-sabay lahat ng 3 linya sa kahit anong ayos"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "Normally, a computer reads instructions from top to bottom, one line at a time, starting at line 1. Later lessons show ways to skip lines.",
+      "tl": "Karaniwan, mula taas pababa at paisa-isang linya magbasa ng instructions ang computer, simula sa line 1. Sa mga susunod na lesson, makikita mo ang mga paraan para lumaktaw ng linya."
+    }
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "These 4 steps should wash rice, cook it in a rice cooker, and then eat it—from top to bottom. One step is on the wrong line. Tap the line with the bug.",
+      "tl": "Dapat hugasan muna ng 4 steps na ito ang bigas, iluto sa rice cooker, at saka kainin—mula taas pababa. May isang step na nasa maling linya. Pindutin ang line na may bug."
+    },
+    "code": "Eat the cooked rice\nWash the raw rice\nAdd clean water to the pot\nTurn on the rice cooker",
+    "bugLine": 1,
+    "why": {
+      "en": "Line 1 says to eat the cooked rice before the rice is even washed or cooked. Because a computer reads from top to bottom, eating must come at the bottom after turning on the rice cooker.",
+      "tl": "Sinasabi ng line 1 na kainin na ang kanin kahit hindi pa nahuhugasan o naluluto ang bigas. Dahil mula taas pababa magbasa ang computer, dapat nasa pinakababa ang pagkain pagkatapos i-on ang rice cooker."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at the 3 coffee steps above. When the ▶ arrow in the tracer points to line 2, what is the computer doing right now?",
+        "tl": "Tingnan ang 3 coffee steps sa itaas. Kapag nakaturo ang ▶ arrow sa tracer sa line 2, ano ang ginagawa ng computer ngayon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is reading line 1 (Boil hot water) for the second time",
+            "tl": "Binabasa ulit nito ang line 1 (Boil hot water) ngayon"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It has already finished line 3 (Add hot water and stir)",
+            "tl": "Natapos na nito ang line 3 (Add hot water and stir)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is reading line 2 (Pour coffee into mug)",
+            "tl": "Binabasa nito ang line 2 (Pour coffee into mug)"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "The ▶ arrow always shows the exact line the computer is reading right now, so when it points to line 2, the computer is on Pour coffee into mug.",
+        "tl": "Laging itinuturo ng ▶ arrow ang mismong linya na binabasa ng computer ngayon, kaya kapag nasa line 2 ito, nasa Pour coffee into mug ang computer."
+      }
+    },
+    {
+      "question": {
+        "en": "Look at the 3 coffee steps above. The ▶ tracer arrow is on line 2. Which line will it point to after the next step?",
+        "tl": "Tingnan ang 3 coffee steps sa itaas. Nasa line 2 ang ▶ tracer arrow. Aling line ang ituturo nito pagkatapos ng susunod na step?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Line 3, because the arrow moves down one line",
+            "tl": "Line 3, dahil bumababa ng isang line ang arrow"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Line 1, because the arrow goes back to the top",
+            "tl": "Line 1, dahil bumabalik sa pinakataas ang arrow"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Line 2, because the arrow stays on the same line",
+            "tl": "Line 2, dahil nananatili sa parehong line ang arrow"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Normally, the tracer moves from top to bottom one line at a time—so after line 2, the ▶ arrow moves down to line 3 (Add hot water and stir).",
+        "tl": "Karaniwan, mula taas pababa at paisa-isang linya ang galaw ng tracer—kaya pagkatapos ng line 2, bababa ang ▶ arrow sa line 3 (Add hot water and stir)."
+      }
+    },
+    {
+      "question": {
+        "en": "Hakbang's 3 pips are Level 1 Understands, Level 2 Builds with AI, and Level 3 Debugs and explains alone. A learner finds a bug and explains it without help. How many pips should be lit?",
+        "tl": "Ang 3 pips sa Hakbang ay Level 1 Understands, Level 2 Builds with AI, at Level 3 Debugs and explains alone. Nakahanap ng bug ang isang learner at naipaliwanag niya ito nang walang tulong. Ilang pips ang dapat nakailaw?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 pip, because finding a bug counts as Level 1 only",
+            "tl": "1 pip, dahil Level 1 lang ang paghahanap ng bug"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3 pips, because debugging alone is Level 3",
+            "tl": "3 pips, dahil Level 3 ang pag-debug mag-isa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2 pips, because explaining needs help from AI",
+            "tl": "2 pips, dahil kailangan ng AI sa pagpapaliwanag"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Level 3 (3 pips) means Debugs and explains alone, so finding a bug and explaining it without help lights up all 3 pips.",
+        "tl": "Ang Level 3 (3 pips) ay Debugs and explains alone, kaya ang paghahanap at pagpapaliwanag ng bug nang walang tulong ay nagpapailaw sa lahat ng 3 pips."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "Boil hot water\nPour coffee into mug\nAdd hot water and stir",
+    "predict": {
+      "question": {
+        "en": "Before stepping: after line 1 runs, which line will the ▶ arrow point to next?",
+        "tl": "Bago i-step: pagkatapos tumakbo ng line 1, aling line ang ituturo ng ▶ arrow sa susunod?"
+      },
+      "answer": {
+        "en": "Line 2 (Pour coffee into mug), because a computer reads from top to bottom one line at a time.",
+        "tl": "Line 2 (Pour coffee into mug), dahil mula taas pababa at paisa-isang linya magbasa ang computer."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "water": "hot",
+          "mug": "empty"
+        },
+        "note": {
+          "en": "The ▶ arrow starts at line 1 (Boil hot water). The water is now hot, and the mug is still empty.",
+          "tl": "Nagsisimula ang ▶ arrow sa line 1 (Boil hot water). Mainit na ang tubig, at wala pang laman ang mug."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "water": "hot",
+          "mug": "coffee powder"
+        },
+        "note": {
+          "en": "Next, ▶ moves down to line 2 (Pour coffee into mug). Now the mug holds coffee powder.",
+          "tl": "Sunod, bumaba ang ▶ sa line 2 (Pour coffee into mug). May coffee powder na ngayon sa mug."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "water": "in mug",
+          "mug": "ready coffee"
+        },
+        "note": {
+          "en": "Finally, ▶ moves to line 3 (Add hot water and stir). The hot water goes into the mug and your coffee is ready.",
+          "tl": "Panghuli, bumaba ang ▶ sa line 3 (Add hot water and stir). Nailagay na ang mainit na tubig sa mug at handa na ang kape mo."
+        }
+      }
+    ]
+  }
+}

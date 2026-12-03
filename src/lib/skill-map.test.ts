@@ -29,7 +29,7 @@ function progressWith(entry: Progress['lessons'][string]): Progress {
 
 describe('SKILL_NODES', () => {
   it('has exactly ten nodes', () => {
-    expect(SKILL_NODES).toHaveLength(12)
+    expect(SKILL_NODES).toHaveLength(13)
   })
 
   it('gives every node its own id', () => {
@@ -120,18 +120,19 @@ describe('getNodesInColumn', () => {
   it('returns only the nodes of that column', () => {
     const nodes = getNodesInColumn('foundations')
     expect(nodes.map((node) => node.id)).toEqual([
+      'what-is-code',
       'values-and-variables',
       'function-and-return',
       'comparing-with-equals',
-      'how-web-apps-work',
     ])
   })
 
-  it('keeps the JavaScript lessons in beginner order, if before the ternary', () => {
+  it('keeps the JavaScript lessons in beginner order, if before any lesson that uses it', () => {
     const nodes = getNodesInColumn('javascript')
     expect(nodes.map((node) => node.id)).toEqual([
       'if-and-else',
       'comparing-numbers',
+      'how-web-apps-work',
       'decisions-in-code',
       'choosing-with-ternary',
       'ceiling-with-math-min',
