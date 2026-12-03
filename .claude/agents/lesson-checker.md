@@ -13,8 +13,9 @@ For each lesson:
 1. **Schema** — matches docs/lesson-schema.md: required fields, exactly 3 hints, every text field has `en` and `tl`, `answer` and `bugLine` point to something that exists.
 2. **Technical accuracy** — is every statement true? Does each code example run and do what the lesson says? Is the bug in `bugCheck` really on `bugLine`, and is the exercise `answer` actually correct?
 3. **One concept** — does it stay on one idea? Is any term used before it is explained?
-4. **Level** — right for a beginner who has shipped apps with AI but is learning to read code alone.
-5. **Privacy** — no real patient data, real names, or real code from Ian's lab system or Silip.
+4. **Level** — right for a true zero-knowledge learner. The lesson adds about one new idea and uses only ideas taught in earlier lessons (see "Lesson order" in CLAUDE.md and the node order in `src/lib/skill-map.ts`). List every symbol it uses that an earlier lesson did not teach.
+5. **Answerable from the screen** — every question can be answered from what its step shows. The Check step shows `tracer.code` above each question; the Task step shows only the question, its options and the earlier explain text. No question may need the glossary or code from another step. A bug check `prompt` must not give the answer away.
+6. **Privacy** — no real patient data, real names, or real code from Ian's lab system or Silip.
 
 Taglish wording is Ian's call: only flag Taglish that changes the technical meaning.
 
