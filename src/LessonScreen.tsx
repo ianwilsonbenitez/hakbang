@@ -245,6 +245,7 @@ export function LessonScreen({
         <div className={stepClass('check')}>
           <CheckPanel
             questions={lesson.check}
+            code={lesson.tracer?.code}
             bestScore={checkBestScore}
             attempts={checkAttempts}
             onFinished={onCheckFinished}

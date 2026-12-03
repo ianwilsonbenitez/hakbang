@@ -97,6 +97,7 @@ export const en = {
   bugCheckTryExplain: 'Now let me try',
   bugCheckExplained: 'Explained',
   checkAttemptsLabel: 'Attempts',
+  checkCodeLabel: 'The code',
   tracerTitle: 'Code tracer',
   tracerThinkFirst: 'Think first',
   tracerShowAnswer: 'Show answer',

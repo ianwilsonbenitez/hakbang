@@ -100,6 +100,7 @@ export const tl: typeof en = {
   bugCheckExplained: 'Naipaliwanag na',
   bugCheckWrongTapsLabel:'Wrong taps bago nahanap',
   checkAttemptsLabel: 'Mga subok',
+  checkCodeLabel: 'Ang code',
   tracerTitle: 'Code tracer',
   tracerThinkFirst: 'Isipin muna',
   tracerShowAnswer: 'Show answer',

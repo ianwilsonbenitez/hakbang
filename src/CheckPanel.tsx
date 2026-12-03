@@ -8,6 +8,8 @@ import { shuffle } from './lib/shuffle'
 
 type CheckPanelProps = {
   questions: Lesson['check']
+  // The lesson's code, shown above each question so it can be answered from the screen.
+  code?: string
   bestScore: number | undefined
   // How many times the check was finished before, so the header can show it quietly.
   attempts: number | undefined
@@ -18,7 +20,7 @@ type CheckPanelProps = {
 const buttonClass =
   'min-h-11 rounded-md border border-border-strong bg-surface px-4 font-semibold text-accent disabled:opacity-50'
 
-export function CheckPanel({ questions, bestScore, attempts, onFinished }: CheckPanelProps) {
+export function CheckPanel({ questions, code, bestScore, attempts, onFinished }: CheckPanelProps) {
   const { language, t } = useLanguage()
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<(string | null)[]>(() => questions.map(() => null))
@@ -72,6 +74,23 @@ export function CheckPanel({ questions, bestScore, attempts, onFinished }: Check
 
       {!isFinished && (
         <div className="mt-3 space-y-4">
+          {code !== undefined && (
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-text-subtle">
+                {t.checkCodeLabel}
+              </p>
+              <div className="mt-2 overflow-x-auto rounded-lg border border-border bg-bg py-2">
+                {code.split('\n').map((text, index) => (
+                  <div key={index} className="flex gap-x-3 px-3 font-mono text-[15px] leading-[1.9]">
+                    <span aria-hidden="true" className="w-4 shrink-0 text-text-subtle">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 whitespace-pre-wrap wrap-break-word">{text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <p className="font-mono text-sm text-text-subtle">
             {t.checkQuestionLabel} {index + 1} {t.checkOf} {questions.length}
           </p>
