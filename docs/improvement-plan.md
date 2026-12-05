@@ -93,6 +93,7 @@ This answers the Milestone 1 line "Ian can explain, without AI, what each main f
 22. **(done)** Skill map: dot-grid background, the selected-skill panel with its 3 steps and a "Continue lesson" button, and pip labels that can be read on a phone (`title` does not show on touch).
 23. **(done)** A node with no lesson says "Coming soon", not "Locked". Nothing unlocks it, so "Locked" is misleading.
 24. **(done)** Exercise panel: when already solved, show the accepted answer inside the code instead of an empty box.
+31. **"You are here" on the skill map** (Ian chose this small version, Dec 5, 2026). A "Continue where you left off" card at the top of the skill map with the next lesson's name and a Start button, and a "Next" highlight (indigo border and label) on that node. The next lesson is the first unfinished node in `SKILL_NODES` order. About 1 session. The bigger path redesign is item 32.
 
 ## Phase H. Content notes for Gemini (Ian passes these on)
 
@@ -105,6 +106,7 @@ This answers the Milestone 1 line "Ian can explain, without AI, what each main f
 
 29. **Offline and installable (PWA).** Self-host the two fonts, add a manifest and a service worker. Probably needs one library (`vite-plugin-pwa`), so ask Ian first.
 30. **AI feedback on explanations.** A paid AI API is outside v1. The free Gemini API is planned for Phase 4. Until then the model answer plus the self-check in item 9 does the job, and Ian can paste an explanation into chat for a second opinion.
+32. **Path-style skill map** (idea from a friend's test, Dec 5, 2026: "like a learning app with a map"). One road from top to bottom, one circle per lesson, section headers with "x of y", the current lesson larger with "You are here", tap a circle to see its 3 pips. It changes approved Screen 1 in `docs/design-tokens.md`, so Ian approves the design first. Only after Milestone 1 and after item 31. About 2–3 sessions.
 
 ## Suggested order
 
