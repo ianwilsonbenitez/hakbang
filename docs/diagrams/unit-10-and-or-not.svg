@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Joining true/false checks: Left box shows &amp;&amp; (AND) where both checks must be true (true &amp;&amp; true passes, true &amp;&amp; false fails). Right box shows || (OR) where at least one true is enough (false || true passes, false || false fails). Bottom box shows ! (NOT) flipping one true/false value (!true gives false, !false gives true).">
+  <title>Joining true/false checks: Left box shows &amp;&amp; (AND) where both checks must be true (true &amp;&amp; true passes, true &amp;&amp; false fails). Right box shows || (OR) where at least one true is enough (false || true passes, false || false fails). Bottom box shows ! (NOT) flipping one true/false value (!true gives false, !false gives true).</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Left Box: AND (&&) -->
+    <rect x="16" y="14" width="156" height="236" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="94" y="40" text-anchor="middle" font-size="14.5" font-weight="700">&amp;&amp;  (AND)</text>
+    <text x="94" y="60" text-anchor="middle" font-size="12" opacity="0.88">Both must be true</text>
+
+    <!-- AND Pass case -->
+    <rect x="28" y="74" width="132" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" />
+    <text x="94" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">✓ true &amp;&amp; ✓ true</text>
+    <text x="94" y="124" text-anchor="middle" font-size="12.5" font-weight="600">→ true (pass)</text>
+
+    <line x1="32" y1="138" x2="156" y2="138" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- AND Fail case -->
+    <rect x="28" y="150" width="132" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3" />
+    <text x="94" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" opacity="0.88">✓ true &amp;&amp; ✗ false</text>
+    <text x="94" y="200" text-anchor="middle" font-size="12.5" opacity="0.88">→ false (fail)</text>
+
+    <text x="94" y="232" text-anchor="middle" font-size="11.5" opacity="0.85">Any false = false</text>
+
+    <!-- Right Box: OR (||) -->
+    <rect x="188" y="14" width="156" height="236" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="266" y="40" text-anchor="middle" font-size="14.5" font-weight="700">||  (OR)</text>
+    <text x="266" y="60" text-anchor="middle" font-size="12" opacity="0.88">At least one true</text>
+
+    <!-- OR Pass case -->
+    <rect x="200" y="74" width="132" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" />
+    <text x="266" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">✗ false || ✓ true</text>
+    <text x="266" y="124" text-anchor="middle" font-size="12.5" font-weight="600">→ true (pass)</text>
+
+    <line x1="204" y1="138" x2="328" y2="138" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- OR Fail case -->
+    <rect x="200" y="150" width="132" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3" />
+    <text x="266" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" opacity="0.88">✗ false || ✗ false</text>
+    <text x="266" y="200" text-anchor="middle" font-size="12.5" opacity="0.88">→ false (fail)</text>
+
+    <text x="266" y="232" text-anchor="middle" font-size="11.5" opacity="0.85">Any true = true</text>
+
+    <!-- Bottom Box: NOT (!) flip -->
+    <rect x="16" y="266" width="328" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" />
+    <text x="180" y="292" text-anchor="middle" font-size="14.5" font-weight="700">!  (NOT — flips true / false)</text>
+
+    <rect x="32" y="308" width="138" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" />
+    <text x="101" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">!true → false</text>
+
+    <rect x="190" y="308" width="138" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" />
+    <text x="259" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">!false → true</text>
+
+    <text x="180" y="368" text-anchor="middle" font-size="12" opacity="0.88">The ! in !== also means not.</text>
+  </g>
+</svg>

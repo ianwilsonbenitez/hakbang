@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-10-and-or-not",
+  "unit": 10,
+  "title": {
+    "en": "Combining checks with &&, || and !",
+    "tl": "Pagsasama ng checks gamit ang &&, || at !"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-10-and-or-not.svg",
+    "alt": {
+      "en": "Joining true/false checks: Left box shows && (AND) where both checks must be true (true && true passes, true && false fails). Right box shows || (OR) where at least one true is enough (false || true passes, false || false fails). Bottom box shows ! (NOT) flipping one true/false value (!true gives false, !false gives true).",
+      "tl": "Pagsasama ng true/false checks: Ipinapakita sa kaliwang box ang && (AND) kung saan parehong dapat true ang dalawang check (pasado ang true && true, fail ang true && false). Sa kanang box ang || (OR) kung saan sapat na ang kahit isang true (pasado ang false || true, fail ang false || false). Sa ibabang box ang ! (NOT) na nagbabaligtad ng isang true/false value (false ang !true, true ang !false)."
+    }
+  },
+  "explain": [
+    {
+      "en": "Sometimes one check is not enough. The symbol && means \"and\"—BOTH sides must be true to get true; if either side is false, the result is false. The computer works out each comparison first, then joins the results with &&. For example, an online shop promo checks total >= 500 && isMember === true. When total is 500 and isMember is true: 500 >= 500 → true, true === true → true, true && true → true.",
+      "tl": "Minsan kulang ang isang check lang. Ang symbol na && ay ibig sabihin ay \"and\"—PAREHONG side ay dapat true para maging true; kapag may kahit isang false, false na ang resulta. Inuuna ng computer ang bawat comparison, tapos pinagsasama ang mga resulta gamit ang &&. Halimbawa, nagche-check ang isang online shop promo ng total >= 500 && isMember === true. Kapag 500 ang total at true ang isMember: 500 >= 500 → true, true === true → true, true && true → true."
+    },
+    {
+      "en": "The symbol || means \"or\"—AT LEAST ONE side must be true to get true; only false || false gives false. The computer works out each comparison first, then joins the results with ||. For example, a clinic priority lane checks isSenior === true || hasAppointment === true. When isSenior is false and hasAppointment is true: false === true → false, true === true → true, false || true → true.",
+      "tl": "Ang symbol na || ay ibig sabihin ay \"or\"—KAHIT ISANG side lang ay true, true na ang resulta; tanging false || false lang ang nagbibigay ng false. Inuuna ng computer ang bawat comparison, tapos pinagsasama ang mga resulta gamit ang ||. Halimbawa, nagche-check ang clinic priority lane ng isSenior === true || hasAppointment === true. Kapag false ang isSenior at true ang hasAppointment: false === true → false, true === true → true, false || true → true."
+    },
+    {
+      "en": "The symbol ! means \"not\" (the ! in !== also means not), and it flips a single true/false value: !true → false, and !false → true. A variable that holds true or false can go straight inside if ( ), because if only needs a true or false value. For example, a sari-sari store sign runs if (!isOpen). When isOpen is false: !isOpen → !false → true, so the if block runs and shows \"Closed\".",
+      "tl": "Ang symbol na ! ay ibig sabihin ay \"not\" (ang ! sa !== ay \"not\" din ang ibig sabihin), at binabaligtad nito ang isang true/false value: !true → false, at !false → true. Ang variable na may lamang true o false ay pwedeng ilagay diretso sa loob ng if ( ), dahil true o false value lang ang kailangan ng if. Halimbawa, nagpapatakbo ang sari-sari store sign ng if (!isOpen). Kapag false ang isOpen: !isOpen → !false → true, kaya tatakbo ang if block at magpapakita ng \"Closed\"."
+    },
+    {
+      "en": "Choose && when EVERY rule is required before saying yes, like two locks that must both open. Choose || when ANY single rule is enough to say yes, like two separate doors that both let you in.",
+      "tl": "Piliin ang && kapag LAHAT ng rule ay kailangan bago mag-yes, parang dalawang kandado na dapat parehong bukas. Piliin ang || kapag KAHIT ISANG rule lang ay sapat na para mag-yes, parang dalawang pinto na pwedeng pasukan."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "&&",
+      "en": "Means \"and\"—gives true only when both sides are true; any false side gives false.",
+      "tl": "Ibig sabihin ay \"and\"—nagbibigay lang ng true kapag parehong true ang dalawang side; kapag may isang false, false ang resulta."
+    },
+    {
+      "term": "||",
+      "en": "Means \"or\"—gives true when at least one side is true; gives false only when both sides are false.",
+      "tl": "Ibig sabihin ay \"or\"—nagbibigay ng true kapag may kahit isang true; nagbibigay lang ng false kapag parehong false."
+    },
+    {
+      "term": "!",
+      "en": "Means \"not\"—flips a single true/false value (!true gives false, !false gives true).",
+      "tl": "Ibig sabihin ay \"not\"—binabaligtad ang isang true/false value (false ang !true, true ang !false)."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "An online shop voucher runs if (items >= 3 && total >= 600) { return \"Discount\" } else { return \"Regular\" }. A cart has items = 4 and total = 500. What does it return?",
+      "tl": "Nagpapatakbo ang isang online shop voucher ng if (items >= 3 && total >= 600) { return \"Discount\" } else { return \"Regular\" }. May items = 4 at total = 500 ang cart. Ano ang ire-return nito?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "\"Discount\", because 4 >= 3 is true so one true passes &&",
+          "tl": "\"Discount\", dahil true ang 4 >= 3 kaya pasado sa &&"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "\"Regular\", because 500 >= 600 is false and && needs both",
+          "tl": "\"Regular\", dahil false ang 500 >= 600 sa &&"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "\"Regular\", because 4 >= 3 is false so both sides fail &&",
+          "tl": "\"Regular\", dahil false ang 4 >= 3 kaya parehong bagsak"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "4 >= 3 is true, but 500 >= 600 is false. Because && requires both sides to be true, true && false gives false, so the else block returns \"Regular\".",
+      "tl": "True ang 4 >= 3, pero false ang 500 >= 600. Dahil kailangan ng && na parehong true, false ang true && false, kaya \"Regular\" ang nire-return ng else block."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so a customer gets \"Free delivery\" only when total is at least 1000 AND distance is 5 km or less.",
+      "tl": "Punan ang patlang para makakuha ang customer ng \"Free delivery\" kapag hindi bababa sa 1000 ang total AT 5 km o mas mababa ang distance."
+    },
+    "code": "function checkDelivery(total, distance) {\n  if (____) {\n    return \"Free delivery\"\n  } else {\n    return \"Paid delivery\"\n  }\n}",
+    "acceptedAnswers": [
+      "total >= 1000 && distance <= 5",
+      "distance <= 5 && total >= 1000",
+      "1000 <= total && 5 >= distance",
+      "5 >= distance && 1000 <= total"
+    ],
+    "hints": [
+      {
+        "en": "Join two checks with &&: one check for total and one check for distance.",
+        "tl": "Pagdugtungin ang dalawang check gamit ang &&: isang check para sa total at isang check para sa distance."
+      },
+      {
+        "en": "Check total >= 1000 on one side and distance <= 5 on the other, with && between them.",
+        "tl": "I-check ang total >= 1000 sa isang side at distance <= 5 sa kabila, na may && sa gitna."
+      },
+      {
+        "en": "Type total >= 1000 && distance <= 5 in the blank.",
+        "tl": "I-type ang total >= 1000 && distance <= 5 sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "A lab should accept a sample only when volume is at least 5 ml and it arrives in 2 hours or less. Tap the line with the bug.",
+      "tl": "Dapat tanggapin lang ng lab ang sample kapag hindi bababa sa 5 ml ang volume at dumating ito sa loob ng 2 hours o mas maaga. Pindutin ang line na may bug."
+    },
+    "code": "function checkSample(volume, hours) {\n  if (volume >= 5 || hours <= 2) {\n    return \"Accept sample\"\n  } else {\n    return \"Reject sample\"\n  }\n}",
+    "bugLine": 2,
+    "why": {
+      "en": "Line 2 uses || instead of &&, so a sample with volume 2 and hours 1 wrongly returns \"Accept sample\" because 1 <= 2 is true. It should use volume >= 5 && hours <= 2 so both checks must be true.",
+      "tl": "|| ang gamit sa line 2 imbes na &&, kaya ang sample na may volume 2 at hours 1 ay maling nagre-return ng \"Accept sample\" dahil true ang 1 <= 2. Dapat volume >= 5 && hours <= 2 ang nakasulat para parehong true ang kailangan."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "A lab meter runs if (battery >= 20 && isCalibrated === true) { return \"Ready\" } else { return \"Check meter\" }. When battery is 80 and isCalibrated is false, what does it return?",
+        "tl": "Nagpapatakbo ang isang lab meter ng if (battery >= 20 && isCalibrated === true) { return \"Ready\" } else { return \"Check meter\" }. Kapag 80 ang battery at false ang isCalibrated, ano ang ire-return nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Ready\", because 80 >= 20 is true so && passes",
+            "tl": "\"Ready\", dahil true ang 80 >= 20 kaya pasado sa &&"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Ready\", because && checks only the first side",
+            "tl": "\"Ready\", dahil unang check lang ang tinitingnan ng &&"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Check meter\", because true && false is false",
+            "tl": "\"Check meter\", dahil false ang true && false"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "80 >= 20 is true and false === true is false. With &&, true && false gives false, so the else block returns \"Check meter\".",
+        "tl": "True ang 80 >= 20 at false ang false === true. Sa &&, false ang true && false, kaya \"Check meter\" ang nire-return ng else block."
+      }
+    },
+    {
+      "question": {
+        "en": "A mall parking booth checks if (isMember === true || receipt >= 500) { return \"Free\" } else { return \"Pay\" }. A shopper has isMember = false and receipt = 650. What does it return?",
+        "tl": "Nagche-check ang mall parking booth ng if (isMember === true || receipt >= 500) { return \"Free\" } else { return \"Pay\" }. Ang shopper ay may isMember = false at receipt = 650. Ano ang ire-return nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Free\", because false || true gives true",
+            "tl": "\"Free\", dahil true ang false || true"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Pay\", because || needs both checks to be true",
+            "tl": "\"Pay\", dahil parehong true ang kailangan ng ||"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Pay\", because isMember is false on the left",
+            "tl": "\"Pay\", dahil false ang isMember sa kaliwa"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "false === true is false, and 650 >= 500 is true. Because || only needs at least one side to be true, false || true gives true and returns \"Free\".",
+        "tl": "False ang false === true, at true ang 650 >= 500. Dahil sapat na sa || ang kahit isang true, true ang false || true kaya \"Free\" ang nire-return."
+      }
+    },
+    {
+      "question": {
+        "en": "A lab portal checks if (!isSubmitted) { return \"Send reminder\" } else { return \"Done\" }. When isSubmitted is false, what does it return?",
+        "tl": "Nagche-check ang isang lab portal ng if (!isSubmitted) { return \"Send reminder\" } else { return \"Done\" }. Kapag false ang isSubmitted, ano ang ire-return nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Done\", because isSubmitted is false",
+            "tl": "\"Done\", dahil false ang isSubmitted"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Send reminder\", because !false becomes true",
+            "tl": "\"Send reminder\", dahil true ang !false"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Done\", because ! only works when comparing values",
+            "tl": "\"Done\", dahil gumagana lang ang ! kapag nagko-compare"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The ! symbol flips false to true, so !isSubmitted becomes !false → true. The if block runs and returns \"Send reminder\".",
+        "tl": "Binabaligtad ng ! ang false papuntang true, kaya nagiging !false → true ang !isSubmitted. Tumatakbo ang if block at nagre-return ng \"Send reminder\"."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function canApproveBatch(temp, isChecked) {\n  if (temp <= 8 && isChecked === true) {\n    return \"Approved\"\n  } else {\n    return \"Hold\"\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does canApproveBatch return when temp is 6 and isChecked is false?",
+        "tl": "Bago i-step: ano ang ire-return ng canApproveBatch kapag 6 ang temp at false ang isChecked?"
+      },
+      "answer": {
+        "en": "\"Hold\", because 6 <= 8 is true but false === true is false, so true && false gives false and line 5 runs.",
+        "tl": "\"Hold\", dahil true ang 6 <= 8 pero false ang false === true, kaya false ang true && false at line 5 ang tatakbo."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "temp": "6",
+          "isChecked": "false"
+        },
+        "note": {
+          "en": "The function canApproveBatch starts with temp set to 6 and isChecked set to false.",
+          "tl": "Nagsimula ang function na canApproveBatch kung saan 6 ang temp at false ang isChecked."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "temp": "6",
+          "isChecked": "false"
+        },
+        "condition": "6 <= 8 → true, false === true → false, true && false → false",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Line 2 checks both sides of &&: 6 <= 8 is true, but false === true is false. Because && needs both to be true, true && false is false, so line 3 is skipped.",
+          "tl": "Chine-check ng line 2 ang dalawang side ng &&: true ang 6 <= 8, pero false ang false === true. Dahil kailangan ng && na parehong true, false ang true && false, kaya nilaktawan ang line 3."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "temp": "6",
+          "isChecked": "false"
+        },
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Inside the else block, line 5 runs and returns \"Hold\".",
+          "tl": "Sa loob ng else block, tumatakbo ang line 5 at nagre-return ng \"Hold\"."
+        }
+      }
+    ]
+  }
+}

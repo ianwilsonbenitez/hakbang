@@ -58,6 +58,13 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeComparingNumbers',
     lessonId: 'unit-09-comparisons',
   },
+  // After comparisons, because && and || join two comparisons into one condition.
+  {
+    id: 'and-or-not',
+    column: 'javascript',
+    titleKey: 'nodeAndOrNot',
+    lessonId: 'unit-10-and-or-not',
+  },
   // After if / else and ===, because its exercise, tracer and bug check use both.
   {
     id: 'how-web-apps-work',

@@ -48,6 +48,7 @@ export const tl: typeof en = {
   nodeCheckingListWithSome: 'Pag-check ng list gamit ang .some',
   nodeIfAndElse: 'Pagpili gamit ang if / else',
   nodeComparingNumbers: 'Pag-compare ng numbers',
+  nodeAndOrNot: 'And, or, not (&& || !)',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

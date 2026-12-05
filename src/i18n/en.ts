@@ -46,6 +46,7 @@ export const en = {
   nodeCheckingListWithSome: 'Checking a list with .some',
   nodeIfAndElse: 'Choosing with if / else',
   nodeComparingNumbers: 'Comparing numbers',
+  nodeAndOrNot: 'And, or, not (&& || !)',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',
