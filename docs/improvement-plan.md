@@ -112,8 +112,8 @@ This answers the Milestone 1 line "Ian can explain, without AI, what each main f
 
 Ian's real use of unit 10: the Explain text was hard at first, but it clicked once he did the tasks. The reason is density: some paragraphs bring 3 to 5 new ideas at once (unit 10 E3, unit 6 E3, unit 1 E3, unit 0A E3). The tasks teach one idea at a time, so Explain should too.
 
-33. **Explain one paragraph at a time.** Show the first paragraph with a "Next" button that reveals the next one; the task appears after the last paragraph. App only, no schema change. About 1 session.
-34. **Rewrite the dense paragraphs (Gemini).** Rule: one new idea per paragraph, example first, about 2 sentences. Start with units 10, 6, 1 and 0A, then the rest. Claude gives Ian one paste-ready Gemini prompt and adds the rule to the lesson-checker so new lessons follow it. No schema change (`explain` already allows up to 4 paragraphs; if 4 is too few, that is a schema change, Ian approves).
+33. **(done)** **Explain one paragraph at a time.** Show the first paragraph with a "Next" button that reveals the next one; the task appears after the last paragraph. App only, no schema change. About 1 session.
+34. **(done)** **Rewrite the dense paragraphs (Gemini).** Rule: one new idea per paragraph, example first, about 2 sentences. Start with units 10, 6, 1 and 0A, then the rest. Claude gives Ian one paste-ready Gemini prompt and adds the rule to the lesson-checker so new lessons follow it. No schema change (`explain` already allows up to 4 paragraphs; if 4 is too few, that is a schema change, Ian approves).
 35. **Practice mode from "Words to know".** Quick questions built from each lesson's glossary (which word matches this meaning?), for lessons already started. No schema change. About 1–2 sessions.
 36. **More practice questions per lesson.** A new optional `practice` list in each lesson, shaped like `check` questions, with new examples of the same idea. Schema change: Ian approves, both AIs are told. About 2 sessions.
 
