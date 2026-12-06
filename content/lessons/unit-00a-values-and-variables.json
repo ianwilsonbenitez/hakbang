@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "A variable is a labeled box that holds one value (a piece of data) so the computer can remember it. The word let creates a new box, and = stores the value on the right inside the name on the left (for example, let shopName = \"Sari-Sari\", where double quotation marks mark text).",
-      "tl": "Ang variable ay parang kahon na may label na nagtatabi ng isang value (isang piraso ng data) para matandaan ito ng computer. Gumagawa ng bagong kahon ang let, at itinatabi ng = ang value sa kanan papasok sa pangalan sa kaliwa (halimbawa, let shopName = \"Sari-Sari\", kung saan double quotation marks ang palatandaan ng text)."
+      "en": "In let shopName = \"Sari-Sari\", shopName is a variable—a labeled box holding one value. The word let creates a new box, and = stores the value on the right inside the name on the left.",
+      "tl": "Sa let shopName = \"Sari-Sari\", ang shopName ay isang variable—parang kahon na may label na may isang value. Gumagawa ng bagong kahon ang let, at itinatabi ng = ang value sa kanan papasok sa pangalan sa kaliwa."
     },
     {
-      "en": "The first kind of value is text (also called a string), such as \"Sari-Sari\" or \"Ready\". In this lesson, text is written inside double quotation marks. Without quotation marks, the computer thinks the word is a variable name instead of text, which causes an error.",
-      "tl": "Ang unang klase ng value ay text (tinatawag ding string), gaya ng \"Sari-Sari\" o \"Ready\". Sa lesson na ito, isinusulat ang text sa loob ng double quotation marks. Kapag walang quotation marks, iisipin ng computer na variable name ang salita imbes na text, kaya magkaka-error."
+      "en": "In let shopName = \"Sari-Sari\", the double quotation marks make Sari-Sari text. Without quotes, the computer reads a word like Ready as a variable name and gives an error.",
+      "tl": "Sa let shopName = \"Sari-Sari\", ginagawang text ng double quotation marks ang Sari-Sari. Kapag walang quotes, iisipin ng computer na variable name ang salitang gaya ng Ready, kaya magkaka-error."
     },
     {
-      "en": "The second kind is a number, written as plain digits without quotation marks (for example, let itemCount = 12). The third kind is a true/false value (also called a boolean), which acts like an ON/OFF switch and is written in lowercase as true or false without quotation marks (for example, let isOpen = true). If you put quotation marks around \"12\" or \"true\", the computer treats them as plain text instead.",
-      "tl": "Ang pangalawang klase ay number, na isinusulat bilang digits nang walang quotation marks (halimbawa, let itemCount = 12). Ang pangatlong klase ay true/false value (tinatawag ding boolean), na parang ON/OFF switch at isinusulat sa maliliit na titik bilang true o false nang walang quotation marks (halimbawa, let isOpen = true). Kapag nilagyan mo ng quotation marks ang \"12\" o \"true\", ituturing sila ng computer na ordinaryong text."
+      "en": "let itemCount = 12 stores a number: plain digits, no quotes. let isOpen = true stores a true/false value: lowercase true or false, no quotes. Writing \"12\" with quotes would make it text.",
+      "tl": "Nagtatabi ng number ang let itemCount = 12: plain digits, walang quotes. Nagtatabi ng true/false value ang let isOpen = true: lowercase na true o false, walang quotes. Kapag sinulat ang \"12\" nang may quotes, magiging text ito."
     },
     {
-      "en": "A variable holds only one value at a time. You use let only the first time you create a variable; later, using = on that same name without let (for example, itemCount = 15) replaces the old value inside the box.",
-      "tl": "Isang value lang ang hawak ng variable sa isang pagkakataon. Sa unang beses lang ginagamit ang let kapag gagawa ng variable; sa susunod, kapag ginamit mo ulit ang = sa parehong pangalan nang walang let (halimbawa, itemCount = 15), pinapalitan nito ang lumang value sa loob ng kahon."
+      "en": "Running itemCount = 15 replaces the old 12 inside the box. A variable holds one value at a time, so use let only the first time you create it.",
+      "tl": "Pinapalitan ng itemCount = 15 ang dating 12 sa loob ng kahon. Isang value lang ang hawak ng variable sa isang pagkakataon, kaya sa unang beses lang ginagamit ang let kapag gagawa nito."
     }
   ],
   "glossary": [
@@ -55,8 +55,8 @@
     },
     {
       "term": "text (string)",
-      "en": "Words or characters written inside double quotation marks in this lesson, such as \"Sari-Sari\".",
-      "tl": "Mga salita o characters na isinusulat sa loob ng double quotation marks sa lesson na ito, gaya ng \"Sari-Sari\"."
+      "en": "Words or characters inside double quotation marks, such as \"Sari-Sari\". Putting quotes around \"12\" or \"true\" turns them into plain text.",
+      "tl": "Mga salita o characters sa loob ng double quotation marks, gaya ng \"Sari-Sari\". Kapag nilagyan ng quotes ang \"12\" o \"true\", nagiging plain text sila."
     },
     {
       "term": "number",
@@ -65,8 +65,8 @@
     },
     {
       "term": "true/false (boolean)",
-      "en": "A value that can only be true or false (written without quotation marks), like an ON/OFF switch.",
-      "tl": "Isang value na true o false lang ang pwedeng laman (walang quotation marks), parang ON/OFF switch."
+      "en": "A value that can only be lowercase true or false (no quotation marks), like an ON/OFF switch.",
+      "tl": "Isang value na lowercase na true o false lang ang pwedeng laman (walang quotation marks), parang ON/OFF switch."
     }
   ],
   "task": {

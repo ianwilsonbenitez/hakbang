@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Most web apps with saved data—like an online shop, a service portal, or a booking site—split their work across three parts: the browser, the server, and the database. Think of them as three stations in an office.",
-      "tl": "Karamihan ng web apps na may sine-save na data (mga app sa internet gaya ng online shop, service portal, o booking site) ay nahahati sa tatlong bahagi: browser, server, at database. Isipin mo silang tatlong station sa isang opisina."
+      "en": "Chrome or Safari on your screen is the browser—like an Encoder's front desk. It shows forms, buttons, and results, and takes what you type. The browser itself does not decide the rules.",
+      "tl": "Ang Chrome o Safari sa screen mo ang browser—parang front desk ng Encoder. Nagpapakita ito ng forms, buttons, at resulta, at kumukuha ng tina-type mo. Hindi ang browser ang nagde-decide ng rules."
     },
     {
-      "en": "The browser (like Chrome or Safari) is the Encoder's screen at the front desk. It displays forms, buttons, and results, and takes in what the Encoder types—but the screen itself does not decide the rules.",
-      "tl": "Ang browser (ang pang-open mo ng site gaya ng Chrome o Safari) ay ang screen ng Encoder sa front desk. Trabaho nitong magpakita ng forms at resulta at kunin ang tina-type ng Encoder—pero hindi ang screen ang nagde-decide sa rules."
+      "en": "Before a record is saved, the server checks the rules. Then it stores the record in the one shared database, the permanent records list that stays safe even when your computer is off.",
+      "tl": "Bago ma-save ang isang record, nagche-check muna ng rules ang server. Pagkatapos, sine-save nito ang record sa iisang shared database, ang permanenteng records list na nananatiling ligtas kahit patay na ang computer mo."
     },
     {
-      "en": "The server is the Supervisor check in the middle that enforces the rules before anything reaches the database (the permanent records list). In code, an if check runs the lines inside only when the check in parentheses ( ) is true. A single = puts a value into a name, while === compares two values to see if they match (for example, if (verified === true)).",
-      "tl": "Ang server (ang computer sa gitna) ay parang Supervisor check na nagpapatupad ng rules bago may ma-save sa database (ang permanenteng records list). Sa code, pinatatakbo lang ng if ang mga linya sa loob kapag true ang check sa loob ng parentheses ( ). Ang isang = ay naglalagay ng value sa isang pangalan, habang ang === ay nagko-compare kung magkapareho ang dalawang value (halimbawa, if (verified === true))."
+      "en": "Tapping \"Save\" sends a request from the browser to the server. The \"Saved!\" that comes back is the response.",
+      "tl": "Ang pagpindot ng \"Save\" ay nagpapadala ng request mula browser papuntang server. Ang \"Saved!\" na bumabalik ang response."
     },
     {
-      "en": "Every click follows one round-trip: the browser sends a request, the server checks the rules with the database, and the server sends back a response. In code, a function is a named set of steps that runs on the server, and return sends the final answer back.",
-      "tl": "Bawat pindot, iisa lang ang biyahe: magpapadala ang browser ng request (mensaheng may hinihinging action), ine-check ito ng server sa database, at magbabalik ang server ng response (ang sagot). Sa code, ang function ay isang may-pangalang set ng steps sa server, at ang return ang nagpapadala pabalik ng sagot."
+      "en": "In code on the server, if (verified === true) runs the lines inside { } only when the check in round brackets ( ) is true. When it is false, those lines are skipped.",
+      "tl": "Sa code sa server, pinatatakbo ng if (verified === true) ang mga linya sa loob ng { } kapag true ang check sa loob ng round brackets ( ). Kapag false ito, nilalaktawan ang mga linyang iyon."
     }
   ],
   "glossary": [

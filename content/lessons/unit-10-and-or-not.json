@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Sometimes one check is not enough. The symbol && means \"and\"—BOTH sides must be true to get true; if either side is false, the result is false. The computer works out each comparison first, then joins the results with &&. For example, an online shop promo checks total >= 500 && isMember === true. When total is 500 and isMember is true: 500 >= 500 → true, true === true → true, true && true → true.",
-      "tl": "Minsan kulang ang isang check lang. Ang symbol na && ay ibig sabihin ay \"and\"—PAREHONG side ay dapat true para maging true; kapag may kahit isang false, false na ang resulta. Inuuna ng computer ang bawat comparison, tapos pinagsasama ang mga resulta gamit ang &&. Halimbawa, nagche-check ang isang online shop promo ng total >= 500 && isMember === true. Kapag 500 ang total at true ang isMember: 500 >= 500 → true, true === true → true, true && true → true."
+      "en": "In total >= 500 && isMember === true, both sides must be true. The symbol && means \"and\": the computer checks each side first, then gives true only for true && true. Any false side makes the whole check false.",
+      "tl": "Sa total >= 500 && isMember === true, dapat parehong true ang dalawang side. Ibig sabihin ng && ay \"and\": ine-check muna ang bawat side, tapos true lang ito kapag true && true. Kapag may kahit isang false, false ang buong check."
     },
     {
-      "en": "The symbol || means \"or\"—AT LEAST ONE side must be true to get true; only false || false gives false. The computer works out each comparison first, then joins the results with ||. For example, a clinic priority lane checks isSenior === true || hasAppointment === true. When isSenior is false and hasAppointment is true: false === true → false, true === true → true, false || true → true.",
-      "tl": "Ang symbol na || ay ibig sabihin ay \"or\"—KAHIT ISANG side lang ay true, true na ang resulta; tanging false || false lang ang nagbibigay ng false. Inuuna ng computer ang bawat comparison, tapos pinagsasama ang mga resulta gamit ang ||. Halimbawa, nagche-check ang clinic priority lane ng isSenior === true || hasAppointment === true. Kapag false ang isSenior at true ang hasAppointment: false === true → false, true === true → true, false || true → true."
+      "en": "In isSenior === true || hasAppointment === true, one true side is enough. The symbol || means \"or\": false || true still gives true. Only false || false gives false.",
+      "tl": "Sa isSenior === true || hasAppointment === true, sapat na ang isang true side. Ibig sabihin ng || ay \"or\": true pa rin ang false || true. Tanging false || false lang ang nagbibigay ng false."
     },
     {
-      "en": "The symbol ! means \"not\" (the ! in !== also means not), and it flips a single true/false value: !true → false, and !false → true. A variable that holds true or false can go straight inside if ( ), because if only needs a true or false value. For example, a sari-sari store sign runs if (!isOpen). When isOpen is false: !isOpen → !false → true, so the if block runs and shows \"Closed\".",
-      "tl": "Ang symbol na ! ay ibig sabihin ay \"not\" (ang ! sa !== ay \"not\" din ang ibig sabihin), at binabaligtad nito ang isang true/false value: !true → false, at !false → true. Ang variable na may lamang true o false ay pwedeng ilagay diretso sa loob ng if ( ), dahil true o false value lang ang kailangan ng if. Halimbawa, nagpapatakbo ang sari-sari store sign ng if (!isOpen). Kapag false ang isOpen: !isOpen → !false → true, kaya tatakbo ang if block at magpapakita ng \"Closed\"."
+      "en": "In if (!isOpen), when isOpen is false, !isOpen flips it to true. The symbol ! means \"not\" and flips a single true or false value: !true gives false, and !false gives true.",
+      "tl": "Sa if (!isOpen), kapag false ang isOpen, binabaligtad ito ng !isOpen sa true. Ibig sabihin ng ! ay \"not\" at binabaligtad nito ang isang true o false value: false ang !true, at true ang !false."
     },
     {
-      "en": "Choose && when EVERY rule is required before saying yes, like two locks that must both open. Choose || when ANY single rule is enough to say yes, like two separate doors that both let you in.",
-      "tl": "Piliin ang && kapag LAHAT ng rule ay kailangan bago mag-yes, parang dalawang kandado na dapat parehong bukas. Piliin ang || kapag KAHIT ISANG rule lang ay sapat na para mag-yes, parang dalawang pinto na pwedeng pasukan."
+      "en": "Use && when every rule must pass, like two locks on one door. Use || when any one rule is enough, like two doors into one room.",
+      "tl": "Gamitin ang && kapag lahat ng rule ay dapat pumasa, parang dalawang kandado sa iisang pinto. Gamitin ang || kapag kahit isang rule lang ay sapat na, parang dalawang pinto papasok sa iisang kwarto."
     }
   ],
   "glossary": [
@@ -45,8 +45,13 @@
     },
     {
       "term": "!",
-      "en": "Means \"not\"—flips a single true/false value (!true gives false, !false gives true).",
-      "tl": "Ibig sabihin ay \"not\"—binabaligtad ang isang true/false value (false ang !true, true ang !false)."
+      "en": "Means \"not\" (the ! in !== also means not)—flips a single true/false value (!true gives false, !false gives true).",
+      "tl": "Ibig sabihin ay \"not\" (ang ! sa !== ay \"not\" din ang ibig sabihin)—binabaligtad ang isang true/false value (false ang !true, true ang !false)."
+    },
+    {
+      "term": "if (isOpen)",
+      "en": "A variable that holds true or false can go straight inside if ( ), because if only needs a true or false value.",
+      "tl": "Ang variable na may lamang true o false ay pwedeng ilagay diretso sa loob ng if ( ), dahil true o false value lang ang kailangan ng if."
     }
   ],
   "task": {
