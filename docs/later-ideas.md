@@ -54,3 +54,13 @@ Source: a BreakPoint reel (one creator's opinion, so compare with the monthly jo
 - Method upgrades, in order: predict before step (free with the tracer), explain-it-back, reading real error messages, then spaced review.
 - Real examples already in Ian's own work: the `git add` typo error (debugging), `npm test` (testing), `.gitignore` (secrets).
 - Privacy: use look-alike examples only. Never copy code or records from the lab system.
+
+## Python track and the "AI Engineer Roadmap 2027" post (Dec 6, 2026)
+- Source: a Facebook roadmap post (one creator's opinion). Its 12 stages: Python, Git + GitHub, SQL + databases, ML fundamentals, deep learning (PyTorch), LLM fundamentals, prompt engineering, RAG, vector databases + embeddings, AI agents (tools, MCP, function calling), deployment (Docker + cloud), build and ship AI apps.
+- Note: that is an "AI Engineer" path (ML and maths heavy). Hakbang targets junior AI-assisted developer jobs. The parts that overlap with Ian's target: Git, SQL, LLM basics, prompting, RAG, agents and tools, Docker (Ian already uses it).
+- Idea: after the JavaScript basics, a short "same idea in Python" track (variables, if / else, functions, lists, loops), since the ideas carry over and only the spelling changes. Outside v1: Ian decides the scope. Check against the monthly PH job research first.
+
+## Market-check agent (Ian's idea, Dec 6, 2026)
+- Why: Hakbang is for continuous learning, even after Ian gets a job. An agent would compare what Ian has learned (his progress) with what job posts ask for, and suggest the next topics to learn.
+- Smallest first version, no code: the monthly Gemini Deep Research job report (already in CLAUDE.md) → Ian pastes it to Claude → Claude compares it with the skill map and proposes new nodes.
+- Later version inside the app needs an AI API (free Gemini API is planned for Phase 4) and maybe a job-post source. Outside v1.

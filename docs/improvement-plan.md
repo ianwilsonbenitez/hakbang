@@ -108,6 +108,24 @@ This answers the Milestone 1 line "Ian can explain, without AI, what each main f
 30. **AI feedback on explanations.** A paid AI API is outside v1. The free Gemini API is planned for Phase 4. Until then the model answer plus the self-check in item 9 does the job, and Ian can paste an explanation into chat for a second opinion.
 32. **Path-style skill map** (idea from a friend's test, Dec 5, 2026: "like a learning app with a map"). One road from top to bottom, one circle per lesson, section headers with "x of y", the current lesson larger with "You are here", tap a circle to see its 3 pips. It changes approved Screen 1 in `docs/design-tokens.md`, so Ian approves the design first. Only after Milestone 1 and after item 31. About 2–3 sessions.
 
+## Phase J. Clearer lessons and more practice (Ian chose this, Dec 6, 2026)
+
+Ian's real use of unit 10: the Explain text was hard at first, but it clicked once he did the tasks. The reason is density: some paragraphs bring 3 to 5 new ideas at once (unit 10 E3, unit 6 E3, unit 1 E3, unit 0A E3). The tasks teach one idea at a time, so Explain should too.
+
+33. **Explain one paragraph at a time.** Show the first paragraph with a "Next" button that reveals the next one; the task appears after the last paragraph. App only, no schema change. About 1 session.
+34. **Rewrite the dense paragraphs (Gemini).** Rule: one new idea per paragraph, example first, about 2 sentences. Start with units 10, 6, 1 and 0A, then the rest. Claude gives Ian one paste-ready Gemini prompt and adds the rule to the lesson-checker so new lessons follow it. No schema change (`explain` already allows up to 4 paragraphs; if 4 is too few, that is a schema change, Ian approves).
+35. **Practice mode from "Words to know".** Quick questions built from each lesson's glossary (which word matches this meaning?), for lessons already started. No schema change. About 1–2 sessions.
+36. **More practice questions per lesson.** A new optional `practice` list in each lesson, shaped like `check` questions, with new examples of the same idea. Schema change: Ian approves, both AIs are told. About 2 sessions.
+
+37. **"Your real toolkit" lessons (Gemini, Ian asked Dec 6, 2026).** A new skill map column for tools and terms Ian already uses without knowing their names. Each lesson teaches like a school class:
+    1. **What it is**: the product or idea in one plain sentence (for example "GitHub is a website that keeps a copy of your code online, with every saved version").
+    2. **Why it exists**: the problem it solves, and what people did before it.
+    3. **You already did this**: the real command or file from Ian's own work (`git push`, `npm test`, `CLAUDE.md`).
+    4. **How it fits**: a diagram of where it sits in the workflow (computer → GitHub → Vercel).
+    First lessons: Git and GitHub (version control, commit, push, remote repo), npm (dependencies, dev server, build), testing (unit test, regression), CI/CD and deploy (Vercel), AI work (prompt, system prompt and `CLAUDE.md`, agents and subagents, MCP, human-in-the-loop, hallucination check). Later: JSON and schema, `.gitignore` and secrets, design tokens, responsive design, accessibility, i18n, PWA, Docker containers. Normal lesson format; `exercise` and `bugCheck` can be left out. Claude adds the column to `SKILL_NODES` (no schema change).
+
+**Order Ian chose (Dec 6, 2026):** 33 → 34 → 35 → 31 → 19 → 20 → 36 → 37.
+
 ## Suggested order
 
 A (1–3) → B (4–7) → C (8–13) → D (14–15) → E (16–18, start item 17 right away, alongside everything else) → H in parallel through Gemini → G → F → I.
