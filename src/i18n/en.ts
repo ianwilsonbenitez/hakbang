@@ -26,6 +26,8 @@ export const en = {
   answerWrong: 'Not quite.',
   whyLabel: 'Why',
   glossaryTitle: 'Words to know',
+  nextParagraph: 'Next paragraph',
+  paragraphOf: 'of',
   checkRightAnswerLabel: 'Right answer',
   taskDone: 'Task done',
   lessonInvalid: 'This lesson file is not valid, so it cannot be shown.',

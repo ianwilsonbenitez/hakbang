@@ -101,6 +101,7 @@ function App() {
     const lesson = result.lesson
     return (
       <LessonScreen
+        key={lesson.id}
         lesson={lesson}
         taskPassed={isTaskPassed(progress, lesson.id)}
         onTaskPassed={() => handleTaskPassed(lesson.id)}

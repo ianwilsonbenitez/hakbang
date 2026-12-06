@@ -28,6 +28,8 @@ export const tl: typeof en = {
   answerWrong: 'Hindi pa tama.',
   whyLabel: 'Bakit',
   glossaryTitle: 'Mga salitang dapat malaman',
+  nextParagraph: 'Susunod na paragraph',
+  paragraphOf: 'sa',
   checkRightAnswerLabel: 'Tamang sagot',
   taskDone: 'Tapos na ang task',
   lessonInvalid: 'Hindi valid ang lesson file na ito, kaya hindi ito maipapakita.',

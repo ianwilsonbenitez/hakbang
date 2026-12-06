@@ -6,6 +6,7 @@ import { ExercisePanel } from './ExercisePanel'
 import { useLanguage } from './language-context'
 import { StepDots } from './StepDots'
 import { TracerPanel } from './TracerPanel'
+import { allParagraphsShown, firstShownCount, showNextParagraph } from './lib/explain-reveal'
 import { pick } from './lib/language'
 import type { Lesson } from './lib/lesson'
 import {
@@ -28,14 +29,34 @@ function PictureStep({ lesson }: { lesson: Lesson }) {
   )
 }
 
-function ExplainStep({ lesson }: { lesson: Lesson }) {
+type ExplainStepProps = {
+  lesson: Lesson
+  shownCount: number
+  onShowNext: () => void
+}
+
+function ExplainStep({ lesson, shownCount, onShowNext }: ExplainStepProps) {
   const { language, t } = useLanguage()
   const glossary = lesson.glossary ?? []
+  const total = lesson.explain.length
   return (
     <div className="space-y-4 leading-relaxed">
-      {lesson.explain.map((paragraph, index) => (
-        <p key={index}>{pick(paragraph, language)}</p>
-      ))}
+      {/* aria-live so a screen reader reads each new paragraph when it appears. */}
+      <div className="space-y-4" aria-live="polite">
+        {lesson.explain.slice(0, shownCount).map((paragraph, index) => (
+          <p key={index}>{pick(paragraph, language)}</p>
+        ))}
+      </div>
+      {!allParagraphsShown(shownCount, total) && (
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={onShowNext} className={secondaryButtonClass}>
+            {t.nextParagraph} →
+          </button>
+          <span className="font-mono text-xs text-text-subtle">
+            {shownCount} {t.paragraphOf} {total}
+          </span>
+        </div>
+      )}
       {glossary.length > 0 && (
         <section className="rounded-xl border border-border bg-surface p-4">
           <h3 className="font-mono text-xs uppercase tracking-wider text-text-subtle">
@@ -165,6 +186,12 @@ export function LessonScreen({
 }: LessonScreenProps) {
   const { language, t } = useLanguage()
   const [step, setStep] = useState<LessonStep>('picture')
+  // Kept here, not in ExplainStep, so going to another step and back keeps the place.
+  const explainTotal = lesson.explain.length
+  const [shownParagraphs, setShownParagraphs] = useState(() =>
+    firstShownCount(explainTotal, taskPassed),
+  )
+  const showTask = allParagraphsShown(shownParagraphs, explainTotal)
 
   const steps = getLessonSteps({
     hasTracer: lesson.tracer !== undefined,
@@ -223,9 +250,16 @@ export function LessonScreen({
 
       <div className="mt-6">
         {step === 'picture' && <PictureStep lesson={lesson} />}
-        {step === 'explain' && <ExplainStep lesson={lesson} />}
-        {/* The task sits under the explanation, so one screen holds "read it, then try it". */}
-        <div className={'mt-6 ' + stepClass('explain')}>
+        {step === 'explain' && (
+          <ExplainStep
+            lesson={lesson}
+            shownCount={shownParagraphs}
+            onShowNext={() => setShownParagraphs(showNextParagraph(shownParagraphs, explainTotal))}
+          />
+        )}
+        {/* The task sits under the explanation, so one screen holds "read it, then try it".
+            It waits until the last paragraph shows. */}
+        <div className={'mt-6 ' + (showTask ? stepClass('explain') : 'hidden')}>
           <TaskStep lesson={lesson} onTaskPassed={onTaskPassed} />
         </div>
         {lesson.tracer !== undefined && (
