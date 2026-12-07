@@ -3,6 +3,8 @@ import { useLanguage } from './language-context'
 import { BackupPanel } from './BackupPanel'
 import { LessonInvalid } from './LessonInvalid'
 import { LessonScreen } from './LessonScreen'
+import { PracticeCard, PracticeScreen } from './PracticeScreen'
+import { collectPracticeWords } from './lib/practice'
 import { listBundledLessonFiles, loadLessonLibrary } from './lib/lesson-library'
 import { getLessonParts } from './lib/skill-map'
 import { SkillMapScreen } from './SkillMapScreen'
@@ -30,7 +32,10 @@ const partsByLessonId = Object.fromEntries(
   ),
 )
 
-type View = { name: 'map' } | { name: 'lesson'; lessonId: string }
+// Every valid lesson, for the word practice.
+const validLessons = Object.values(library).flatMap((result) => (result.ok ? [result.lesson] : []))
+
+type View = { name: 'map' } | { name: 'lesson'; lessonId: string } | { name: 'practice' }
 
 const buttonClass =
   'min-h-11 rounded-md border border-border-strong bg-surface px-4 font-semibold text-accent'
@@ -120,6 +125,7 @@ function App() {
   }
 
   const themeName = theme === 'dark' ? t.themeDark : t.themeLight
+  const practiceWords = collectPracticeWords(validLessons, progress)
 
   return (
     <main className="mx-auto max-w-5xl p-6">
@@ -132,7 +138,17 @@ function App() {
               partsByLessonId={partsByLessonId}
               onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
             />
+            <PracticeCard words={practiceWords} onStart={() => setView({ name: 'practice' })} />
             <BackupPanel progress={progress} onImport={handleImport} />
+          </>
+        ) : view.name === 'practice' ? (
+          <>
+            <button type="button" onClick={() => setView({ name: 'map' })} className={buttonClass}>
+              {t.backToMap}
+            </button>
+            <div className="mt-6">
+              <PracticeScreen words={practiceWords} onClose={() => setView({ name: 'map' })} />
+            </div>
           </>
         ) : (
           <>
