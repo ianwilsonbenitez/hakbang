@@ -174,17 +174,29 @@ export function countLevelsDone(mastery: Mastery): number {
   return [mastery.understands, mastery.builds, mastery.debugs].filter((on) => on).length
 }
 
-// The skill the panel shows before the learner taps one: the first lesson that is
-// not finished yet, so "Continue lesson" is one tap away. If every lesson is finished,
+// "You are here" (item 31): the first lesson in SKILL_NODES order that is not finished yet.
+// Nothing when every lesson is finished, or when no node has a lesson.
+export function getNextNode(
+  nodes: SkillNode[],
+  progress: Progress,
+  partsByLessonId: Record<string, LessonParts>,
+): SkillNode | undefined {
+  return nodes.find(
+    (node) =>
+      node.lessonId !== null &&
+      getNodeStatus(node, progress, getNodeParts(node, partsByLessonId)) !== 'finished',
+  )
+}
+
+// The skill the panel shows before the learner taps one: the next lesson,
+// so "Continue lesson" is one tap away. If every lesson is finished,
 // the first lesson. If no node has a lesson, nothing.
 export function getDefaultSelectedNode(
   nodes: SkillNode[],
   progress: Progress,
   partsByLessonId: Record<string, LessonParts>,
 ): SkillNode | undefined {
-  const withLesson = nodes.filter((node) => node.lessonId !== null)
-  const notFinished = withLesson.find(
-    (node) => getNodeStatus(node, progress, getNodeParts(node, partsByLessonId)) !== 'finished',
+  return (
+    getNextNode(nodes, progress, partsByLessonId) ?? nodes.find((node) => node.lessonId !== null)
   )
-  return notFinished ?? withLesson[0]
 }

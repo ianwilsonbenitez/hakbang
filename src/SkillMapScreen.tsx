@@ -9,6 +9,7 @@ import {
   getDefaultSelectedNode,
   getLessonAction,
   getNodeParts,
+  getNextNode,
   getNodeStatus,
   getNodesInColumn,
   type LessonAction,
@@ -39,11 +40,12 @@ const actionKeys: Record<LessonAction, 'lessonStart' | 'lessonContinue' | 'lesso
 // A finished node gets a mint border. The status text and the pips say the same,
 // so the colour is never the only signal. The selected node also gets an indigo ring,
 // with a gap so it does not look like the indigo border of an in-progress node.
-function nodeClass(status: NodeStatus, selected: boolean): string {
+// The next lesson also gets an indigo border, plus a "Next" label so colour is not the only signal.
+function nodeClass(status: NodeStatus, selected: boolean, isNext: boolean = false): string {
   const base = 'min-h-11 w-full rounded-lg border p-4 text-left '
   const ring = selected ? 'ring-2 ring-accent ring-offset-4 ring-offset-surface ' : ''
   if (status === 'finished') return base + ring + 'border-success bg-surface-raised'
-  if (status === 'inProgress') return base + ring + 'border-accent bg-surface-raised'
+  if (status === 'inProgress' || isNext) return base + ring + 'border-accent bg-surface-raised'
   if (status === 'comingSoon') return base + 'border-border bg-surface opacity-70'
   return base + ring + 'border-border-strong bg-surface'
 }
@@ -88,12 +90,14 @@ function NodeCard({
   progress,
   parts,
   selected,
+  isNext,
   onSelect,
 }: {
   node: SkillNode
   progress: Progress
   parts: LessonParts
   selected: boolean
+  isNext: boolean
   onSelect: (nodeId: string) => void
 }) {
   const { t } = useLanguage()
@@ -103,6 +107,11 @@ function NodeCard({
 
   const content = (
     <>
+      {isNext && (
+        <span className="mb-2 inline-block rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-bg">
+          {t.nodeNextLabel}
+        </span>
+      )}
       <span className="block font-semibold">{t[node.titleKey]}</span>
       <span className="mt-1 block font-mono text-xs uppercase tracking-wider text-text-subtle">
         {t[statusKeys[status]]}
@@ -121,7 +130,7 @@ function NodeCard({
       type="button"
       aria-pressed={selected}
       onClick={() => onSelect(node.id)}
-      className={nodeClass(status, selected)}
+      className={nodeClass(status, selected, isNext)}
     >
       {content}
     </button>
@@ -195,6 +204,41 @@ function SelectedSkillPanel({
   )
 }
 
+// "You are here" (item 31): the next lesson, one tap away, at the top of the map.
+function ContinueCard({
+  node,
+  progress,
+  parts,
+  onOpenLesson,
+}: {
+  node: SkillNode
+  progress: Progress
+  parts: LessonParts
+  onOpenLesson: (lessonId: string) => void
+}) {
+  const { t } = useLanguage()
+  const status = getNodeStatus(node, progress, parts)
+  const action = getLessonAction(status)
+  const lessonId = node.lessonId
+  if (action === null || lessonId === null) return null
+
+  return (
+    <section className="mb-6 rounded-xl border border-accent bg-surface-raised p-5">
+      <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
+        {status === 'inProgress' ? t.continueTitle : t.upNextTitle}
+      </h2>
+      <p className="mt-2 text-lg font-bold">{t[node.titleKey]}</p>
+      <button
+        type="button"
+        onClick={() => onOpenLesson(lessonId)}
+        className="mt-4 min-h-11 rounded-md bg-accent px-4 font-semibold text-bg"
+      >
+        {t[actionKeys[action]]}
+      </button>
+    </section>
+  )
+}
+
 export function SkillMapScreen({ progress, partsByLessonId, onOpenLesson }: SkillMapScreenProps) {
   const { t } = useLanguage()
   // null means "not tapped yet": the panel then shows the next lesson to do.
@@ -204,6 +248,7 @@ export function SkillMapScreen({ progress, partsByLessonId, onOpenLesson }: Skil
   const selectedNode =
     SKILL_NODES.find((node) => node.id === selectedId) ??
     getDefaultSelectedNode(SKILL_NODES, progress, partsByLessonId)
+  const nextNode = getNextNode(SKILL_NODES, progress, partsByLessonId)
 
   function handleSelect(nodeId: string) {
     setSelectedId(nodeId)
@@ -213,6 +258,14 @@ export function SkillMapScreen({ progress, partsByLessonId, onOpenLesson }: Skil
 
   return (
     <section>
+      {nextNode !== undefined && (
+        <ContinueCard
+          node={nextNode}
+          progress={progress}
+          parts={getNodeParts(nextNode, partsByLessonId)}
+          onOpenLesson={onOpenLesson}
+        />
+      )}
       <h2 className="text-xl font-bold">{t.skillMapTitle}</h2>
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="dot-grid grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2">
@@ -234,6 +287,7 @@ export function SkillMapScreen({ progress, partsByLessonId, onOpenLesson }: Skil
                         progress={progress}
                         parts={getNodeParts(node, partsByLessonId)}
                         selected={node.id === selectedNode?.id}
+                        isNext={node.id === nextNode?.id}
                         onSelect={handleSelect}
                       />
                     ))

@@ -9,6 +9,7 @@ import {
   SKILL_NODES,
   countLevelsDone,
   getDefaultSelectedNode,
+  getNextNode,
   getLessonAction,
   getLessonParts,
   getNodeParts,
@@ -231,5 +232,36 @@ describe('getDefaultSelectedNode', () => {
   it('picks nothing when no node has a lesson', () => {
     const progress: Progress = { schemaVersion: 1, lessons: {} }
     expect(getDefaultSelectedNode([comingSoonNode], progress, parts)).toBeUndefined()
+  })
+})
+
+describe('getNextNode', () => {
+  const nodeA: SkillNode = { ...SKILL_NODES[0], id: 'a', lessonId: 'lesson-a' }
+  const nodeB: SkillNode = { ...SKILL_NODES[0], id: 'b', lessonId: 'lesson-b' }
+  const comingSoonNode: SkillNode = { ...SKILL_NODES[0], id: 'comingSoon', lessonId: null }
+  const parts = { 'lesson-a': plainLesson, 'lesson-b': plainLesson }
+  const finished = { taskPassed: true, checkBestScore: 2 }
+
+  it('is the first lesson when nothing is done yet, skipping coming-soon nodes', () => {
+    const progress: Progress = { schemaVersion: 1, lessons: {} }
+    expect(getNextNode([comingSoonNode, nodeA, nodeB], progress, parts)?.id).toBe('a')
+  })
+
+  it('stays on a lesson that is only half done', () => {
+    const progress: Progress = { schemaVersion: 1, lessons: { 'lesson-a': { taskPassed: true } } }
+    expect(getNextNode([nodeA, nodeB], progress, parts)?.id).toBe('a')
+  })
+
+  it('moves on after a finished lesson', () => {
+    const progress: Progress = { schemaVersion: 1, lessons: { 'lesson-a': finished } }
+    expect(getNextNode([nodeA, nodeB], progress, parts)?.id).toBe('b')
+  })
+
+  it('is nothing when every lesson is finished', () => {
+    const progress: Progress = {
+      schemaVersion: 1,
+      lessons: { 'lesson-a': finished, 'lesson-b': finished },
+    }
+    expect(getNextNode([nodeA, nodeB], progress, parts)).toBeUndefined()
   })
 })

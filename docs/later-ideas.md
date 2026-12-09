@@ -64,3 +64,11 @@ Source: a BreakPoint reel (one creator's opinion, so compare with the monthly jo
 - Why: Hakbang is for continuous learning, even after Ian gets a job. An agent would compare what Ian has learned (his progress) with what job posts ask for, and suggest the next topics to learn.
 - Smallest first version, no code: the monthly Gemini Deep Research job report (already in CLAUDE.md) → Ian pastes it to Claude → Claude compares it with the skill map and proposes new nodes.
 - Later version inside the app needs an AI API (free Gemini API is planned for Phase 4) and maybe a job-post source. Outside v1.
+
+## AI track: how AI tools work and how to use them (Ian asked Dec 9, 2026)
+- Why: Ian works with Claude and Gemini every day and wants lessons on AI itself, across brands (Anthropic, OpenAI, Google and others).
+- Focus: **using** AI well, which is what junior AI-assisted developer jobs ask for. **Training** a model from scratch is ML engineering (maths, Python, GPUs); one lesson explains what training is, without doing it.
+- Ideas that apply to every brand come first; brand notes come after, because names and prices change every few months (check them with the monthly Deep Research).
+- Draft order: (1) what an LLM is (predicts the next word, tokens) (2) how training works, in pictures: pre-training, fine-tuning, feedback (3) context window and why a chat "forgets" (4) hallucinations and how to check answers (5) prompting: role, task, example, format (6) system prompts and rule files (`CLAUDE.md`) (7) the brands side by side: Anthropic Claude, OpenAI ChatGPT, Google Gemini, Meta Llama, Mistral, DeepSeek; chat app vs API (8) API keys, cost per token, free tiers, keeping keys secret (9) agents, tools and MCP (10) RAG: giving AI your own documents (11) AI safety and privacy: what never goes into a prompt (patient data, secrets).
+- Format: normal lessons, no schema change; `exercise` and `bugCheck` left out where there is no code. Overlaps with the AI part of item 37: merge when planned.
+- Outside v1: after item 37. Ian decides the scope.
