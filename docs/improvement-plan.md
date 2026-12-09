@@ -142,3 +142,33 @@ A (1–3) → B (4–7) → C (8–13) → D (14–15) → E (16–18, start ite
 - Say the answer out loud or type it before revealing anything.
 - One new symbol per session, written on a card (`!`, `&&`, `===`), used the same day.
 - End each session by writing three lines of what was learned, without looking.
+
+## Phase K. Job-ready skills (Ian approved Dec 9, 2026)
+
+From a PH job market scan (kept private, not in this repo) and plans by hakbang-architect and Gemini. Lessons are written by Gemini inside Hakbang. Real setups (n8n workflow, API keys, MCP server, RAG bot) are practice projects in separate repos, because n8n, webhooks and calling APIs from the app are outside v1. Each lesson adds one new idea, basic first.
+
+- K1. Objects `{ key: value }` and the dot (`order.total`).
+- K2. Lists `[ ]`: `[0]` and `.length`.
+- K3. Loops.
+- K4. What is JSON? (objects and lists as plain text that can travel).
+- K5. Waiting with `async` / `await`.
+- K6. Status codes (200, 400, 401, 500) and `try` / `catch`.
+- K7. Secrets in `.env` (shared with the item 37 toolkit column).
+- K8. APIs, 3 lessons: GET vs POST; reading a JSON reply; API keys and headers.
+- K9. Webhooks: polling vs a doorbell.
+- K10. n8n, 3 lessons: triggers and nodes; mapping data; the error path. Then practice outside: Form → Sheets → email.
+- K11. Calling an LLM API, 4 lessons: the call shape; system vs user prompt; tokens and cost; never put a key in the browser. Then practice outside: a free Gemini API step in n8n.
+- K12. MCP, 3 lessons: what MCP is; client vs server; reading a tool definition. Then practice outside: a tiny MCP server (new library, Ian approves).
+- K13. RAG, 3 lessons: why AI guesses; chunk and search; retrieve then answer. Then practice outside: a bot that answers from Hakbang's own docs (never LIS).
+- Later: Python bridge (JS vs Python), 3–4 lessons. See later-ideas.md.
+
+## The one order to follow (Ian, Dec 9, 2026: "always build in order")
+
+Each session takes the next unfinished step here. Lessons (Gemini) and app work (Claude) can share a session.
+
+1. Item 4: README "What I learned" (job-ready pass; Ian answers 3 questions in his own words) + check the Milestone 1 list.
+2. K1 → K2 → K3 (the missing JS basics).
+3. Item 19 (tracer scenarios) → item 20 (Parsons) → item 36 (practice questions per lesson).
+4. Item 37 toolkit column, together with K4 → K7.
+5. K8 → K13.
+6. Item 41 refresher, then items 38 → 40, then the Python bridge.
