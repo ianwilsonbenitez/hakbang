@@ -65,7 +65,14 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeAndOrNot',
     lessonId: 'unit-10-and-or-not',
   },
-  // After if / else and ===, because its exercise, tracer and bug check use both.
+  // Before how-web-apps-work, because its exercise reads result.verified with the dot.
+  {
+    id: 'objects-and-dot',
+    column: 'javascript',
+    titleKey: 'nodeObjectsAndDot',
+    lessonId: 'unit-11-objects-and-dot',
+  },
+  // After if / else, === and the dot, because its exercise, tracer and bug check use them.
   {
     id: 'how-web-apps-work',
     column: 'javascript',

@@ -35,8 +35,8 @@
   "glossary": [
     {
       "term": "Math.min",
-      "en": "A built-in helper written as Math.min(a, b) that gives back the smaller of the two numbers—useful for setting a ceiling (top limit).",
-      "tl": "Isang built-in helper na isinusulat bilang Math.min(a, b) na nagbabalik ng mas maliit sa dalawang number—gamit sa paglalagay ng ceiling (pinakamataas na limit)."
+      "en": "A built-in helper that takes two numbers and gives back the smaller one—useful for setting a ceiling (top limit).",
+      "tl": "Isang built-in helper na tumatanggap ng dalawang number at nagbabalik ng mas maliit—gamit sa paglalagay ng ceiling (pinakamataas na limit)."
     },
     {
       "term": "ceiling",

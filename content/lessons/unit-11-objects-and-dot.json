@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-11-objects-and-dot",
+  "unit": 11,
+  "title": {
+    "en": "Objects and reading values with a dot",
+    "tl": "Objects at pagbasa ng values gamit ang dot"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-11-objects-and-dot.svg",
+    "alt": {
+      "en": "Diagram of a JavaScript object named order containing three labeled key-value slots: item holding \"Bag\", total holding 250 (highlighted), and paid holding true. An arrow points down to show how a dot reads one slot: order.total gives back 250.",
+      "tl": "Diagram ng isang JavaScript object na order na may tatlong labeled key-value slots: item na may \"Bag\", total na may 250 (naka-highlight), at paid na may true. May arrow pababa na nagpapakita kung paano binabasa ng dot ang isang slot: 250 ang ibinibigay ng order.total."
+    }
+  },
+  "explain": [
+    {
+      "en": "let order = { total: 250 } creates an object—one box with labeled slots inside curly braces { }. Instead of making separate variables for every detail, an object groups related details together in one box.",
+      "tl": "Gumagawa ang let order = { total: 250 } ng object—isang kahon na may mga labeled slot sa loob ng curly braces { }. Imbes na hiwa-hiwalay ang variable para sa bawat detalye, pinagsasama ng object ang magkakaugnay na detalye sa iisang kahon."
+    },
+    {
+      "en": "In { item: \"Bag\", total: 250, paid: true }, each slot is a key: value pair with a colon between the label (key) and its value. A comma separates each pair from the next.",
+      "tl": "Sa { item: \"Bag\", total: 250, paid: true }, ang bawat slot ay isang key: value pair na may colon sa pagitan ng label (key) at value nito. Pinaghihiwalay ng comma ang bawat pair."
+    },
+    {
+      "en": "order.total reads the value inside the total slot, giving back 250. Put a dot between the box name and the exact key name—matching small and capital letters—so order.Total will not find total.",
+      "tl": "Binabasa ng order.total ang laman ng total slot at nagbibigay ng 250. Maglagay ng dot sa pagitan ng pangalan ng kahon at ng eksaktong key name—kasama ang maliit at malaking titik—kaya hindi makikita ng order.Total ang total."
+    },
+    {
+      "en": "In if (order.total >= 500), the computer reads order.total first (250) and then checks 250 >= 500 (false). You can use a dot value inside any comparison, if check, or return.",
+      "tl": "Sa if (order.total >= 500), binabasa muna ng computer ang order.total (250) bago i-check ang 250 >= 500 (false). Pwede mong gamitin ang dot value sa kahit anong comparison, if check, o return."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "object",
+      "en": "One grouped box wrapped in { } that holds several labeled slots together, such as { total: 250, paid: true }.",
+      "tl": "Isang kahon sa loob ng { } na pinagsasama ang maraming labeled slot, gaya ng { total: 250, paid: true }."
+    },
+    {
+      "term": "key",
+      "en": "The label name on the left side of the colon inside { }, such as total in { total: 250 }.",
+      "tl": "Ang label name sa kaliwang bahagi ng colon sa loob ng { }, gaya ng total sa { total: 250 }."
+    },
+    {
+      "term": "value",
+      "en": "The piece of data stored on the right side of the colon inside a slot, such as 250 or \"Bag\".",
+      "tl": "Ang piraso ng data na nakatabi sa kanang bahagi ng colon sa loob ng isang slot, gaya ng 250 o \"Bag\"."
+    },
+    {
+      "term": "dot",
+      "en": "The period symbol placed between a box name and a slot label to read one item out, such as order.total.",
+      "tl": "Ang tuldok na inilalagay sa pagitan ng pangalan ng kahon at ng slot label para basahin ang isang laman, gaya ng order.total."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A phone contact is stored as let contact = { name: \"Lia\", city: \"Cebu\" }. What does contact.city give back?",
+      "tl": "Naka-save ang isang phone contact bilang let contact = { name: \"Lia\", city: \"Cebu\" }. Ano ang ibinabalik ng contact.city?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "\"Lia\", because contact.city always reads slot one",
+          "tl": "\"Lia\", dahil laging unang slot ang binabasa nito"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "\"Cebu\", because contact.city reads the city slot",
+          "tl": "\"Cebu\", dahil ang city slot ang binabasa nito"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "\"city\", because contact.city gives back the label",
+          "tl": "\"city\", dahil ang mismong label ang ibinabalik"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "The dot reads the slot matching the key name on the right. Inside contact, the key city holds \"Cebu\".",
+      "tl": "Binabasa ng dot ang slot na tugma sa key name sa kanan. Sa loob ng contact, \"Cebu\" ang laman ng key na city."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so a shop order gets \"Free sticker\" when the order's total is at least 500.",
+      "tl": "Punan ang patlang para makakuha ng \"Free sticker\" ang shop order kapag hindi bababa sa 500 ang total ng order."
+    },
+    "code": "function checkFreeGift(order) {\n  if (____ >= 500) {\n    return \"Free sticker\"\n  } else {\n    return \"No gift\"\n  }\n}",
+    "acceptedAnswers": [
+      "order.total"
+    ],
+    "hints": [
+      {
+        "en": "Read the total slot from the order box using a dot.",
+        "tl": "Basahin ang total slot mula sa order box gamit ang dot."
+      },
+      {
+        "en": "Write the box name, then a dot, then the key name.",
+        "tl": "Isulat ang pangalan ng kahon, sunod ang dot, tapos ang key name."
+      },
+      {
+        "en": "Type order.total in the blank.",
+        "tl": "I-type ang order.total sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "A game passes { name: \"Kai\", score: 120 } into checkHighScore(player). It should return \"New record\" when score is at least 100, and \"Keep playing\" otherwise. Tap the line with the bug.",
+      "tl": "Nagpapasa ang isang game ng { name: \"Kai\", score: 120 } sa checkHighScore(player). Dapat mag-return ito ng \"New record\" kapag hindi bababa sa 100 ang score, at \"Keep playing\" kapag hindi. Pindutin ang line na may bug."
+    },
+    "code": "function checkHighScore(player) {\n  if (player.Score >= 100) {\n    return \"New record\"\n  } else {\n    return \"Keep playing\"\n  }\n}",
+    "bugLine": 2,
+    "why": {
+      "en": "Line 2 writes player.Score with a capital S, which does not match the lowercase key score inside { name: \"Kai\", score: 120 }. It should be player.score >= 100 so it reads 120 and returns \"New record\".",
+      "tl": "Malaking S ang gamit sa player.Score sa line 2, kaya hindi ito tugma sa lowercase na key na score sa { name: \"Kai\", score: 120 }. Dapat player.score >= 100 ang nakasulat para mabasa ang 120 at mag-return ng \"New record\"."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at canShipOrder(order) above. What does canShipOrder({ total: 650, paid: true }) return?",
+        "tl": "Tingnan ang canShipOrder(order) sa itaas. Ano ang ire-return ng canShipOrder({ total: 650, paid: true })?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Standard shipping\", because paid must be false to pass",
+            "tl": "\"Standard shipping\", dahil dapat false ang paid slot"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "650, because the function returns order.total directly",
+            "tl": "650, dahil direkta nitong nire-return ang order.total"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Free shipping\", because 650 >= 500 and paid is true",
+            "tl": "\"Free shipping\", dahil 650 >= 500 at true ang paid"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "order.total is 650 (650 >= 500 is true) and order.paid is true (true === true is true). Both sides of && are true, so line 3 returns \"Free shipping\".",
+        "tl": "650 ang order.total (true ang 650 >= 500) at true ang order.paid (true ang true === true). Parehong true ang dalawang side ng &&, kaya \"Free shipping\" ang nire-return ng line 3."
+      }
+    },
+    {
+      "question": {
+        "en": "A game stores let hero = { name: \"Mina\", lives: 3, shield: false }. What does hero.lives give back?",
+        "tl": "Naka-save sa isang game ang let hero = { name: \"Mina\", lives: 3, shield: false }. Ano ang ibinabalik ng hero.lives?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3, because lives is the key holding 3",
+            "tl": "3, dahil 3 ang laman ng key na lives"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Mina\", because hero.lives reads slot 1",
+            "tl": "\"Mina\", dahil unang slot ang binabasa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"lives\", because the dot gives the label",
+            "tl": "\"lives\", dahil ang label ang ibinabalik"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "hero.lives looks up the key lives inside hero and gives back its value, the number 3.",
+        "tl": "Hinahanap ng hero.lives ang key na lives sa loob ng hero at ibinabalik ang value nito, ang number na 3."
+      }
+    },
+    {
+      "question": {
+        "en": "In let drink = { size: \"Large\", price: 95 }, what are size and price called, and what separates the two pairs?",
+        "tl": "Sa let drink = { size: \"Large\", price: 95 }, ano ang tawag sa size at price, at ano ang naghihiwalay sa dalawang pair?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They are values, separated by a dot between them",
+            "tl": "Mga value sila, na may dot sa pagitan nila"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They are keys, with a comma between pairs",
+            "tl": "Mga key sila, na may comma sa pagitan"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They are objects, separated by a colon in the box",
+            "tl": "Mga object sila, na may colon sa pagitan"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "size and price are the keys (labels on the left of each colon), and a comma separates { size: \"Large\", price: 95 } into two pairs.",
+        "tl": "Mga key (label sa kaliwa ng bawat colon) ang size at price, at comma ang naghihiwalay sa dalawang pair."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function canShipOrder(order) {\n  if (order.total >= 500 && order.paid === true) {\n    return \"Free shipping\"\n  } else {\n    return \"Standard shipping\"\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does canShipOrder return when order is { total: 250, paid: true }?",
+        "tl": "Bago i-step: ano ang ire-return ng canShipOrder kapag { total: 250, paid: true } ang order?"
+      },
+      "answer": {
+        "en": "\"Standard shipping\", because order.total is 250 (250 >= 500 is false), so line 3 is skipped and line 5 runs.",
+        "tl": "\"Standard shipping\", dahil 250 ang order.total (false ang 250 >= 500), kaya nilalaktawan ang line 3 at line 5 ang tatakbo."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "order": "{ total: 250, paid: true }"
+        },
+        "note": {
+          "en": "The function canShipOrder starts with order holding { total: 250, paid: true }.",
+          "tl": "Nagsimula ang function na canShipOrder kung saan { total: 250, paid: true } ang laman ng order."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "order": "{ total: 250, paid: true }"
+        },
+        "condition": "250 >= 500 → false",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Line 2 reads order.total (250). 250 >= 500 is false, so the whole && condition is false and line 3 is skipped.",
+          "tl": "Binabasa ng line 2 ang order.total (250). False ang 250 >= 500, kaya false ang buong && condition at nilalaktawan ang line 3."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "order": "{ total: 250, paid: true }"
+        },
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Inside else, line 5 runs and returns \"Standard shipping\".",
+          "tl": "Sa loob ng else, tumatakbo ang line 5 at nagre-return ng \"Standard shipping\"."
+        }
+      }
+    ]
+  }
+}

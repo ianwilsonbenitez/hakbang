@@ -51,6 +51,7 @@ export const tl: typeof en = {
   nodeIfAndElse: 'Pagpili gamit ang if / else',
   nodeComparingNumbers: 'Pag-compare ng numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',
+  nodeObjectsAndDot: 'Objects at ang dot',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

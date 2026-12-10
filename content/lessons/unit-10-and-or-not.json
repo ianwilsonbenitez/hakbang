@@ -45,8 +45,8 @@
     },
     {
       "term": "!",
-      "en": "Means \"not\" (the ! in !== also means not)—flips a single true/false value (!true gives false, !false gives true).",
-      "tl": "Ibig sabihin ay \"not\" (ang ! sa !== ay \"not\" din ang ibig sabihin)—binabaligtad ang isang true/false value (false ang !true, true ang !false)."
+      "en": "Means \"not\"—flips a single true/false value (turns true into false, and false into true).",
+      "tl": "Ibig sabihin ay \"not\"—binabaligtad ang isang true/false value (ginagawang false ang true, at true ang false)."
     },
     {
       "term": "if (isOpen)",

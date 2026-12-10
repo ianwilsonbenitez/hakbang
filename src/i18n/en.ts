@@ -49,6 +49,7 @@ export const en = {
   nodeIfAndElse: 'Choosing with if / else',
   nodeComparingNumbers: 'Comparing numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',
+  nodeObjectsAndDot: 'Objects and the dot',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

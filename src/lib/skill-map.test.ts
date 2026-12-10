@@ -30,7 +30,7 @@ function progressWith(entry: Progress['lessons'][string]): Progress {
 
 describe('SKILL_NODES', () => {
   it('has exactly fourteen nodes', () => {
-    expect(SKILL_NODES).toHaveLength(14)
+    expect(SKILL_NODES).toHaveLength(15)
   })
 
   it('gives every node its own id', () => {
@@ -134,6 +134,7 @@ describe('getNodesInColumn', () => {
       'if-and-else',
       'comparing-numbers',
       'and-or-not',
+      'objects-and-dot',
       'how-web-apps-work',
       'decisions-in-code',
       'choosing-with-ternary',

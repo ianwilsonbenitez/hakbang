@@ -31,8 +31,8 @@
   "glossary": [
     {
       "term": "Math.max",
-      "en": "A built-in helper written as Math.max(a, b) that gives back the bigger of the two numbers—useful for keeping a high score.",
-      "tl": "Isang built-in helper na isinusulat bilang Math.max(a, b) na nagbabalik ng mas malaki sa dalawang number—gamit sa pagpapanatili ng high score."
+      "en": "A built-in helper that takes two numbers and gives back the bigger one—useful for keeping a high score.",
+      "tl": "Isang built-in helper na tumatanggap ng dalawang number at nagbabalik ng mas malaki—gamit sa pagpapanatili ng high score."
     },
     {
       "term": "Math.min vs Math.max",
