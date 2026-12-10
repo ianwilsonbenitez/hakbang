@@ -13,7 +13,9 @@ A visual, self-paced web app that teaches the skills junior AI-assisted develope
 - **Code tracer**: step through a short function line by line and watch what the computer remembers. You predict first, then step.
 - **Guided exercise**: fill in a blank, with three hints that unlock in order. Hints used are recorded.
 - **Independent check**: three questions with no hints. The score is saved.
-- **Find the bug**: tap the buggy line.
+- **Find the bug**: tap the buggy line, then explain why in your own words.
+- **Practice mode**: quick questions built from each lesson's "Words to know".
+- **Continue card**: the skill map shows the next lesson, so you can pick up where you left off.
 - **Saved progress** in the browser, with Export / Import of a JSON backup.
 - One English / Taglish switch for the whole app, and light and dark themes.
 
@@ -63,9 +65,11 @@ React 19, TypeScript (strict), Vite, Tailwind CSS 4, Vitest. Deployed on Vercel.
 
 ## What I learned
 
-<!-- Ian writes this part himself: 3 to 5 lines, in his own words. -->
+<!-- Ian's own answers, Dec 10, 2026. Lightly edited for English only. -->
 
-_Coming soon._
+- **I started from zero.** I did not know any programming language. Now I can read a short function and follow what each line does.
+- **Two AIs are better than one, but someone has to decide.** Claude builds the app and Gemini writes the lessons. Sometimes they contradict each other, but most of the time they agree, so having both catches more mistakes. My job is to be the "API" between them: I pass work from one to the other, compare their answers, and make the final call.
+- **I run every command myself.** Every git, test, build and deploy step is typed by me, and I read the output. I have not fixed a bug on my own yet. For now I focus on understanding what the code does, and Hakbang is the tool I am building to get there.
 
 ## License
 
