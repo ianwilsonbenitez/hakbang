@@ -72,3 +72,12 @@ Source: a BreakPoint reel (one creator's opinion, so compare with the monthly jo
 - Draft order: (1) what an LLM is (predicts the next word, tokens) (2) how training works, in pictures: pre-training, fine-tuning, feedback (3) context window and why a chat "forgets" (4) hallucinations and how to check answers (5) prompting: role, task, example, format (6) system prompts and rule files (`CLAUDE.md`) (7) the brands side by side: Anthropic Claude, OpenAI ChatGPT, Google Gemini, Meta Llama, Mistral, DeepSeek; chat app vs API (8) API keys, cost per token, free tiers, keeping keys secret (9) agents, tools and MCP (10) RAG: giving AI your own documents (11) AI safety and privacy: what never goes into a prompt (patient data, secrets).
 - Format: normal lessons, no schema change; `exercise` and `bugCheck` left out where there is no code. Overlaps with the AI part of item 37: merge when planned.
 - Outside v1: after item 37. Ian decides the scope.
+
+## Parked from the improvement plan (Ian, Dec 10, 2026)
+Ian chose a shorter plan: only job skills stay in "The one order to follow". These items are parked here, not deleted. Bring them back after Ian starts applying, or when the core list is done.
+- Item 19: tracer scenarios (same code, different values).
+- Item 20: Parsons exercise (tap lines into order).
+- Items 38–40: quick check per paragraph, tappable picture, moving pictures.
+- Item 32: path-style skill map. Item 29: offline / installable (PWA).
+- Python bridge (see "Python track" above).
+- Extra lessons from K8–K13: the plan keeps one lesson each (APIs, webhooks, n8n, LLM API, MCP, RAG). The rest wait here: APIs (reading a JSON reply; keys and headers), n8n (mapping data; the error path), LLM API (system vs user prompt; tokens and cost; keys never in the browser), MCP (client vs server; reading a tool definition), RAG (chunk and search; retrieve then answer), and the outside practice projects.

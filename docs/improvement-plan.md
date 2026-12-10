@@ -166,9 +166,12 @@ From a PH job market scan (kept private, not in this repo) and plans by hakbang-
 
 Each session takes the next unfinished step here. Lessons (Gemini) and app work (Claude) can share a session.
 
+Shortened on Dec 10, 2026 (Ian: "park na lang"): only job skills stay. Items 19, 20, 29, 32, 38–40, the Python bridge and the extra K8–K13 lessons are parked in `docs/later-ideas.md`, not deleted.
+
 1. Item 4: README "What I learned" (job-ready pass; Ian answers 3 questions in his own words) + check the Milestone 1 list.
 2. K1 → K2 → K3 (the missing JS basics).
-3. Item 19 (tracer scenarios) → item 20 (Parsons) → item 36 (practice questions per lesson).
+   **Apply checkpoint:** after steps 1–2, Claude tells Ian he can start applying to junior roles. Learning continues in parallel.
+3. Item 36 (practice questions per lesson).
 4. Item 37 toolkit column, together with K4 → K7.
-5. K8 → K13.
-6. Item 41 refresher, then items 38 → 40, then the Python bridge.
+5. K8 → K13, one lesson each.
+6. Item 41 refresher.
