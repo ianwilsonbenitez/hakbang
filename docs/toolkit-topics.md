@@ -40,3 +40,5 @@ Each lesson teaches it like school: **what it is**, **why it exists**, **you alr
 | 2026-12-06 | Persistent memory | The AI remembers across sessions | Claude's memory notes |
 | 2026-12-06 | Remote Control | Driving a session on your computer from your phone | `/remote` |
 | 2026-12-06 | Containers (Docker) | An app packed with everything it needs to run | Ian's Docker project |
+| 2026-12-10 | Short-circuit (`&&`) | If the first part is false, JavaScript skips the second part | Unit 11 tracer fix |
+| 2026-12-10 | Lesson checker (review step) | A second AI checks work before it is committed | `lesson-checker` agent |
