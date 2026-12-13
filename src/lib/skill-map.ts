@@ -79,6 +79,13 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeLists',
     lessonId: 'unit-12-lists',
   },
+  // After lists, because a loop reads items[i] for each position up to .length.
+  {
+    id: 'loops',
+    column: 'javascript',
+    titleKey: 'nodeLoops',
+    lessonId: 'unit-13-loops',
+  },
   // After if / else, === and the dot, because its exercise, tracer and bug check use them.
   {
     id: 'how-web-apps-work',

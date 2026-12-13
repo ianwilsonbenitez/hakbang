@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Loop diagram showing the 3 parts of for (let i = 0; i &lt; prices.length; i++): start at 0, keep going while i &lt; prices.length, and i++ adds 1 each round. Below, the loop steps through prices = [120, 80]: round 1 checks i = 0 (0 &lt; 2 is true, reads 120), i++ moves to i = 1 (1 &lt; 2 is true, reads 80), and i++ moves to i = 2 (2 &lt; 2 is false, loop stops).">
+  <title>Loop diagram showing the 3 parts of for (let i = 0; i &lt; prices.length; i++): start at 0, keep going while i &lt; prices.length, and i++ adds 1 each round. Below, the loop steps through prices = [120, 80]: round 1 checks i = 0 (0 &lt; 2 is true, reads 120), i++ moves to i = 1 (1 &lt; 2 is true, reads 80), and i++ moves to i = 2 (2 &lt; 2 is false, loop stops).</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Top Box: 3 parts of a for loop -->
+    <rect x="20" y="12" width="320" height="106" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="180" y="36" text-anchor="middle" font-size="14.5" font-weight="700">3 parts of a for loop</text>
+
+    <text x="36" y="62" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">let i = 0</text>
+    <text x="324" y="62" text-anchor="end" font-size="12" opacity="0.88">start at index 0</text>
+
+    <text x="36" y="84" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">i &lt; prices.length</text>
+    <text x="324" y="84" text-anchor="end" font-size="12" opacity="0.88">keep going while true</text>
+
+    <text x="36" y="106" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">i++</text>
+    <text x="324" y="106" text-anchor="end" font-size="12" opacity="0.88">add 1 each round</text>
+
+    <!-- Bottom Box: Rounds on prices = [120, 80] -->
+    <rect x="20" y="132" width="320" height="256" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" />
+    <text x="180" y="158" text-anchor="middle" font-size="14.5" font-weight="600">Loop rounds on prices = [120, 80]</text>
+
+    <!-- Round 1 -->
+    <rect x="36" y="172" width="288" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.75" />
+    <text x="50" y="191" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">i = 0  (0 &lt; 2 → true)</text>
+    <text x="50" y="208" text-anchor="start" font-size="12" opacity="0.88">reads prices[0] → 120, runs { }</text>
+
+    <!-- Arrow 1: i++ -->
+    <line x1="180" y1="220" x2="180" y2="244" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="175,238 180,245 185,238" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="194" y="237" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.88">i++ (0 + 1)</text>
+
+    <!-- Round 2 -->
+    <rect x="36" y="250" width="288" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.75" />
+    <text x="50" y="269" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">i = 1  (1 &lt; 2 → true)</text>
+    <text x="50" y="286" text-anchor="start" font-size="12" opacity="0.88">reads prices[1] → 80, runs { }</text>
+
+    <!-- Arrow 2: i++ -->
+    <line x1="180" y1="298" x2="180" y2="322" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="175,316 180,323 185,316" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="194" y="315" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.88">i++ (1 + 1)</text>
+
+    <!-- Stop box -->
+    <rect x="36" y="328" width="288" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="50" y="347" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">i = 2  (2 &lt; 2 → false)</text>
+    <text x="50" y="364" text-anchor="start" font-size="12" opacity="0.88">loop stops — moves to return</text>
+  </g>
+</svg>

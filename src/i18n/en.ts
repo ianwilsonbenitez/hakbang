@@ -51,6 +51,7 @@ export const en = {
   nodeAndOrNot: 'And, or, not (&& || !)',
   nodeObjectsAndDot: 'Objects and the dot',
   nodeLists: 'Lists [ ]',
+  nodeLoops: 'Repeating with a loop',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

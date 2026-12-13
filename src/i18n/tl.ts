@@ -53,6 +53,7 @@ export const tl: typeof en = {
   nodeAndOrNot: 'And, or, not (&& || !)',
   nodeObjectsAndDot: 'Objects at ang dot',
   nodeLists: 'Mga list [ ]',
+  nodeLoops: 'Pag-ulit gamit ang loop',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

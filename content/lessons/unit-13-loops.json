@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-13-loops",
+  "unit": 13,
+  "title": {
+    "en": "Loops",
+    "tl": "Mga Loop"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-13-loops.svg",
+    "alt": {
+      "en": "Loop diagram showing the 3 parts of for (let i = 0; i < prices.length; i++): start at 0, keep going while i < prices.length, and i++ adds 1 each round. Below, the loop steps through prices = [120, 80]: round 1 checks i = 0 (0 < 2 is true, reads 120), i++ moves to i = 1 (1 < 2 is true, reads 80), and i++ moves to i = 2 (2 < 2 is false, loop stops).",
+      "tl": "Loop diagram na nagpapakita ng 3 bahagi ng for (let i = 0; i < prices.length; i++): magsimula sa 0, magpatuloy habang i < prices.length, at nagdadagdag ng 1 ang i++ bawat ikot. Sa ibaba, dumadaan ang loop sa prices = [120, 80]: ikot 1 ay i = 0 (true ang 0 < 2, binabasa ang 120), nagiging i = 1 (true ang 1 < 2, binabasa ang 80), at pagdating ng i = 2 (false ang 2 < 2) ay humihinto ang loop."
+    }
+  },
+  "explain": [
+    {
+      "en": "for (let i = 0; i < items.length; i++) { ... } repeats the lines inside { } once for each spot in a list. Instead of writing items[0], items[1], items[2] by hand, a loop visits every position for you.",
+      "tl": "Inuulit ng for (let i = 0; i < items.length; i++) { ... } ang mga linya sa loob ng { } nang isang beses sa bawat puwesto ng list. Imbes na isulat isa-isa ang items[0], items[1], items[2], binibisita ng loop ang bawat posisyon para sa iyo."
+    },
+    {
+      "en": "let i = 0; i < items.length; i++ has three parts separated by ;: start i at 0, keep going while i < items.length, and i++ adds 1 (like i = i + 1, where + adds and - subtracts).",
+      "tl": "May tatlong bahagi na pinaghihiwalay ng ; ang let i = 0; i < items.length; i++: magsimula ng i sa 0, magpatuloy habang i < items.length, at nagdadagdag ng 1 ang i++ (gaya ng i = i + 1, kung saan + ang dagdag at - ang bawas)."
+    },
+    {
+      "en": "Inside the loop, prices[i] reads prices[0] on round 1 and prices[1] on round 2. Writing count = count + 1 adds 1 to count each time an item passes an if check.",
+      "tl": "Sa loob ng loop, binabasa ng prices[i] ang prices[0] sa unang ikot at prices[1] sa pangalawang ikot. Nagdadagdag ng 1 sa count ang count = count + 1 tuwing may item na pumapasa sa if check."
+    },
+    {
+      "en": "For a 2-item list [120, 80], valid indexes are 0 and 1, so the loop stops when i reaches 2 (2 < 2 is false). Using i <= prices.length wrongly runs one extra round at index 2, where nothing is stored.",
+      "tl": "Sa 2-item list na [120, 80], 0 at 1 lang ang valid index, kaya humihinto ang loop pagdating ng i sa 2 (false ang 2 < 2). Kapag i <= prices.length ang gamit, tatakbo ito ng isang sobrang ikot sa index 2 na walang laman."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "loop",
+      "en": "A block of code wrapped in { } that runs the same steps again and again until its condition turns false.",
+      "tl": "Isang block ng code sa loob ng { } na paulit-ulit na nagpapatakbo ng parehong steps hanggang maging false ang condition."
+    },
+    {
+      "term": "repeat",
+      "en": "To run the same group of lines more than once, moving through each position in a list one by one.",
+      "tl": "Ang pagpapatakbo nang higit sa isang beses sa parehong grupo ng mga linya para dumaan sa bawat posisyon ng list."
+    },
+    {
+      "term": "i (counter)",
+      "en": "The short number variable inside for ( ) that holds the current list position (0, then 1, then 2).",
+      "tl": "Ang maikling number variable sa loob ng for ( ) na humahawak sa kasalukuyang posisyon sa list (0, sunod 1, sunod 2)."
+    },
+    {
+      "term": "i++",
+      "en": "A shortcut that adds 1 to the current position number at the end of each round.",
+      "tl": "Isang shortcut na nagdadagdag ng 1 sa kasalukuyang posisyon sa dulo ng bawat ikot."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A playlist has 3 songs: let songs = [\"Sun\", \"Rain\", \"Star\"]. A loop runs for (let i = 0; i < songs.length; i++). Which values does i take inside the loop?",
+      "tl": "May 3 kanta sa playlist: let songs = [\"Sun\", \"Rain\", \"Star\"]. Tumatakbo ang loop na for (let i = 0; i < songs.length; i++). Aling values ang makukuha ng i sa loob ng loop?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "1, 2, 3, because songs.length is 3 items",
+          "tl": "1, 2, 3, dahil 3 ang laman ng songs.length"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "0, 1, 2, stopping before i reaches 3",
+          "tl": "0, 1, 2, hihinto bago umabot sa 3"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "0, 1, 2, 3, including index 3 at the end",
+          "tl": "0, 1, 2, 3, kasama ang index 3 sa dulo"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "The loop starts i at 0 and keeps going while i < 3. It runs for 0, 1, and 2, then stops when i becomes 3 (3 < 3 is false).",
+      "tl": "Nagsisimula sa 0 ang i at nagpapatuloy habang i < 3. Tumatakbo ito sa 0, 1, at 2, tapos humihinto pagdating sa 3 (false ang 3 < 3)."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so the loop visits every position in prices and stops before going past the end.",
+      "tl": "Punan ang patlang para bisitahin ng loop ang bawat posisyon sa prices at huminto bago lumampas sa dulo."
+    },
+    "code": "function countBigOrders(prices) {\n  let count = 0\n  for (let i = 0; ____; i++) {\n    if (prices[i] >= 100) {\n      count = count + 1\n    }\n  }\n  return count\n}",
+    "acceptedAnswers": [
+      "i < prices.length",
+      "prices.length > i"
+    ],
+    "hints": [
+      {
+        "en": "Compare i with prices.length so the loop stops when i reaches the list length.",
+        "tl": "I-compare ang i sa prices.length para huminto ang loop pagdating ng i sa haba ng list."
+      },
+      {
+        "en": "Use < (less than) between i and prices.length.",
+        "tl": "Gamitin ang < (less than) sa pagitan ng i at prices.length."
+      },
+      {
+        "en": "Type i < prices.length in the blank.",
+        "tl": "I-type ang i < prices.length sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This grocery function should count how many items are \"egg\" by checking every real position in items without reading past the end. Tap the line with the bug.",
+      "tl": "Dapat bilangin ng grocery function na ito kung ilang item ang \"egg\" sa pag-check ng bawat totoong posisyon sa items nang hindi lumalampas sa dulo. Pindutin ang line na may bug."
+    },
+    "code": "function countEggs(items) {\n  let count = 0\n  for (let i = 0; i <= items.length; i++) {\n    if (items[i] === \"egg\") {\n      count = count + 1\n    }\n  }\n  return count\n}",
+    "bugLine": 3,
+    "why": {
+      "en": "Line 3 uses i <= items.length, so for a 2-item list at positions 0 and 1, the loop also runs at i = 2 where nothing is stored. It should use i < items.length so the loop stops when i reaches 2.",
+      "tl": "i <= items.length ang gamit sa line 3, kaya para sa 2-item list na nasa posisyon 0 at 1, tatakbo pa rin ito sa i = 2 na walang laman. Dapat i < items.length ang nakasulat para huminto ang loop pagdating ng i sa 2."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at countBigOrders(prices) above. What does countBigOrders([50, 150, 200]) return?",
+        "tl": "Tingnan ang countBigOrders(prices) sa itaas. Ano ang ire-return ng countBigOrders([50, 150, 200])?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3, because the loop checks all 3 items in prices",
+            "tl": "3, dahil chine-check ng loop ang lahat ng 3 item"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1, because the loop stops after the first match",
+            "tl": "1, dahil humihinto ang loop sa unang tugma"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2, because only 150 and 200 are >= 100",
+            "tl": "2, dahil 150 at 200 lang ang >= 100"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "50 >= 100 is false, while 150 >= 100 and 200 >= 100 are both true. count goes 0 → 1 → 2, so the function returns 2.",
+        "tl": "False ang 50 >= 100, habang parehong true ang 150 >= 100 at 200 >= 100. Umakyat ang count sa 0 → 1 → 2, kaya 2 ang nire-return ng function."
+      }
+    },
+    {
+      "question": {
+        "en": "In for (let i = 0; i < songs.length; i++), what does i++ do after each round of the loop?",
+        "tl": "Sa for (let i = 0; i < songs.length; i++), ano ang ginagawa ng i++ pagkatapos ng bawat ikot ng loop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It adds 1 to i (same as i = i + 1)",
+            "tl": "Nagdadagdag ng 1 sa i (gaya ng i = i + 1)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It adds 2 to i so the loop skips an item",
+            "tl": "Nagdadagdag ng 2 sa i para lumaktaw ng item"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It resets i back to 0 to restart the list",
+            "tl": "Ibinabalik ang i sa 0 para umulit sa simula"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "i++ is a shortcut for i = i + 1, moving i to the next index (0 → 1 → 2) at the end of every round.",
+        "tl": "Shortcut ang i++ para sa i = i + 1, kaya nililipat nito ang i sa susunod na index (0 → 1 → 2) sa dulo ng bawat ikot."
+      }
+    },
+    {
+      "question": {
+        "en": "Look at countBigOrders(prices) above. What does countBigOrders([40, 90]) return?",
+        "tl": "Tingnan ang countBigOrders(prices) sa itaas. Ano ang ire-return ng countBigOrders([40, 90])?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2, because the loop still runs for both items",
+            "tl": "2, dahil tumakbo pa rin ang loop nang 2 beses"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because neither price is >= 100",
+            "tl": "0, dahil walang presyong >= 100"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "90, because the loop returns the biggest item",
+            "tl": "90, dahil ang pinakamalaki ang nire-return"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The loop checks 40 >= 100 (false) and 90 >= 100 (false), so line 5 never runs and count stays 0.",
+        "tl": "Chine-check ng loop ang 40 >= 100 (false) at 90 >= 100 (false), kaya hindi tumakbo ang line 5 at nanatiling 0 ang count."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function countBigOrders(prices) {\n  let count = 0\n  for (let i = 0; i < prices.length; i++) {\n    if (prices[i] >= 100) {\n      count = count + 1\n    }\n  }\n  return count\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does countBigOrders return when prices is [120, 80]?",
+        "tl": "Bago i-step: ano ang ire-return ng countBigOrders kapag [120, 80] ang prices?"
+      },
+      "answer": {
+        "en": "1, because only 120 is >= 100 (80 is skipped), so count ends at 1.",
+        "tl": "1, dahil 120 lang ang >= 100 (nilalaktawan ang 80), kaya nagtatapos sa 1 ang count."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "prices": "[120, 80]"
+        },
+        "note": {
+          "en": "The function countBigOrders starts with prices holding [120, 80].",
+          "tl": "Nagsimula ang function na countBigOrders kung saan [120, 80] ang laman ng prices."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "0"
+        },
+        "note": {
+          "en": "Line 2 creates count and starts it at 0.",
+          "tl": "Gumagawa ang line 2 ng count at sinisimulan ito sa 0."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "0",
+          "i": "0"
+        },
+        "condition": "0 < 2 → true",
+        "note": {
+          "en": "Round 1 starts i at 0. Because 0 < 2 is true, the computer enters the loop.",
+          "tl": "Sinisimulan ng ikot 1 ang i sa 0. Dahil true ang 0 < 2, papasok ang computer sa loop."
+        }
+      },
+      {
+        "line": 4,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "0",
+          "i": "0"
+        },
+        "condition": "120 >= 100 → true",
+        "note": {
+          "en": "Line 4 reads prices[0] (120). Because 120 >= 100 is true, it enters the if block.",
+          "tl": "Binabasa ng line 4 ang prices[0] (120). Dahil true ang 120 >= 100, papasok ito sa if block."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "1",
+          "i": "0"
+        },
+        "note": {
+          "en": "Line 5 runs count = 0 + 1, so count becomes 1. At the end of the round, i++ adds 1 to i.",
+          "tl": "Pinatatakbo ng line 5 ang count = 0 + 1, kaya nagiging 1 ang count. Sa dulo ng ikot, nagdadagdag ng 1 ang i++ sa i."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "1",
+          "i": "1"
+        },
+        "condition": "1 < 2 → true",
+        "note": {
+          "en": "Round 2 checks i = 1: 1 < 2 is true, so the loop runs again.",
+          "tl": "Chine-check ng ikot 2 ang i = 1: true ang 1 < 2, kaya tatakbo ulit ang loop."
+        }
+      },
+      {
+        "line": 4,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "1",
+          "i": "1"
+        },
+        "condition": "80 >= 100 → false",
+        "skippedLines": [
+          5
+        ],
+        "note": {
+          "en": "Line 4 reads prices[1] (80). Because 80 >= 100 is false, line 5 is skipped and count stays 1. Then i++ adds 1 to i.",
+          "tl": "Binabasa ng line 4 ang prices[1] (80). Dahil false ang 80 >= 100, nilalaktawan ang line 5 at nananatiling 1 ang count. Pagkatapos, nagdadagdag ng 1 ang i++ sa i."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "1",
+          "i": "2"
+        },
+        "condition": "2 < 2 → false",
+        "skippedLines": [
+          4,
+          5,
+          6
+        ],
+        "note": {
+          "en": "Now i is 2. Because 2 < 2 is false, the loop stops and skips lines 4 to 6.",
+          "tl": "2 na ngayon ang i. Dahil false ang 2 < 2, humihinto ang loop at nilalaktawan ang lines 4 hanggang 6."
+        }
+      },
+      {
+        "line": 8,
+        "vars": {
+          "prices": "[120, 80]",
+          "count": "1"
+        },
+        "note": {
+          "en": "After the loop finishes, line 8 returns count (1).",
+          "tl": "Pagkatapos ng loop, nagre-return ang line 8 ng count (1)."
+        }
+      }
+    ]
+  }
+}
