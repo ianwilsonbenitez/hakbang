@@ -52,6 +52,7 @@ export const tl: typeof en = {
   nodeComparingNumbers: 'Pag-compare ng numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',
   nodeObjectsAndDot: 'Objects at ang dot',
+  nodeLists: 'Mga list [ ]',
   nodeDecisionsInCode: 'Desisyon sa Code',
   nodeSpotTheBug: 'Hanapin ang Bug',
   statusComingSoon: 'Malapit na',

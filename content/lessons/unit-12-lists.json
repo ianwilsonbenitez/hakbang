@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-12-lists",
+  "unit": 12,
+  "title": {
+    "en": "Lists [ ]",
+    "tl": "Mga List [ ]"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-12-lists.svg",
+    "alt": {
+      "en": "Visual diagram of a list let items = [\"rice\", \"egg\", \"milk\"]: three side-by-side boxes labeled index 0 (\"rice\"), index 1 (\"egg\"), and index 2 (\"milk\"). Below, a summary box shows items.length is 3, the first item is items[0] (\"rice\"), and the last item is items[items.length - 1] (index 2, \"milk\"), while items[3] is past the end.",
+      "tl": "Diagram ng list na let items = [\"rice\", \"egg\", \"milk\"]: tatlong magkakatabing kahon na may label na index 0 (\"rice\"), index 1 (\"egg\"), at index 2 (\"milk\"). Sa ibaba, ipinapakita na 3 ang items.length, \"rice\" ang unang item sa items[0], at \"milk\" ang pinakahuli sa items[items.length - 1] (index 2), habang lampas sa dulo ang items[3]."
+    }
+  },
+  "explain": [
+    {
+      "en": "let items = [\"rice\", \"egg\", \"milk\"] creates a list holding three values in order. Square brackets [ ] wrap the list, and commas separate each item inside.",
+      "tl": "Gumagawa ang let items = [\"rice\", \"egg\", \"milk\"] ng list na may tatlong value nang sunod-sunod. Binabalot ng square brackets [ ] ang list, at comma ang naghihiwalay sa bawat item."
+    },
+    {
+      "en": "In [\"rice\", \"egg\", \"milk\"], items[0] gives \"rice\" and items[1] gives \"egg\". List positions—called indexes—always start counting at 0, so the first item is at [0] and the second is at [1].",
+      "tl": "Sa [\"rice\", \"egg\", \"milk\"], \"rice\" ang ibinibigay ng items[0] at \"egg\" ang items[1]. Laging nagsisimula sa 0 ang bilang ng posisyon (index) sa list, kaya nasa [0] ang una at nasa [1] ang pangalawa."
+    },
+    {
+      "en": "For [\"rice\", \"egg\", \"milk\"], items.length gives 3, and for an empty list [], items.length gives 0. Adding .length with a dot counts how many items are inside the list.",
+      "tl": "Para sa [\"rice\", \"egg\", \"milk\"], 3 ang ibinibigay ng items.length, at 0 naman para sa walang lamang list na []. Binibilang ng .length gamit ang dot kung ilang item ang nasa loob ng list."
+    },
+    {
+      "en": "Because 3 items sit at positions 0, 1, and 2, the last item is items[items.length - 1] (position 3 - 1, which is 2). Writing items[items.length] looks at position 3, which is empty.",
+      "tl": "Dahil nasa posisyon 0, 1, at 2 ang 3 item, ang pinakahuling item ay nasa items[items.length - 1] (posisyon 3 - 1, na 2). Kapag sinulat ang items[items.length], titingin ito sa posisyon 3 na walang laman."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "list",
+      "en": "An ordered group of values wrapped in square brackets [ ] and separated by commas, such as [\"rice\", \"egg\"].",
+      "tl": "Isang sunod-sunod na grupo ng values sa loob ng square brackets [ ] na may comma sa pagitan, gaya ng [\"rice\", \"egg\"]."
+    },
+    {
+      "term": "item",
+      "en": "One single value stored inside square brackets [ ], such as \"rice\" or \"egg\".",
+      "tl": "Isang piraso ng value na nakatabi sa loob ng square brackets [ ], gaya ng \"rice\" o \"egg\"."
+    },
+    {
+      "term": "index",
+      "en": "The numbered position of a value inside [ ], always counting from 0 for the first spot.",
+      "tl": "Ang may-numerong posisyon ng isang value sa loob ng [ ], na laging nagsisimula sa 0 para sa unang puwesto."
+    },
+    {
+      "term": "length",
+      "en": "The total count of values inside [ ], read with a dot (for example, 3 for [\"rice\", \"egg\", \"milk\"] or 0 for []).",
+      "tl": "Ang kabuuang bilang ng values sa loob ng [ ], na binabasa gamit ang dot (halimbawa, 3 para sa [\"rice\", \"egg\", \"milk\"] o 0 para sa [])."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A music app stores let playlist = [\"Bituin\", \"Tala\", \"Ulan\"]. What does playlist[1] give back?",
+      "tl": "Naka-save sa isang music app ang let playlist = [\"Bituin\", \"Tala\", \"Ulan\"]. Ano ang ibinabalik ng playlist[1]?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "\"Bituin\", because index 1 is always the first spot",
+          "tl": "\"Bituin\", dahil laging unang puwesto ang 1"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "\"Tala\", because counting starts at 0, then 1",
+          "tl": "\"Tala\", dahil 0 ang una at 1 ang pangalawa"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "\"Ulan\", because index 1 counts back from the end",
+          "tl": "\"Ulan\", dahil pabalik mula dulo ang bilang ng 1"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "Indexes start at 0: \"Bituin\" is at [0], \"Tala\" is at [1], and \"Ulan\" is at [2]. So playlist[1] gives back \"Tala\".",
+      "tl": "Nagsisimula sa 0 ang indexes: nasa [0] ang \"Bituin\", nasa [1] ang \"Tala\", at nasa [2] ang \"Ulan\". Kaya \"Tala\" ang ibinabalik ng playlist[1]."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank so isCartEmpty returns \"Empty\" when there are 0 items in cart.",
+      "tl": "Punan ang patlang para mag-return ng \"Empty\" ang isCartEmpty kapag 0 ang laman ng cart."
+    },
+    "code": "function isCartEmpty(cart) {\n  if (____) {\n    return \"Empty\"\n  } else {\n    return \"Has items\"\n  }\n}",
+    "acceptedAnswers": [
+      "cart.length === 0",
+      "0 === cart.length"
+    ],
+    "hints": [
+      {
+        "en": "Use .length to get the item count in cart, and compare it with 0.",
+        "tl": "Gamitin ang .length para makuha ang bilang ng item sa cart, at i-compare ito sa 0."
+      },
+      {
+        "en": "Write cart.length, then ===, then 0.",
+        "tl": "Isulat ang cart.length, sunod ang ===, tapos ang 0."
+      },
+      {
+        "en": "Type cart.length === 0 in the blank.",
+        "tl": "I-type ang cart.length === 0 sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This grocery app function should return \"None\" when items is empty, or the last item in the list when it is not empty. Tap the line with the bug.",
+      "tl": "Dapat mag-return ng \"None\" ang grocery app function na ito kapag walang laman ang items, o ang pinakahuling item sa list kapag may laman. Pindutin ang line na may bug."
+    },
+    "code": "function getLastItem(items) {\n  if (items.length === 0) {\n    return \"None\"\n  } else {\n    return items[items.length]\n  }\n}",
+    "bugLine": 5,
+    "why": {
+      "en": "Line 5 reads items[items.length], which is one spot past the end—for 3 items at positions 0, 1, and 2, items[3] is empty. It should say return items[items.length - 1] to read the last item.",
+      "tl": "Binabasa ng line 5 ang items[items.length], na lagpas ng isang puwesto sa dulo—para sa 3 item sa posisyon 0, 1, at 2, walang laman ang items[3]. Dapat return items[items.length - 1] ang nakasulat para mabasa ang pinakahuling item."
+    }
+  },
+  "check": [
+    {
+      "question": {
+        "en": "Look at getFirstItem(cart) above. What does getFirstItem([\"milk\", \"bread\", \"jam\"]) return?",
+        "tl": "Tingnan ang getFirstItem(cart) sa itaas. Ano ang ire-return ng getFirstItem([\"milk\", \"bread\", \"jam\"])?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Empty\", because cart.length is 3 and passes the if",
+            "tl": "\"Empty\", dahil 3 ang cart.length kaya pasok sa if"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"bread\", because index 0 skips the very first item",
+            "tl": "\"bread\", dahil nilalaktawan ng index 0 ang una"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"milk\", because 3 === 0 is false and cart[0] runs",
+            "tl": "\"milk\", dahil cart[0] ang unang item sa list"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "cart.length is 3, so 3 === 0 is false. The computer skips line 3 and runs line 5, returning cart[0] (\"milk\").",
+        "tl": "3 ang cart.length, kaya false ang 3 === 0. Nilalaktawan ng computer ang line 3 at pinatatakbo ang line 5, kaya cart[0] (\"milk\") ang nire-return."
+      }
+    },
+    {
+      "question": {
+        "en": "A playlist is let songs = [\"Sun\", \"Rain\", \"Wind\", \"Star\"]. What does songs.length give back?",
+        "tl": "May playlist na let songs = [\"Sun\", \"Rain\", \"Wind\", \"Star\"]. Ano ang ibinabalik ng songs.length?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "4, because there are 4 items in the list",
+            "tl": "4, dahil may 4 na item sa loob ng list"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3, because .length starts counting from 0",
+            "tl": "3, dahil sa 0 nagsisimula ang bilang ng .length"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Star\", because .length gives the last item",
+            "tl": "\"Star\", dahil ang huling item ang .length"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": ".length counts how many items are in the list, starting from 1—even though indexes start at 0. Four songs give songs.length = 4.",
+        "tl": "Binibilang ng .length kung ilang item ang nasa list—kahit nagsisimula sa 0 ang indexes. Apat na kanta ang nagbibigay ng songs.length = 4."
+      }
+    },
+    {
+      "question": {
+        "en": "A grocery list is let bag = [\"apple\", \"mango\", \"banana\"]. Which expression gives the last item (\"banana\")?",
+        "tl": "May grocery list na let bag = [\"apple\", \"mango\", \"banana\"]. Alin dito ang nagbibigay ng pinakahuling item (\"banana\")?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "bag[bag.length], because there are 3 items inside",
+            "tl": "bag[bag.length], dahil 3 ang item sa loob ng bag"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "bag[bag.length - 1], because 3 - 1 is index 2",
+            "tl": "bag[bag.length - 1], dahil index 2 ang 3 - 1"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "bag[3], because \"banana\" is the third item shown",
+            "tl": "bag[3], dahil pangatlong item ang \"banana\" dito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "With 3 items at indexes 0, 1, and 2, bag.length is 3, so bag[bag.length - 1] reads bag[2], which is \"banana\".",
+        "tl": "Sa 3 item na nasa index 0, 1, at 2, 3 ang bag.length, kaya binabasa ng bag[bag.length - 1] ang bag[2], na \"banana\"."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function getFirstItem(cart) {\n  if (cart.length === 0) {\n    return \"Empty\"\n  } else {\n    return cart[0]\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: what does getFirstItem return when cart is [\"rice\", \"egg\"]?",
+        "tl": "Bago i-step: ano ang ire-return ng getFirstItem kapag [\"rice\", \"egg\"] ang cart?"
+      },
+      "answer": {
+        "en": "\"rice\", because cart.length is 2 (2 === 0 is false), so line 3 is skipped and line 5 returns cart[0].",
+        "tl": "\"rice\", dahil 2 ang cart.length (false ang 2 === 0), kaya nilalaktawan ang line 3 at cart[0] ang ire-return ng line 5."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "cart": "[\"rice\", \"egg\"]",
+          "cart.length": "2"
+        },
+        "note": {
+          "en": "The function getFirstItem starts with cart holding [\"rice\", \"egg\"], which has length 2.",
+          "tl": "Nagsimula ang function na getFirstItem kung saan [\"rice\", \"egg\"] ang laman ng cart, na may length na 2."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "cart": "[\"rice\", \"egg\"]",
+          "cart.length": "2"
+        },
+        "condition": "2 === 0 → false",
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Line 2 checks cart.length === 0. Because 2 === 0 is false, line 3 is skipped.",
+          "tl": "Chine-check ng line 2 ang cart.length === 0. Dahil false ang 2 === 0, nilalaktawan ang line 3."
+        }
+      },
+      {
+        "line": 5,
+        "vars": {
+          "cart": "[\"rice\", \"egg\"]",
+          "cart.length": "2"
+        },
+        "skippedLines": [
+          3
+        ],
+        "note": {
+          "en": "Inside else, line 5 reads cart[0] (the item at index 0) and returns \"rice\".",
+          "tl": "Sa loob ng else, binabasa ng line 5 ang cart[0] (ang item sa index 0) at nagre-return ng \"rice\"."
+        }
+      }
+    ]
+  }
+}

@@ -72,6 +72,13 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeObjectsAndDot',
     lessonId: 'unit-11-objects-and-dot',
   },
+  // After the dot, because items.length reads a value with the dot.
+  {
+    id: 'lists',
+    column: 'javascript',
+    titleKey: 'nodeLists',
+    lessonId: 'unit-12-lists',
+  },
   // After if / else, === and the dot, because its exercise, tracer and bug check use them.
   {
     id: 'how-web-apps-work',

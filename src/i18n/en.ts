@@ -50,6 +50,7 @@ export const en = {
   nodeComparingNumbers: 'Comparing numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',
   nodeObjectsAndDot: 'Objects and the dot',
+  nodeLists: 'Lists [ ]',
   nodeDecisionsInCode: 'Decisions in Code',
   nodeSpotTheBug: 'Spot the Bug',
   statusComingSoon: 'Coming soon',

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Visual diagram of a list let items = [&quot;rice&quot;, &quot;egg&quot;, &quot;milk&quot;]: three side-by-side boxes labeled index 0 (&quot;rice&quot;), index 1 (&quot;egg&quot;), and index 2 (&quot;milk&quot;). Below, a summary box shows items.length is 3, the first item is items[0] (&quot;rice&quot;), and the last item is items[items.length - 1] (index 2, &quot;milk&quot;), while items[3] is past the end.">
+  <title>Visual diagram of a list let items = ["rice", "egg", "milk"]: three side-by-side boxes labeled index 0 ("rice"), index 1 ("egg"), and index 2 ("milk"). Below, a summary box shows items.length is 3, the first item is items[0] ("rice"), and the last item is items[items.length - 1] (index 2, "milk"), while items[3] is past the end.</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Top Box: The list and its 0-based indexes -->
+    <rect x="20" y="14" width="320" height="198" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="180" y="40" text-anchor="middle" font-size="15" font-weight="700">List: items = ["rice", "egg", "milk"]</text>
+
+    <!-- Index labels -->
+    <text x="82" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">index 0</text>
+    <text x="180" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" opacity="0.88">index 1</text>
+    <text x="278" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">index 2</text>
+
+    <!-- 3 Item boxes -->
+    <rect x="36" y="78" width="92" height="54" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" />
+    <text x="82" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">"rice"</text>
+
+    <rect x="134" y="78" width="92" height="54" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" />
+    <text x="180" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14">"egg"</text>
+
+    <rect x="232" y="78" width="92" height="54" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" />
+    <text x="278" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">"milk"</text>
+
+    <!-- Labels under boxes -->
+    <text x="82" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.88">items[0]</text>
+    <text x="180" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.85">items[1]</text>
+    <text x="278" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.88">items[2]</text>
+
+    <text x="82" y="170" text-anchor="middle" font-size="11.5" font-weight="600">first</text>
+    <text x="278" y="170" text-anchor="middle" font-size="11.5" font-weight="600">last</text>
+
+    <text x="180" y="198" text-anchor="middle" font-size="12.5" opacity="0.88">Positions (indexes) always start at 0</text>
+
+    <!-- Bottom Box: .length and last item -->
+    <rect x="20" y="226" width="320" height="160" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" />
+    <text x="180" y="254" text-anchor="middle" font-size="15" font-weight="600">Counting with .length</text>
+
+    <text x="180" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">items.length  →  3</text>
+    <text x="180" y="304" text-anchor="middle" font-size="12" opacity="0.85">3 items sit at indexes 0, 1, and 2</text>
+
+    <line x1="40" y1="318" x2="320" y2="318" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+
+    <text x="180" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">items[items.length - 1] → "milk"</text>
+    <text x="180" y="368" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" opacity="0.82">items[items.length] → past the end!</text>
+  </g>
+</svg>
