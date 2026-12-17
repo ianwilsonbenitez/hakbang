@@ -28,8 +28,8 @@
       "tl": "Para sa [\"rice\", \"egg\", \"milk\"], 3 ang ibinibigay ng items.length, at 0 naman para sa walang lamang list na []. Binibilang ng .length gamit ang dot kung ilang item ang nasa loob ng list."
     },
     {
-      "en": "Because 3 items sit at positions 0, 1, and 2, the last item is items[items.length - 1] (position 3 - 1, which is 2). Writing items[items.length] looks at position 3, which is empty.",
-      "tl": "Dahil nasa posisyon 0, 1, at 2 ang 3 item, ang pinakahuling item ay nasa items[items.length - 1] (posisyon 3 - 1, na 2). Kapag sinulat ang items[items.length], titingin ito sa posisyon 3 na walang laman."
+      "en": "The last item is items[items.length - 1] (- 1 means minus one, like in math: 3 - 1 = 2). Writing items[items.length] looks at position 3 where nothing is stored, so it gives back undefined.",
+      "tl": "Ang pinakahuling item ay items[items.length - 1] (ibig sabihin ng - 1 ay minus one, parang sa math: 3 - 1 = 2). Kapag sinulat ang items[items.length], titingin ito sa posisyon 3 kung saan walang nakatabi, kaya undefined ang ibinabalik nito."
     }
   ],
   "glossary": [
@@ -52,6 +52,11 @@
       "term": "length",
       "en": "The total count of values inside [ ], read with a dot (for example, 3 for [\"rice\", \"egg\", \"milk\"] or 0 for []).",
       "tl": "Ang kabuuang bilang ng values sa loob ng [ ], na binabasa gamit ang dot (halimbawa, 3 para sa [\"rice\", \"egg\", \"milk\"] o 0 para sa [])."
+    },
+    {
+      "term": "undefined",
+      "en": "A special JavaScript value meaning \"nothing is stored there\", returned when you look past the end of a list.",
+      "tl": "Isang espesyal na value sa JavaScript na ibig sabihin ay \"walang nakatabi doon\", na lumalabas kapag lumampas sa dulo ng list."
     }
   ],
   "task": {
@@ -121,8 +126,8 @@
     "code": "function getLastItem(items) {\n  if (items.length === 0) {\n    return \"None\"\n  } else {\n    return items[items.length]\n  }\n}",
     "bugLine": 5,
     "why": {
-      "en": "Line 5 reads items[items.length], which is one spot past the end—for 3 items at positions 0, 1, and 2, items[3] is empty. It should say return items[items.length - 1] to read the last item.",
-      "tl": "Binabasa ng line 5 ang items[items.length], na lagpas ng isang puwesto sa dulo—para sa 3 item sa posisyon 0, 1, at 2, walang laman ang items[3]. Dapat return items[items.length - 1] ang nakasulat para mabasa ang pinakahuling item."
+      "en": "Line 5 reads items[items.length], which is one spot past the end—for 3 items at positions 0, 1, and 2, nothing is stored at items[3], so the computer gives back undefined (a word meaning \"nothing there\"). It should say return items[items.length - 1] to read the last item.",
+      "tl": "Binabasa ng line 5 ang items[items.length], na lagpas ng isang puwesto sa dulo—para sa 3 item sa posisyon 0, 1, at 2, walang nakatabi sa items[3], kaya undefined (salitang ibig sabihin ay \"walang laman doon\") ang ibinabalik ng computer. Dapat return items[items.length - 1] ang nakasulat para mabasa ang pinakahuling item."
     }
   },
   "check": [
@@ -135,29 +140,29 @@
         {
           "id": "a",
           "text": {
-            "en": "\"Empty\", because cart.length is 3 and passes the if",
-            "tl": "\"Empty\", dahil 3 ang cart.length kaya pasok sa if"
+            "en": "\"Empty\", because cart.length is 3 and runs line 3",
+            "tl": "\"Empty\", dahil 3 ang cart.length kaya tumatakbo ang if"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "\"bread\", because index 0 skips the very first item",
-            "tl": "\"bread\", dahil nilalaktawan ng index 0 ang una"
+            "en": "\"bread\", because index 0 skips past the first item",
+            "tl": "\"bread\", dahil nilalaktawan ng index 0 ang unang item"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "\"milk\", because 3 === 0 is false and cart[0] runs",
-            "tl": "\"milk\", dahil cart[0] ang unang item sa list"
+            "en": "\"milk\", because 3 === 0 is false so cart[0] runs",
+            "tl": "\"milk\", dahil false ang 3 === 0 at cart[0] ang sagot"
           }
         }
       ],
       "answer": "c",
       "why": {
         "en": "cart.length is 3, so 3 === 0 is false. The computer skips line 3 and runs line 5, returning cart[0] (\"milk\").",
-        "tl": "3 ang cart.length, kaya false ang 3 === 0. Nilalaktawan ng computer ang line 3 at pinatatakbo ang line 5, kaya cart[0] (\"milk\") ang nire-return."
+        "tl": "3 ang cart.length, kaya false ang 3 === 0. Nilalaktawan ng computer ang line 3 at ni-ru-run ang line 5, kaya cart[0] (\"milk\") ang nire-return."
       }
     },
     {
@@ -245,8 +250,7 @@
       {
         "line": 1,
         "vars": {
-          "cart": "[\"rice\", \"egg\"]",
-          "cart.length": "2"
+          "cart": "[\"rice\", \"egg\"]"
         },
         "note": {
           "en": "The function getFirstItem starts with cart holding [\"rice\", \"egg\"], which has length 2.",
@@ -256,8 +260,7 @@
       {
         "line": 2,
         "vars": {
-          "cart": "[\"rice\", \"egg\"]",
-          "cart.length": "2"
+          "cart": "[\"rice\", \"egg\"]"
         },
         "condition": "2 === 0 → false",
         "skippedLines": [
@@ -271,8 +274,7 @@
       {
         "line": 5,
         "vars": {
-          "cart": "[\"rice\", \"egg\"]",
-          "cart.length": "2"
+          "cart": "[\"rice\", \"egg\"]"
         },
         "skippedLines": [
           3

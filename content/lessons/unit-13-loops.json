@@ -24,8 +24,8 @@
       "tl": "May tatlong bahagi na pinaghihiwalay ng ; ang let i = 0; i < items.length; i++: magsimula ng i sa 0, magpatuloy habang i < items.length, at nagdadagdag ng 1 ang i++ (gaya ng i = i + 1, kung saan + ang dagdag at - ang bawas)."
     },
     {
-      "en": "Inside the loop, prices[i] reads prices[0] on round 1 and prices[1] on round 2. Writing count = count + 1 adds 1 to count each time an item passes an if check.",
-      "tl": "Sa loob ng loop, binabasa ng prices[i] ang prices[0] sa unang ikot at prices[1] sa pangalawang ikot. Nagdadagdag ng 1 sa count ang count = count + 1 tuwing may item na pumapasa sa if check."
+      "en": "Inside the loop, prices[i] reads prices[0] on round 1 and prices[1] on round 2. Writing count = count + 1 means: take the old count, add 1, and store it back in count.",
+      "tl": "Sa loob ng loop, binabasa ng prices[i] ang prices[0] sa unang ikot at prices[1] sa pangalawang ikot. Ang ibig sabihin ng count = count + 1 ay: kunin ang dating count, magdagdag ng 1, at i-store ito pabalik sa count."
     },
     {
       "en": "For a 2-item list [120, 80], valid indexes are 0 and 1, so the loop stops when i reaches 2 (2 < 2 is false). Using i <= prices.length wrongly runs one extra round at index 2, where nothing is stored.",
@@ -39,9 +39,9 @@
       "tl": "Isang block ng code sa loob ng { } na paulit-ulit na nagpapatakbo ng parehong steps hanggang maging false ang condition."
     },
     {
-      "term": "repeat",
-      "en": "To run the same group of lines more than once, moving through each position in a list one by one.",
-      "tl": "Ang pagpapatakbo nang higit sa isang beses sa parehong grupo ng mga linya para dumaan sa bawat posisyon ng list."
+      "term": "count",
+      "en": "A number variable that starts at 0 and keeps a running total, adding 1 each time an item matches.",
+      "tl": "Isang number variable na nagsisimula sa 0 at nagtatabi ng running total, na nagdadagdag ng 1 tuwing may item na tugma."
     },
     {
       "term": "i (counter)",
@@ -96,7 +96,8 @@
     "code": "function countBigOrders(prices) {\n  let count = 0\n  for (let i = 0; ____; i++) {\n    if (prices[i] >= 100) {\n      count = count + 1\n    }\n  }\n  return count\n}",
     "acceptedAnswers": [
       "i < prices.length",
-      "prices.length > i"
+      "prices.length > i",
+      "i <= prices.length - 1"
     ],
     "hints": [
       {
@@ -115,14 +116,14 @@
   },
   "bugCheck": {
     "prompt": {
-      "en": "This grocery function should count how many items are \"egg\" by checking every real position in items without reading past the end. Tap the line with the bug.",
-      "tl": "Dapat bilangin ng grocery function na ito kung ilang item ang \"egg\" sa pag-check ng bawat totoong posisyon sa items nang hindi lumalampas sa dulo. Pindutin ang line na may bug."
+      "en": "This grocery function should count every \"egg\" in items, checking all items from start to finish. Tap the line with the bug.",
+      "tl": "Dapat bilangin ng grocery function na ito ang bawat \"egg\" sa items, mula simula hanggang dulo ng list. Pindutin ang line na may bug."
     },
-    "code": "function countEggs(items) {\n  let count = 0\n  for (let i = 0; i <= items.length; i++) {\n    if (items[i] === \"egg\") {\n      count = count + 1\n    }\n  }\n  return count\n}",
+    "code": "function countEggs(items) {\n  let count = 0\n  for (let i = 1; i < items.length; i++) {\n    if (items[i] === \"egg\") {\n      count = count + 1\n    }\n  }\n  return count\n}",
     "bugLine": 3,
     "why": {
-      "en": "Line 3 uses i <= items.length, so for a 2-item list at positions 0 and 1, the loop also runs at i = 2 where nothing is stored. It should use i < items.length so the loop stops when i reaches 2.",
-      "tl": "i <= items.length ang gamit sa line 3, kaya para sa 2-item list na nasa posisyon 0 at 1, tatakbo pa rin ito sa i = 2 na walang laman. Dapat i < items.length ang nakasulat para huminto ang loop pagdating ng i sa 2."
+      "en": "Line 3 starts at let i = 1, so it skips items[0]—for [\"egg\", \"milk\", \"egg\"], it wrongly returns 1 instead of 2. It should start at let i = 0 so the loop checks the first item too.",
+      "tl": "Nagsisimula sa let i = 1 ang line 3, kaya nilalaktawan nito ang items[0]—para sa [\"egg\", \"milk\", \"egg\"], maling 1 ang nire-return nito imbes na 2. Dapat let i = 0 ang simula para ma-check din ng loop ang unang item."
     }
   },
   "check": [
@@ -344,8 +345,8 @@
           6
         ],
         "note": {
-          "en": "Now i is 2. Because 2 < 2 is false, the loop stops and skips lines 4 to 6.",
-          "tl": "2 na ngayon ang i. Dahil false ang 2 < 2, humihinto ang loop at nilalaktawan ang lines 4 hanggang 6."
+          "en": "Now i is 2. Because 2 < 2 is false (2 is prices.length), the loop stops and skips lines 4 to 6.",
+          "tl": "2 na ngayon ang i. Dahil false ang 2 < 2 (2 ang prices.length), humihinto ang loop at nilalaktawan ang lines 4 hanggang 6."
         }
       },
       {
