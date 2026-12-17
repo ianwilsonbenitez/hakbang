@@ -14,6 +14,7 @@ export const tl: typeof en = {
   stepExplain: 'Explain',
   stepTrace: 'Trace',
   stepBuild: 'Build',
+  stepPractice: 'Practice',
   stepCheck: 'Check',
   stepDebug: 'Debug',
   stepsLabel: 'Mga hakbang ng lesson',

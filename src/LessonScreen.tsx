@@ -197,6 +197,7 @@ export function LessonScreen({
     hasTracer: lesson.tracer !== undefined,
     hasExercise: lesson.exercise !== undefined,
     hasBugCheck: lesson.bugCheck !== undefined,
+    hasPractice: lesson.practice !== undefined,
   })
   const isLastStep = step === steps[steps.length - 1]
 
@@ -205,6 +206,7 @@ export function LessonScreen({
     explain: t.stepExplain,
     trace: t.stepTrace,
     build: t.stepBuild,
+    practice: t.stepPractice,
     check: t.stepCheck,
     debug: t.stepDebug,
   }

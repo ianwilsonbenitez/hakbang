@@ -31,6 +31,14 @@ describe('validateLesson: good files', () => {
     delete lesson.tracer
     expect(validateLesson(lesson).ok).toBe(true)
   })
+
+  it('accepts a practice list of 2 to 5 questions shaped like check', () => {
+    const lesson = makeLesson()
+    lesson.practice = lesson.check.slice(0, 2)
+    expect(validateLesson(lesson).ok).toBe(true)
+    lesson.practice = [...lesson.check, ...lesson.check.slice(0, 2)]
+    expect(validateLesson(lesson).ok).toBe(true)
+  })
 })
 
 describe('validateLesson: unit number', () => {
@@ -132,6 +140,30 @@ describe('validateLesson: broken files', () => {
     const lesson = makeLesson()
     lesson.check.pop()
     expect(errorsFor(lesson)).toContainEqual({ path: 'check', code: 'wrong-count' })
+  })
+
+  it('rejects a practice list with fewer than 2 or more than 5 questions', () => {
+    const lesson = makeLesson()
+    lesson.practice = lesson.check.slice(0, 1)
+    expect(errorsFor(lesson)).toContainEqual({ path: 'practice', code: 'wrong-count' })
+    lesson.practice = [...lesson.check, ...lesson.check]
+    expect(errorsFor(lesson)).toContainEqual({ path: 'practice', code: 'wrong-count' })
+  })
+
+  it('rejects a practice question whose answer matches no option', () => {
+    const lesson = makeLesson()
+    lesson.practice = structuredClone(lesson.check.slice(0, 2))
+    lesson.practice[1].answer = 'z'
+    expect(errorsFor(lesson)).toContainEqual({
+      path: 'practice[1].answer',
+      code: 'answer-not-in-options',
+    })
+  })
+
+  it('rejects a practice list that is not a list', () => {
+    const lesson = makeLesson()
+    lesson.practice = { question: 'one' }
+    expect(errorsFor(lesson)).toContainEqual({ path: 'practice', code: 'wrong-type' })
   })
 
   it('rejects hints that are not exactly 3', () => {

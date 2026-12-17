@@ -96,9 +96,10 @@ The importer rejects a lesson if any such field is missing `en` or `tl`.
 ## Rules
 
 - `explain`: 1–4 short paragraphs. `hints`: exactly 3. `options`: 2–4.
-- `task` and `check` are required. `exercise`, `bugCheck`, `glossary` and `tracer` are optional per lesson.
+- `task` and `check` are required. `exercise`, `bugCheck`, `glossary`, `tracer` and `practice` are optional per lesson.
 - `check`: exactly 3 questions, each shaped like `task`. The app shows them with no hints.
-- `answer` (in `task` and in every `check` question) must match one option `id`.
+- `practice` (optional, added Dec 17, 2026, Ian approved): 2–5 extra questions, each shaped like a `check` question. Use **new examples of the same idea** (new names and numbers), not copies of `check`. The app shows them as a warm-up step right before Check, with the `why` after each answer; they are not scored.
+- `answer` (in `task`, in every `check` question and in every `practice` question) must match one option `id`.
 - `bugLine` counts from 1 and must be inside the code (not more than its number of lines).
 - `exercise.acceptedAnswers`: 1 or more strings. Before comparing, the app ignores spaces next to symbols (`days<=30` = `days <= 30`), treats `'` and `"` as the same, and ignores a final `;`. So list only real alternatives (for example `a === b` and `b === a`), not spacing, quote or semicolon variants. (Ian approved, Dec 3, 2026.)
 - Code strings use `\n` for new lines, under 15 lines.

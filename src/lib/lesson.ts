@@ -43,6 +43,8 @@ export type Lesson = {
     why: LocalizedText
   }
   check: LessonChoice[]
+  // Extra questions with new examples of the same idea. Not scored.
+  practice?: LessonChoice[]
   tracer?: {
     code: string
     predict: { question: LocalizedText; answer: LocalizedText }
@@ -77,6 +79,8 @@ export const SUPPORTED_SCHEMA_VERSION = 1
 const MAX_CODE_LINES = 14
 const HINT_COUNT = 3
 const CHECK_QUESTION_COUNT = 3
+const PRACTICE_MIN = 2
+const PRACTICE_MAX = 5
 
 type Errors = LessonError[]
 
@@ -376,6 +380,15 @@ export function validateLesson(data: unknown): LessonResult {
   if (data.exercise !== undefined) checkExercise(data.exercise, 'exercise', errors)
   if (data.bugCheck !== undefined) checkBugCheck(data.bugCheck, 'bugCheck', errors)
   if (data.tracer !== undefined) checkTracer(data.tracer, 'tracer', errors)
+  if (data.practice !== undefined) {
+    const practice = checkList(
+      data.practice,
+      'practice',
+      errors,
+      (count) => count >= PRACTICE_MIN && count <= PRACTICE_MAX,
+    )
+    practice?.forEach((question, index) => checkChoice(question, `practice[${index}]`, errors))
+  }
 
   if (errors.length > 0) {
     return { ok: false, errors }

@@ -12,6 +12,7 @@ export const en = {
   stepExplain: 'Explain',
   stepTrace: 'Trace',
   stepBuild: 'Build',
+  stepPractice: 'Practice',
   stepCheck: 'Check',
   stepDebug: 'Debug',
   stepsLabel: 'Lesson steps',
