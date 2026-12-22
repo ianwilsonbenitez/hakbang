@@ -1,5 +1,7 @@
 # Simulan dito — Hakbang setup
 
+> **Luma na ang ilang steps dito (Oct 2026).** Tapos na ang setup. Simula Dec 23, 2026, si Claude na ang nagpapatakbo ng git at npm. Ang kasalukuyang rules ay nasa `CLAUDE.md`.
+
 Gawin ito **pagkatapos ng baseline test**. Ikaw ang magta-type ng lahat ng command.
 
 ## 1. Gumawa ng folder at ilagay ang starter files
@@ -14,7 +16,7 @@ Gawin ito **pagkatapos ng baseline test**. Ikaw ang magta-type ng lahat ng comma
 ## 2. Buksan sa dalawang app
 
 - **VS Code** → File › Open Folder › `E:\hakbang` → buksan ang Claude Code panel.
-  - I-type ang `/model` at piliin ang **Sonnet** (medium effort). Ito ang pang-araw-araw na builder.
+  - I-type ang `/model` at tingnan kung **Opus** (medium effort) ang napili. Ito ang pang-araw-araw na builder.
   - I-type ang `/agents` para makita ang 4 agents: `hakbang-architect` at `hakbang-reviewer` (Opus), `lesson-checker` at `explainer` (Sonnet).
 - **Antigravity** → buksan din ang `E:\hakbang`. Piliin ang pinakamalakas na Gemini model sa model picker.
 

@@ -29,7 +29,7 @@ In v1:
 Not in v1 (do not build, even if it seems easy): login, cloud database, paid AI API calls, job post analyzer, interview practice, recruiter showcase, n8n/webhooks. If Ian asks for one, remind him it is planned for later and ask whether to change the scope.
 
 ### Milestone 1 — done when all are true
-- [ ] Public GitHub repo, at least one commit per study session (Ian commits)
+- [ ] Public GitHub repo, at least one commit per session
 - [ ] `npm run dev` runs the app locally
 - [ ] Skill map shows 3 nodes; a finished one changes colour
 - [ ] One full lesson (Unit 1: how a web app works) with diagram, English and Taglish text, one task
@@ -57,22 +57,47 @@ Do not add any other library without asking Ian first and explaining in one line
 
 Never edit Gemini's folders. If a lesson file has a problem, describe it to Ian; do not fix it yourself.
 
-## NO-AUTOPILOT RULE (most important)
+## Claude runs the commands (Ian changed this on Dec 23, 2026)
 
-Ian wants to learn the workflow, so **you never run these yourself**: any `git` command that changes things (add, commit, push, branch, checkout, switch, merge, reset, restore, stash), installs (`npm install`, `npx …`), tests (`npm test`, `npm run …`), and deploys. Some are blocked in `.claude/settings.json`; follow the rule even where a command is not blocked.
+The old no-autopilot rule is gone. Ian wants to leave Claude working while doing other things, and will learn the git and npm commands from lessons inside Hakbang (item 37) instead of typing them here.
 
-Instead, every time:
-1. Show the exact command in a code block.
-2. Explain in 1–2 lines what it does (in Ian's language).
-3. Stop and let Ian type and run it.
-4. When he pastes the output, explain what happened, including any error, before moving on.
+**Claude runs:** `npm test`, `npm run lint`, `npm run build`, `npm run dev`, `npm ci`, `git add`, `git commit`, `git push`, `git pull`.
 
-You may read files, write and edit code, and run read-only commands like `git status`, `git diff`, `git log`.
-When it is a good moment to commit, say so and suggest a short commit message.
+**Before every commit,** in this order:
+1. `npm run lint`, `npm test` and `npm run build` are all green. Never commit or push on red.
+2. A feature in `src/` → the `hakbang-reviewer` agent says "ready to commit". A new or changed lesson → the `lesson-checker` agent says PASS.
+3. `git status` and `git diff`: add files by name (never `git add .`), and check there are no secrets, job scans or progress backups.
+4. One feature per commit, with a `feat:` / `fix:` / `docs:` / `content:` message.
+
+Then push to `main`. **A push goes live on Vercel**, so after it, check that the GitHub Actions run is green, and fix it if it is not.
+
+**Never without Ian's OK in that session:** a new library, `npx`, force push, or anything that throws work away or rewrites history (reset, restore, rebase, stash, deleting files that are not yours). Most of these are blocked in `.claude/settings.json`.
+
+**Working while Ian is away.** When Ian says "go" or "tuloy mo", keep taking the next step in "The one order to follow", one commit at a time. Stop only when:
+- a step needs Ian: a lesson schema change, a new library, a change to an approved screen, or something outside v1
+- a step needs Gemini: write the paste-ready prompt, then go on with the next app step that does not depend on it
+- the same test or build still fails after two real tries
+
+Finish with a short report: what is live now, the commits, what needs Ian.
+
+**Keep the learning.** Every command or term that is new goes into `docs/toolkit-topics.md`, so it becomes a lesson.
+
+## Which model does what
+
+| Work | Who | Model and effort | Why |
+| --- | --- | --- | --- |
+| Building and fixing code | main session | Opus, medium | Strong enough for the code here, faster than high |
+| Plans, design, scope | `hakbang-architect` | Opus, high | A wrong plan costs the most to undo |
+| Check before a commit | `hakbang-reviewer` | Opus, high | A push goes live, so the last check thinks harder than the builder |
+| Checking lessons | `lesson-checker` | Sonnet, high | Long, careful reading against a list of rules |
+| Explaining to Ian | `explainer` | Sonnet, medium | Short, plain answers |
+| Writing lessons and diagrams | Gemini 4 Neon (High), in Antigravity | | Owns `content/lessons/` and `docs/diagrams/` |
+
+The names `opus` and `sonnet` always point to the newest version, so this table does not go stale. The settings live in `.claude/settings.json` and `.claude/agents/`.
 
 ## How to work, every task
 
-- Plan first in 2–5 short bullets; wait for Ian's OK on anything bigger than one file.
+- Plan first in 2–5 short bullets. Wait for Ian's OK on anything bigger than one file, unless Ian already said "go" for the step or is away (see "Working while Ian is away").
 - Small steps: one feature or fix at a time.
 - After each change, tell Ian in 2–3 lines **which file changed and why**, in plain words.
 - Every logic function (hints, scoring, validation, storage, tracer) gets Vitest tests.
@@ -85,16 +110,16 @@ Ian will learn from these lessons with zero coding knowledge, so they must work 
 - Each lesson adds about **one** new idea and uses only ideas taught in an earlier lesson.
 - Every question must be answerable from what the screen shows.
 - Check each new lesson against this before it is committed (lesson-checker agent).
-- The Dec 2, 2026 review (Claude and Gemini agreed) suggested this order for the existing lessons: 0A, 0B, 2, 1, 7, 3, 4, 5, 6, and these missing lessons: if / else; comparisons (< > <= >=); && || !; objects and the dot; lists [ ]; loops.
-- Bigger design or scope questions → use the `hakbang-architect` agent. Before Ian commits a feature → offer the `hakbang-reviewer` agent.
+- The order lives in `SKILL_NODES` in `src/lib/skill-map.ts`, not in the unit numbers. A new lesson gets its place there.
+- Bigger design or scope questions → use the `hakbang-architect` agent. Before a feature is committed → run the `hakbang-reviewer` agent.
 - If Ian asks "what does this do?" about any file or command → use the `explainer` agent.
 
 ## What to build next
 
-Read `docs/improvement-plan.md` at the start of every session. It is the agreed order of work after the Nov 15, 2026 review (phases A to I, numbered items).
+Read `docs/improvement-plan.md` at the start of every session. It holds every numbered item (phases A to K) and, at the end, the order to do them in.
 
-- Pick the lowest-numbered item that is not done, unless Ian names another one. Say its number and title before planning.
-- One item per session. Plan it with a small picture first and wait for Ian's "go".
+- Take the next unfinished step of **"The one order to follow"** at the end of that file, unless Ian names another one. Do not go by item number: some low numbers (19, 20, 29, 32) are parked.
+- Say the step's number and title, then plan it with a small picture. One "go" from Ian can cover several steps.
 - When an item is finished and committed, ask Ian whether to mark it `(done)` in that file.
 - Items that change `docs/lesson-schema.md` or add a library still need Ian's OK first. Items in Phase H are for Gemini: describe them to Ian, do not edit lesson files.
 - Keep sessions moving: explain each new symbol in one line when it comes up. Predict-first questions, explain-back and item 17 ("Ian writes 3 to 5 lines") are paused while Ian is building, not studying.
@@ -118,7 +143,7 @@ Follow `docs/design-tokens.md` exactly: colours, fonts, spacing, the 5 approved 
 - Gemini Deep Research: monthly refresh of PH job requirements (JobStreet, Indeed, OnlineJobs.ph).
 - Gemini image tools / Flow: branding, logo and promo video only. Lesson diagrams stay SVG.
 - Google AI Studio: only in Phase 4, for the free-tier Gemini API.
-- Jules: do not use; it conflicts with the no-autopilot rule.
+- Jules: do not use; a third AI changing the same repo would collide with Claude and Gemini.
 
 ## Privacy
 

@@ -1,13 +1,13 @@
 # Brief for Gemini: lesson work after the Nov 2026 review
 
-Written by Claude Fable 5.2 on Nov 17, 2026. Approved order of work is in `docs/improvement-plan.md` (Phases H and E are yours).
+First written on Nov 17, 2026; updated on Dec 23, 2026. The approved order of work is "The one order to follow" at the end of `docs/improvement-plan.md`.
 `GEMINI.md` and `docs/lesson-schema.md` still apply in full. This file only adds the list of work and the quality bar.
 
 ## Roles
 
 - **Author** (the stronger model, high effort): writes or changes one lesson file and its diagram.
 - **Reviewer** (the other model): reads the finished lesson as a beginner would and reports problems. The reviewer changes nothing.
-- Ian passes work between the two and commits. Claude's `lesson-checker` gives a third check on the code facts.
+- Claude's `lesson-checker` gives a third check: the code facts, and whether a beginner can follow it. Claude then commits. Ian passes the work between you.
 
 ## Quality bar for every lesson
 
@@ -20,52 +20,44 @@ Written by Claude Fable 5.2 on Nov 17, 2026. Approved order of work is in `docs/
 7. **Tracer inputs show a path.** Choose an input where a line is skipped, and say so in the note.
 8. **Do not use `tracer.scenarios` or `arrange` yet.** They are planned (see `docs/design-phases-c-d-f.md`) but the app rejects them until Ian says they are built.
 9. **The `id` is the file name, and it never changes.** The file `unit-02-decisions-in-code.json` must have `"id": "unit-02-decisions-in-code"`. The app saves progress by `id`, so once a lesson has been committed, never rename the file or change its `id`. Change the `title` instead if the name needs to change.
-10. Privacy as always: no real names, no patient data, nothing copied from the lab system or Silip.
+10. **One idea per paragraph.** Each `explain` paragraph brings one new idea, starts from an example, and is about 2 sentences (up to about 40 words in `en`). At most 4 paragraphs. If an idea does not fit, cut it or move it to the glossary; do not squeeze it in.
+11. **Name lessons, not unit numbers.** The map order is not the unit order, so "Unit 2" confuses the learner. Write the lesson's name: "the lesson Comparing with ===".
+12. **No long code inside a question.** On a phone, `if (…) { return … } else { return … }` inside a sentence is very hard to read. A Check question asks about the code shown above it with a **new input**, or about one short expression such as `80 >= 20 && false`. The Task step shows no code, so its question uses one short expression only.
+13. **Call a symbol "new" only if it is new on the map.** The order is `SKILL_NODES` in `src/lib/skill-map.ts` (you may read it, not edit it).
+14. **Do not add `practice` lists yet.** The format allows them, but the app has no screen for them, so the learner would see an empty step. Claude will say when it is ready.
+15. Privacy as always: no real names, no patient data, nothing copied from the lab system or Silip.
 
-## Task 1. Fix Unit 1 (plan items 25 and 26)
+## Finished tasks
 
-File: `content/lessons/unit-01-how-web-apps-work.json`
+Task 1 (fix Unit 1), Task 2 (Unit 0 as two lessons) and Task 3 (six lessons from Hakbang's own functions) are done. So are the lessons on if / else, comparisons, && || !, objects, lists and loops.
 
-- **Item 26.** The bug check `prompt` contains the answer ("=== checks, a single = overwrites"). Move that idea into `why`. The prompt should only say what the function is supposed to do and ask for the line.
-- **Item 25.** The explanation is about browser, server and database, but the exercise asks the learner to type `result.verified === true`. `if`, `===` and the dot (`result.verified`) appear only in the glossary. Choose one and tell Ian which:
-  - (a) add one `explain` paragraph that shows `if`, `===` and the dot with one small example each (stay within 4 paragraphs), or
-  - (b) change the exercise so the blank needs only what the explanation teaches, and leave the code ideas for Unit 0.
+## Task 4. Make the later lessons easy to follow (rest of plan item 34)
 
-## Task 2. Unit 0 as two short lessons (plan item 27)
+**Why:** Ian finished these lessons but found the later ones confusing. The facts are right; the paragraphs are too full. Units 7, 3, 4 and 5 have 52 to 63 words per paragraph on average. The lessons Ian found clearer have 30 to 39.
 
-**Wait for Ian's go.** The app's checker does not accept `"unit": 0` yet (Claude's item 28).
+Do one batch per session, in this order. Change only the parts named. Keep every `id`, file name, tracer, exercise and bug check as it is, unless a batch says otherwise. Update `en` and `tl` together.
 
-- Lesson A: values and variables (a name that holds a value; text, number, true/false).
-- Lesson B: a function and `return` (input goes in, one value comes out).
-- Each: its own diagram, a tracer of 3–5 lines, and a bug check. No exercise that needs typing a full line.
+**Batch 1: the four hardest lessons**
 
-## Task 3. "Hakbang teaches Hakbang" (plan item 16)
+| File | Rewrite `explain`, and also |
+| --- | --- |
+| `unit-07-getnodestatus.json` | `>` is called "the new symbol", but the lesson Comparing numbers already taught it. The one new idea here is: the first true check wins, so order matters. |
+| `unit-03-parselanguage.json` | The last paragraph has 77 words and several ideas. Start from a small everyday example of `? :`, then show `parseLanguage`. Explain `null` in one short sentence. |
+| `unit-04-unlocknexthint.json` | Show `Math.min(5, 3)` gives 3 first, then the hint counter. Leave `Math.max` for its own lesson. |
+| `unit-05-markcheckscore.json` | Show `Math.max(3, 1)` gives 3 first, then the best score. |
 
-Six lessons, each built on one real function from this app. You may **read** `src/lib/` to copy the function exactly; you still never edit it. This is our own code, so there is no privacy problem.
+In all four: no file paths such as `src/lib/progress.ts` in `explain`. A beginner does not know them yet.
 
-**Wait for Ian's go.** The app shows only Unit 1 today; Claude must first make it load more lessons.
+**Batch 2: the other full lessons**
 
-Write them in this order, one lesson per session:
+`unit-09-comparisons.json`, `unit-08-if-else.json`, `unit-02-isbugline.json`, `unit-00b-function-and-return.json`, and paragraph 2 of `unit-00-what-is-code.json` (99 words). Rewrite `explain` only.
 
-| # | Function | File | The one idea | Suggested bug for the bug check |
-| --- | --- | --- | --- | --- |
-| 1 | `isBugLine` | `src/lib/bug-check.ts` | `===` gives true or false | `=` instead of `===` |
-| 2 | `parseLanguage` | `src/lib/language.ts` | `? :` picks one of two values | the two values swapped |
-| 3 | `unlockNextHint` | `src/lib/exercise.ts` | `Math.min` as a ceiling | `Math.max` instead of `Math.min` |
-| 4 | `markCheckScore` | `src/lib/progress.ts` | `Math.max` keeps the best | `Math.min` instead of `Math.max` |
-| 5 | `isAcceptedAnswer` | `src/lib/exercise.ts` | `.some()` asks "is there at least one?" | `.every()` instead of `.some()` |
-| 6 | `getNodeStatus` | `src/lib/skill-map.ts` | the order of `if` checks matters | two checks in the wrong order |
+**Batch 3: questions with code squeezed into a sentence (rule 12)**
 
-For each lesson:
-
-- If the real function is longer than 14 lines or uses several new ideas, show a **shortened look-alike** that keeps the one idea, and say in `explain` that the real one lives in the file named above.
-- Diagram: the function as a box, with one example value going in and one coming out.
-- Tracer: one input where a line is skipped or a ceiling is hit.
-- Check: three questions, each with a **different** input from the tracer, so it tests the idea and not memory.
-- Ask Ian for the `unit` number and file name before writing.
+The `task` and `check` questions of `unit-10-and-or-not.json` and `unit-11-objects-and-dot.json` first, then `unit-00b`, `unit-08`, `unit-06` and `unit-07`. Keep the idea each question tests, and keep the right answer about as long as the wrong ones.
 
 ## What to hand back to Ian after each task
 
 1. The file(s) you changed.
 2. Anything in the schema that stopped you from writing a good lesson.
-3. A suggested commit message. Remind Ian to commit before he switches to Claude.
+3. A suggested commit message, and this line for Ian: "Sabihin kay Claude na i-check at i-commit ang lesson."

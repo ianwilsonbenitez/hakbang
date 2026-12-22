@@ -10,17 +10,24 @@ Two kinds of code files:
 ## How it fits together
 
 ```
-index.html → main.tsx → LanguageProvider → App ─┬─ SkillMapScreen   (the map)
-                                                └─ LessonScreen     (one lesson)
-                                                     ├─ DiagramView   (the picture)
-                                                     ├─ ExercisePanel (blank + 3 hints)
-                                                     └─ CheckPanel    (3 questions, no hints)
+index.html → main.tsx → LanguageProvider → App ─┬─ TopBar           (language and theme switches)
+                                                ├─ SkillMapScreen   (the map, "Up next" card)
+                                                ├─ PracticeScreen   (word quiz)
+                                                ├─ BackupPanel      (Export / Import)
+                                                └─ LessonScreen     (one lesson, step by step)
+                                                     ├─ StepDots       (dots and "2 of 6")
+                                                     ├─ DiagramView    (Picture)
+                                                     ├─ (inside itself) (Explain + task)
+                                                     ├─ TracerPanel    (Trace)
+                                                     ├─ BugCheckPanel  (Debug)
+                                                     ├─ ExercisePanel  (Build)
+                                                     └─ CheckPanel     (Check)
 
-App also uses these logic files:
-  lib/theme     (dark / light, saved)
-  lib/progress  (what the learner passed, saved)
-  lib/lesson    (checks the lesson JSON file)
-  lib/skill-map + lib/mastery (node status and the 3 pips, worked out from progress)
+Where a lesson comes from:
+  content/lessons/*.json → lib/lesson-library → lib/lesson (checks it) → App → LessonScreen
+
+Where progress goes:
+  a click in a panel → App → lib/progress → localStorage → lib/mastery (3 pips) → the map
 ```
 
 ## App files (`src/`)
@@ -28,11 +35,18 @@ App also uses these logic files:
 | File | What it does |
 | --- | --- |
 | `main.tsx` | Starts the app. Puts `App` inside `LanguageProvider` and draws it into the page. |
-| `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map or lesson). Checks the lesson file with `validateLesson`. Saves progress only in a click handler: task passed, exercise solved, check finished. Never on load. |
-| `SkillMapScreen.tsx` | The skill map: 4 columns of nodes. Each node shows its status (word and border colour) and 3 mastery pips. Tells `App` which lesson to open (`onOpenLesson`). |
-| `LessonScreen.tsx` | The lesson screen: steps Picture, Explain, Try it. The "Try it" step holds the task question, `ExercisePanel` and `CheckPanel`. Shows the "Task done" mark and passes events up to `App`. |
+| `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map, lesson or practice). Loads every lesson once with `loadLessonLibrary`. Saves progress only in a click handler, never on load. |
+| `SkillMapScreen.tsx` | The skill map: 4 columns of nodes, each with a status and 3 pips. Also the "Up next / Continue" card, the "Next" label, and the panel for the selected skill. |
+| `LessonScreen.tsx` | One lesson, one step at a time: Picture, Explain (with the task under it), Trace, Debug, Build, Check. Steps a lesson does not have are left out. Panels are hidden, not removed, so typed answers stay.
+| `TracerPanel.tsx` | The code tracer: a guess first, then step through the code and watch the variables. |
+| `BugCheckPanel.tsx` | Tap the line with the bug, explain it in your own words, then compare with the model answer. |
+| `StepDots.tsx` | The dots at the top of a lesson, with "2 of 6". A finished step shows a check mark. |
+| `PracticeScreen.tsx` | The word quiz from "Words to know", and its card on the map. Nothing is saved. |
+| `BackupPanel.tsx` | Export and Import of the progress file, with a warning before replacing. |
+| `TopBar.tsx` | The app name, the language switch and the theme switch. |
+| `LessonInvalid.tsx` | What shows when a lesson file is broken: the list of problems. |
 | `ExercisePanel.tsx` | The guided exercise: code with a blank, a text box, and 3 hints that unlock in order. Reports the hints used when the answer is right. |
-| `CheckPanel.tsx` | The 3-question check, one question at a time, no hints. Shows the score and the "why" at the end, and allows a retry. Reports the number of right answers when the learner finishes. |
+| `CheckPanel.tsx` | The 3-question check, no hints, with the lesson's code shown above each question. The score and the "why" show at the end. A retry shuffles the options. |
 | `DiagramView.tsx` | Shows the lesson's SVG picture inline, so it follows the light / dark theme. Shows the alt text if the picture is missing or unsafe. |
 | `LanguageProvider.tsx` | Holds the current language (English / Taglish), saves it, and shares it with every component. |
 | `language-context.ts` | The shared "box" for the language, plus `useLanguage()` to read it from any component. |
@@ -46,12 +60,20 @@ App also uses these logic files:
 | File | What it does |
 | --- | --- |
 | `lesson.ts` | `validateLesson`: checks a lesson JSON file. Returns the lesson, or a list of errors with a path and a code. |
-| `lesson-flow.ts` | The step order (Picture → Explain → Try it) and `isCorrectAnswer`. |
-| `progress.ts` | Saved progress: `parseProgress` (checks untrusted data), `loadProgress`, `saveProgress`, and the `mark...` functions (`markTaskPassed`, `markExerciseSolved`, `markCheckScore`). Each makes a new object and never edits the old one. `markExerciseSolved` keeps the fewest hints; `markCheckScore` keeps the best score. |
-| `exercise.ts` | The exercise rules: `isAcceptedAnswer` (trims and squeezes spaces), and the hint rules (`unlockNextHint`, `visibleHints`, `canUnlockMoreHints`). Hints go 0 → 1 → 2 → 3 and stop. |
+| `lesson-flow.ts` | Which steps a lesson has and their order (`getLessonSteps`), next / previous step, which steps are done, and `isCorrectAnswer`.
+| `lesson-library.ts` | Finds every file in `content/lessons/` and checks each one. A new lesson file is picked up by itself. |
+| `lesson-errors.ts` | Turns the problems of a broken lesson file into short lines, and limits how many show. |
+| `explain-reveal.ts` | Shows the Explain text one paragraph at a time. |
+| `tracer.ts` | The tracer rules: next / previous step, skipped lines, and "a guess is needed first". |
+| `bug-check.ts` | The bug check rules: is this the bug line, count wrong taps once per line, and is the explanation long enough. |
+| `practice.ts` | Builds the word quiz, and avoids wrong options that could also be right. |
+| `shuffle.ts` | Mixes a list into a random order without changing the original. |
+| `backup.ts` | Names and writes the backup file, and checks a file before Import. |
+| `progress.ts` | Saved progress: `parseProgress` (checks untrusted data), `loadProgress`, `saveProgress`, and one `mark...` function for each thing the learner does. Each makes a new object and never edits the old one. Keeps the best score, the fewest hints and the fewest wrong taps. |
+| `exercise.ts` | The exercise rules: `isAcceptedAnswer` (ignores spaces next to symbols, quote style and a final `;`), the hint rules (0 → 1 → 2 → 3 and stop), and finding the blank `____` in the code. |
 | `check.ts` | `scoreCheck`: counts right and wrong answers. A question with no answer counts as wrong. |
 | `mastery.ts` | `getMastery`: works out the 3 pips (Understands, Builds, Debugs) from saved facts. `isFinished` is true when all 3 are on. The pass mark is `CHECK_PASS_SCORE`. |
-| `skill-map.ts` | The skill nodes and columns, `getNodeStatus` (locked, not started, in progress, finished) and `getLessonParts`. |
+| `skill-map.ts` | `SKILL_NODES`: every skill **in learning order**. Also `getNodeStatus` (coming soon, not started, in progress, finished) and `getNextNode` ("you are here"). |
 | `theme.ts` | Dark / light: parse, toggle, load and save. |
 | `language.ts` | English / Taglish: parse, toggle, load and save. `pick` chooses the right text from `{en, tl}`. |
 | `diagrams.ts` | `findDiagram` finds the SVG text by file name. `isSafeSvg` rejects scripts and event handlers. |
@@ -61,8 +83,8 @@ App also uses these logic files:
 
 | File | What it is |
 | --- | --- |
-| `content/lessons/unit-01-how-web-apps-work.json` | The lesson. Format is in `docs/lesson-schema.md`. |
-| `docs/diagrams/unit-01-how-web-apps-work.svg` | The lesson's picture. Uses `currentColor` so it follows the theme. |
+| `content/lessons/*.json` | 16 lessons, one file each. Format is in `docs/lesson-schema.md`. The unit number is not the order; `SKILL_NODES` is. |
+| `docs/diagrams/*.svg` | One picture per lesson. Uses `currentColor` so it follows the theme. |
 
 ## What is saved in the browser (localStorage)
 
@@ -70,7 +92,7 @@ App also uses these logic files:
 | --- | --- | --- |
 | `hakbang-theme` | `dark` or `light` | `lib/theme.ts` |
 | `hakbang-language` | `en` or `tl` | `lib/language.ts` |
-| `hakbang-progress` | JSON: `schemaVersion` and a `lessons` map. Each lesson can have `taskPassed`, `exerciseSolved`, `exerciseHintsUsed`, `checkBestScore` and (later) `bugCheckPassed`. | `lib/progress.ts` |
+| `hakbang-progress` | JSON: `schemaVersion` and a `lessons` map. Each lesson can have `taskPassed`, `exerciseSolved`, `exerciseHintsUsed`, `checkBestScore`, `checkAttempts`, `bugCheckPassed`, `bugCheckWrongTaps` and `bugCheckExplained`. | `lib/progress.ts` |
 
 ## Config and project files
 
@@ -84,7 +106,13 @@ App also uses these logic files:
 | `.gitignore` | Files Git must not track (`node_modules`, `dist`, progress backups). |
 | `CLAUDE.md`, `GEMINI.md` | Rules for the two AIs. |
 | `docs/design-tokens.md`, `docs/lesson-schema.md` | Look and feel, and the lesson file format. |
+| `docs/improvement-plan.md` | The numbered plan. The end of the file says what to do next. |
+| `docs/gemini-brief.md` | The current lesson work for Gemini, and the quality rules. |
+| `docs/toolkit-topics.md` | New terms from each session, waiting to become lessons. |
 | `docs/later-ideas.md` | Ideas that are not in v1. |
+| `.claude/settings.json` | Which model Claude uses here, and which commands are blocked. |
+| `.claude/agents/` | The 4 helpers: architect (plans), reviewer (checks code), lesson-checker (checks lessons), explainer (explains). |
+| `.github/workflows/ci.yml` | The robot on GitHub that runs lint, tests and build after every push. |
 
 ## Terms I met
 
@@ -99,7 +127,7 @@ One line each, in plain words. Add a new line whenever a new word shows up.
 | state | A value React remembers between redraws (`useState`). Changing it redraws the screen. |
 | callback | A function passed down as a prop so a child can tell its parent "something happened". |
 | lifting state up | Keeping the state in the parent (`App`) so it survives when a child disappears. |
-| mount / unmount | A component appears on screen / is removed. `TryStep` is unmounted when you leave that step, so its own state resets. |
+| mount / unmount | A component appears on screen / is removed. `ExplainStep` is unmounted when you leave that step, so its own state would reset; that is why `LessonScreen` keeps the paragraph count. |
 | effect (`useEffect`, `useLayoutEffect`) | Code that runs after the screen is drawn, and again when the values in its `[ ]` change. Not for "save when the user did something"; use a click handler for that. |
 | context / provider | A shared box any component can read, like the current language. |
 

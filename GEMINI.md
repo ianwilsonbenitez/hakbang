@@ -28,11 +28,11 @@ You never edit `src/`, config files, `CLAUDE.md`, `.claude/`, or anything outsid
 - **Bug checks** use realistic mistakes AI-written code makes (e.g. `=` instead of `===`, off-by-one dates, missing `await`).
 - Keep code examples short (under 15 lines) and correct. Claude's lesson checker reviews technical accuracy; Ian approves the Taglish.
 
-## No-autopilot rule
+## Commands
 
-Ian types every git and terminal command himself. Never run `git`, `npm` or other terminal commands. When something should be committed, tell Ian and suggest a short commit message.
+Never run `git`, `npm` or other terminal commands. Since Dec 23, 2026, Claude runs the tests, commits and pushes, after its `lesson-checker` has read your lesson. End your work with a suggested commit message.
 
-Before Ian switches to the Claude chat, remind him to commit your work first, so the two AIs never edit at the same time.
+When you finish, tell Ian: "Sabihin kay Claude na i-check at i-commit ang lesson." The two AIs never edit at the same time.
 
 ## What to work on
 

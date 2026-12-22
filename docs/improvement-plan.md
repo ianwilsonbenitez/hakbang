@@ -5,7 +5,7 @@ Written by Claude Fable 5.2 after reading all of `src/`, Unit 1, and the docs.
 
 **Detailed designs for items 8–15 and 19–20 are in `docs/design-phases-c-d-f.md`. Read that file before building any of those items.**
 
-For the AI that continues this work: follow `CLAUDE.md` as usual (plan first, no autopilot, tests for logic, one small step per session). Each numbered item below is sized for one or two study sessions.
+For the AI that continues this work: follow `CLAUDE.md` as usual (plan first, tests for logic, one small step per commit). Each numbered item below is sized for one or two study sessions.
 
 ## The goal behind every item
 
@@ -172,6 +172,6 @@ Shortened on Dec 10, 2026 (Ian: "park na lang"): only job skills stay. Items 19,
 2. K1 → K2 → K3 (the missing JS basics).
    **Apply checkpoint:** after steps 1–2, Claude tells Ian he can start applying to junior roles. Learning continues in parallel.
 3. Item 36 (practice questions per lesson).
-4. Item 37 toolkit column, together with K4 → K7.
+4. Item 37 toolkit column, together with K4 → K7. Git and npm lessons come first: since Dec 23, 2026 Claude runs those commands, so Hakbang is where Ian learns them.
 5. K8 → K13, one lesson each.
 6. Item 41 refresher.

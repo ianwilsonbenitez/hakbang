@@ -35,10 +35,18 @@ Each lesson teaches it like school: **what it is**, **why it exists**, **you alr
 | 2026-12-06 | System prompt / context | Rules the AI reads before it starts | `CLAUDE.md` |
 | 2026-12-06 | AI agent / subagents | An AI that uses tools in steps; several AIs with one job each | Claude Code, lesson-checker, reviewer |
 | 2026-12-06 | MCP | A standard way to plug tools into an AI | Artifacts and Figma tools in Claude |
-| 2026-12-06 | Human-in-the-loop | A person approves each important step | The no-autopilot rule |
+| 2026-12-06 | Human-in-the-loop | A person approves each important step | Ian says "go"; schema changes and new libraries wait for Ian |
 | 2026-12-06 | Hallucination check | Checking that AI output is really correct | lesson-checker on Gemini's lessons |
 | 2026-12-06 | Persistent memory | The AI remembers across sessions | Claude's memory notes |
 | 2026-12-06 | Remote Control | Driving a session on your computer from your phone | `/remote` |
 | 2026-12-06 | Containers (Docker) | An app packed with everything it needs to run | Ian's Docker project |
 | 2026-12-10 | Short-circuit (`&&`) | If the first part is false, JavaScript skips the second part | Unit 11 tracer fix |
 | 2026-12-10 | Lesson checker (review step) | A second AI checks work before it is committed | `lesson-checker` agent |
+| 2026-12-23 | `git status` | Shows which files changed and what is ready to commit | Run before every commit |
+| 2026-12-23 | `git add` | Chooses which changed files go into the next commit | Claude runs it now; Ian typed it until Dec 17 |
+| 2026-12-23 | `git commit -m "..."` | Saves the chosen changes as one version, with a message | Same |
+| 2026-12-23 | `git push` | Sends the commits to GitHub; Vercel then updates the live app | Same |
+| 2026-12-23 | `npm test` / `npm run lint` / `npm run build` | The three checks that must be green before a commit | Same |
+| 2026-12-23 | Quality gate | Checks that must pass before work can go live | Lint, test, build, reviewer, then push |
+| 2026-12-23 | Model and effort | Which AI does a job, and how long it thinks first | Opus medium builds; Opus high plans and reviews |
+| 2026-12-23 | Permission rules (allow / deny) | A list of what an AI agent may and may not run | `.claude/settings.json` |

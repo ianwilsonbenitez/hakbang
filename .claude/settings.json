@@ -1,11 +1,12 @@
 {
-  "model": "sonnet",
+  "model": "opus",
+  "effortLevel": "medium",
   "permissions": {
     "deny": [
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git push *)",
-      "Bash(git pull *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
       "Bash(git checkout *)",
       "Bash(git switch *)",
       "Bash(git branch *)",
@@ -15,7 +16,7 @@
       "Bash(git restore *)",
       "Bash(git stash *)",
       "Bash(git init *)",
-      "Bash(npm *)",
+      "Bash(npm publish*)",
       "Bash(npx *)",
       "Bash(vercel *)",
       "Edit(/content/**)",

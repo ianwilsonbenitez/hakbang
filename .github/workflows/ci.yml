@@ -1,4 +1,4 @@
-# Runs on GitHub every time code is pushed. It does the same checks Ian runs by hand.
+# Runs on GitHub every time code is pushed. It does the same checks that run on the computer before a commit.
 name: CI
 
 on:

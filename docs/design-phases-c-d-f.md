@@ -3,7 +3,7 @@
 Written by Claude Fable 5.2 on Nov 17, 2026, from the real code in `src/`.
 Companion to `docs/improvement-plan.md`. The plan says **what** and **in which order**. This file says **exactly how**, so a later session does not have to redesign anything.
 
-For the AI that builds these: `CLAUDE.md` still applies (plan first, wait for Ian's "go", Ian runs every command, tests for every logic function, all text through `en.ts` / `tl.ts`). One item per session. Where this file says **"Ian writes"**, write the failing test first and let Ian write the function body.
+For the AI that builds these: `CLAUDE.md` still applies (plan first, wait for Ian's "go", tests for every logic function, all text through `en.ts` / `tl.ts`). One item per session. Where this file says **"Ian writes"**, write the failing test first and let Ian write the function body.
 
 Lines marked **DECISION** are choices made here that differ from, or add to, the plan. Ian can overrule any of them.
 
