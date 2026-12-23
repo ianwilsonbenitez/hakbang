@@ -16,16 +16,20 @@
   },
   "explain": [
     {
-      "en": "When you open Hakbang, Hakbang reads your saved language setting and passes it into the round brackets ( ) of a real function named parseLanguage (from src/lib/language.ts). If the saved value is missing—like null when nothing is saved yet—or broken, parseLanguage safely falls back to \"en\" so the app still shows English instead of crashing.",
-      "tl": "Pagbukas mo ng Hakbang, binabasa ng Hakbang ang naka-save mong language setting at ipinapasa ito sa loob ng round brackets ( ) ng totoong function na parseLanguage (mula sa src/lib/language.ts). Kapag wala pang naka-save na value—gaya ng null kapag bagong bukas pa lang—o sira ang nakasulat, ligtas na babagsak ang parseLanguage sa \"en\" para English pa rin ang ipakita ng app imbes na mag-crash."
+      "en": "isOpen ? \"Welcome\" : \"Closed\" picks \"Welcome\" when isOpen is true, or \"Closed\" when it is false. The new symbol ? : (called a ternary) picks one of two values: condition ? valueIfTrue : valueIfFalse.",
+      "tl": "Pinipili ng isOpen ? \"Welcome\" : \"Closed\" ang \"Welcome\" kapag true ang isOpen, o \"Closed\" kapag false. Ang bagong symbol na ? : (tinatawag na ternary) ay pumipili ng isa sa dalawang value: condition ? valueIfTrue : valueIfFalse."
     },
     {
-      "en": "Remember === from Unit 2: it compares two values. It also works on text, and it is exact, so \"TL\" === \"tl\" is false.",
-      "tl": "Tandaan ang === mula sa Unit 2: nagko-compare ito ng dalawang value. Gumagana rin ito sa text, at eksakto ang check nito, kaya false ang \"TL\" === \"tl\"."
+      "en": "return value === \"tl\" ? \"tl\" : \"en\" is how Hakbang's parseLanguage(value) checks your saved language. When value === \"tl\" is true, it picks \"tl\" after ?; when false, it skips \"tl\" and picks \"en\" after :.",
+      "tl": "Ang return value === \"tl\" ? \"tl\" : \"en\" ang gamit ng parseLanguage(value) sa Hakbang para i-check ang naka-save mong language. Kapag true ang value === \"tl\", pinipili nito ang \"tl\" pagkatapos ng ?; kapag false, nilalaktawan ang \"tl\" at pinipili ang \"en\" pagkatapos ng :."
     },
     {
-      "en": "The new symbol in this lesson is ? : (called a ternary), written as condition ? valueIfTrue : valueIfFalse—for example, return value === \"tl\" ? \"tl\" : \"en\". When the condition before ? is true, it picks \"tl\" right after ?; when the condition is false, it skips \"tl\" and picks \"en\" after :. The tracer splits this same ? : expression across lines so you can see which value gets picked and which line gets skipped.",
-      "tl": "Ang bagong symbol sa lesson na ito ay ang ? : (tinatawag na ternary), na isinusulat bilang condition ? valueIfTrue : valueIfFalse—halimbawa, return value === \"tl\" ? \"tl\" : \"en\". Kapag true ang condition bago ang ?, pinipili nito ang \"tl\" pagkatapos ng ?; kapag false naman ang condition, nilalaktawan nito ang \"tl\" at pinipili ang \"en\" pagkatapos ng :. Hinati ng tracer sa ilang linya ang parehong ? : expression para makita mo kung aling value ang mapipili at aling line ang lalaktawan."
+      "en": "For a new visitor, Hakbang passes null into parseLanguage(null). null means nothing is saved yet. Because null === \"tl\" is false, ? : safely picks \"en\" so the app still opens in English instead of crashing.",
+      "tl": "Para sa bagong bisita, null ang ipinapasa ng Hakbang sa parseLanguage(null). Ibig sabihin ng null, wala pang naka-save. Dahil false ang null === \"tl\", ligtas na pinipili ng ? : ang \"en\" para magbukas pa rin sa English ang app imbes na mag-crash."
+    },
+    {
+      "en": "\"TL\" === \"tl\" is false, because === from Comparing with === checks text for an exact match, including capital letters. Any value other than exact \"tl\" makes the condition false and picks \"en\".",
+      "tl": "False ang \"TL\" === \"tl\", dahil nagche-check ng eksaktong tugma sa text ang === mula sa Comparing with ===, kasama ang malalaking titik. Kahit anong value maliban sa eksaktong \"tl\" ay magiging false at pipili ng \"en\"."
     }
   ],
   "glossary": [
@@ -132,6 +136,178 @@
       "tl": "Nagkapalit ang dalawang value sa line 2, kaya \"en\" ang nire-return nito kapag \"tl\" ang value at \"tl\" naman sa lahat ng iba pa. Dapat nasa kanan agad ng ? ang \"tl\" at nasa kanan ng : ang \"en\" (return value === \"tl\" ? \"tl\" : \"en\")."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "What value does this line give back when paid is true?  paid ? \"Receipt\" : \"Unpaid\"",
+        "tl": "Anong value ang ibibigay ng linyang ito kapag true ang paid?  paid ? \"Receipt\" : \"Unpaid\""
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Unpaid\", because ? : picks the value after : when true",
+            "tl": "\"Unpaid\", dahil pinipili ng ? : ang nasa kanan ng : kapag true"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because ? : gives back the condition itself",
+            "tl": "true, dahil ang mismong condition ang ibinabalik ng ? :"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Receipt\", because true picks the value right after ?",
+            "tl": "\"Receipt\", dahil pinipili ng true ang value pagkatapos ng ?"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "When the condition before ? is true, ? : picks the value right after ?, which is \"Receipt\", and skips \"Unpaid\".",
+        "tl": "Kapag true ang condition bago ang ?, pinipili ng ? : ang value pagkatapos ng ?, na \"Receipt\", at nilalaktawan ang \"Unpaid\"."
+      }
+    },
+    {
+      "question": {
+        "en": "A jeepney fare check runs:  age >= 60 ? 10 : 13  What does it give back when age is 25?",
+        "tl": "Nagche-check ng pamasahe sa jeep:  age >= 60 ? 10 : 13  Ano ang ibibigay nito kapag 25 ang age?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "13, because 25 >= 60 is false so it picks after :",
+            "tl": "13, dahil false ang 25 >= 60 kaya pinipili ang kasunod ng :"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "10, because ? : always uses the smaller number first",
+            "tl": "10, dahil laging mas maliit na number ang pinipili ng ? :"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because the comparison gives false and stops",
+            "tl": "false, dahil false ang resulta ng comparison at humihinto na"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "First, 25 >= 60 is false. When the condition is false, ? : skips 10 and picks 13 after :.",
+        "tl": "Una, false ang 25 >= 60. Kapag false ang condition, nilalaktawan ng ? : ang 10 at pinipili ang 13 pagkatapos ng :."
+      }
+    },
+    {
+      "question": {
+        "en": "A delivery form runs:  city === null ? \"Manila\" : city  What does it give back when city is null?",
+        "tl": "May check ang isang delivery form:  city === null ? \"Manila\" : city  Ano ang ibibigay nito kapag null ang city?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "null, because nothing is saved in city",
+            "tl": "null, dahil walang naka-save sa city"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Manila\", because null === null is true here",
+            "tl": "\"Manila\", dahil true ang null === null"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "true, because null === null matches right away",
+            "tl": "true, dahil tugma ang null === null sa check"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The condition null === null is true, so ? : picks the value after ?, which is \"Manila\".",
+        "tl": "True ang condition na null === null, kaya pinipili ng ? : ang value pagkatapos ng ?, na \"Manila\"."
+      }
+    },
+    {
+      "question": {
+        "en": "A promo check runs:  code === \"SAVE\" ? 50 : 0  What does it give back when code is \"save\"?",
+        "tl": "May promo check:  code === \"SAVE\" ? 50 : 0  Ano ang ibibigay nito kapag \"save\" ang code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0, because \"save\" === \"SAVE\" is false",
+            "tl": "0, dahil false ang \"save\" === \"SAVE\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "50, because === ignores capital letters",
+            "tl": "50, dahil hindi pinapansin ng === ang capital letters"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"save\", because it returns the typed code",
+            "tl": "\"save\", dahil ibinabalik nito ang na-type na code"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Because === checks for an exact match, \"save\" === \"SAVE\" is false. So ? : skips 50 and picks 0 after :.",
+        "tl": "Dahil eksaktong tugma ang chine-check ng ===, false ang \"save\" === \"SAVE\". Kaya nilalaktawan ng ? : ang 50 at pinipili ang 0 pagkatapos ng :."
+      }
+    },
+    {
+      "question": {
+        "en": "A shop wants \"In stock\" when count > 0, and \"Sold out\" when count is 0. Which line does that?",
+        "tl": "Gusto ng shop na \"In stock\" kapag count > 0, at \"Sold out\" kapag 0 ang count. Aling linya ang tama?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "count > 0 ? \"Sold out\" : \"In stock\"",
+            "tl": "count > 0 ? \"Sold out\" : \"In stock\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "count > 0 : \"In stock\" ? \"Sold out\"",
+            "tl": "count > 0 : \"In stock\" ? \"Sold out\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "count > 0 ? \"In stock\" : \"Sold out\"",
+            "tl": "count > 0 ? \"In stock\" : \"Sold out\""
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "The order is condition ? valueIfTrue : valueIfFalse. So \"In stock\" goes right after ? and \"Sold out\" goes after :.",
+        "tl": "Ang ayos ay condition ? valueIfTrue : valueIfFalse. Kaya nasa kanan ng ? ang \"In stock\" at nasa kanan ng : ang \"Sold out\"."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

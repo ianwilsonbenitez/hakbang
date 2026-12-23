@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "On Hakbang's skill map, each skill card shows a status like \"Coming soon\", \"Not started\", \"In progress\", or \"Finished\". To decide which status a card gets, Hakbang runs a real function named getNodeStatus (from src/lib/skill-map.ts). Here we read a simplified look-alike that takes lessonId (or null when a lesson is not written yet) and pipsOn (0 to 3 mastery pips lit up).",
-      "tl": "Sa skill map ng Hakbang, may status ang bawat skill card gaya ng \"Coming soon\", \"Not started\", \"In progress\", o \"Finished\". Para malaman kung anong status ang ibibigay sa card, pinatatakbo ng Hakbang ang totoong function na getNodeStatus (mula sa src/lib/skill-map.ts). Dito ay babasahin natin ang isang pinasimpleng kamukha nito na tumatanggap ng lessonId (o null kapag hindi pa nasusulat ang lesson) at pipsOn (0 hanggang 3 mastery pips na nakailaw)."
+      "en": "When pipsOn is 3, both pipsOn === 3 and pipsOn > 0 are true. Because the computer reads if checks from top to bottom, the FIRST true check wins. So the order of your checks changes the answer.",
+      "tl": "Kapag 3 ang pipsOn, parehong true ang pipsOn === 3 at pipsOn > 0. Dahil binabasa ng computer ang if checks mula taas pababa, ang UNANG true check ang panalo. Kaya nababago ng order ng checks ang sagot."
     },
     {
-      "en": "Inside the function, each if check asks a true-or-false question inside round brackets ( ), and runs the lines inside { } only when that check is true. The new symbol in this lesson is > (greater than), which asks if the left number is bigger than the right number—for example, 3 > 0 is true, while 0 > 0 is false.",
-      "tl": "Sa loob ng function, nagtatanong ng true-or-false question ang bawat if check sa loob ng round brackets ( ), at pinatatakbo lang ang mga linya sa loob ng { } kapag true ang check na iyon. Ang bagong symbol sa lesson na ito ay > (greater than), na nagtatanong kung mas malaki ba ang number sa kaliwa kaysa sa kanan—halimbawa, true ang 3 > 0, habang false naman ang 0 > 0."
+      "en": "When return \"finished\" runs, the function stops right there and skips every line below it. Even if a lower if check would also be true, the computer never reaches it.",
+      "tl": "Kapag tumakbo ang return \"finished\", hihinto agad ang function at lalaktawan ang lahat ng linya sa ibaba nito. Kahit magiging true din ang mas mababang if check, hindi na ito maaabot ng computer."
     },
     {
-      "en": "Remember that return sends the answer back and stops the function right away, skipping every line below it. Because the computer reads if checks from top to bottom, the FIRST check that is true wins—if no if check is true, the final line at the bottom returns \"notStarted\".",
-      "tl": "Tandaan na ipinapadala pabalik ng return ang sagot at pinapahinto agad ang function, kaya nilalaktawan na ang lahat ng linya sa ibaba nito. Dahil binabasa ng computer ang if checks mula taas pababa, ang UNANG check na magiging true ang mananalo—at kung walang if check na maging true, ang huling linya sa pinakababa ang magre-return ng \"notStarted\"."
+      "en": "In getNodeStatus(lessonId, pipsOn), lessonId is null (meaning no lesson yet) for \"comingSoon\", and pipsOn is 0 to 3 lit pips. When all three if checks are false, the final line returns \"notStarted\".",
+      "tl": "Sa getNodeStatus(lessonId, pipsOn), ang lessonId ay null (ibig sabihin wala pang lesson) para sa \"comingSoon\", at ang pipsOn ay 0 hanggang 3 pips na nakailaw. Kapag false ang lahat ng tatlong if check, \"notStarted\" ang ire-return ng huling linya."
     },
     {
-      "en": "That is why the order of checks matters when two rules overlap. Notice that when pipsOn is 3, both pipsOn === 3 and pipsOn > 0 are true! Checking pipsOn === 3 BEFORE pipsOn > 0 makes sure 3 pips returns \"finished\" first, leaving pipsOn > 0 to catch 1 or 2 pips as \"inProgress\".",
-      "tl": "Kaya mahalaga ang pagkakasunod ng checks kapag nagsasapawan ang dalawang rule. Pansinin na kapag 3 ang pipsOn, parehong true ang pipsOn === 3 at ang pipsOn > 0! Dahil nauuna ang pipsOn === 3 BAGO ang pipsOn > 0, siguradong \"finished\" muna ang ire-return ng 3 pips, at masasalo naman ng pipsOn > 0 ang 1 o 2 pips bilang \"inProgress\"."
+      "en": "Checking pipsOn === 3 before pipsOn > 0 lets 3 pips return \"finished\" first, and 1 or 2 pips return \"inProgress\". Like in Comparing numbers (0 > 0 is false), always put the stricter check first.",
+      "tl": "Kapag inuna ang pipsOn === 3 bago ang pipsOn > 0, \"finished\" muna ang ire-return ng 3 pips, at \"inProgress\" naman ang 1 o 2 pips. Gaya sa Comparing numbers (false ang 0 > 0), laging unahin ang mas eksaktong check."
     }
   ],
   "glossary": [
@@ -120,6 +120,178 @@
       "tl": "Nauuna sa line 5 ang check na pipsOn > 0 bago ang pipsOn === 3, kaya kapag 3 ang pipsOn, true na agad ang 3 > 0 at maagang nagre-return ng \"inProgress\" ang function. Dapat mauna ang pipsOn === 3 bago ang pipsOn > 0 para \"finished\" ang i-return ng 3 pips."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A delivery app checks in order: (1) weight > 10 returns \"Heavy\", (2) weight > 5 returns \"Medium\", otherwise \"Light\". What does it return when weight is 12?",
+        "tl": "Nagche-check ang isang delivery app sa ganitong order: (1) weight > 10 ay \"Heavy\", (2) weight > 5 ay \"Medium\", kung wala ay \"Light\". Ano ang ire-return kapag 12 ang weight?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Medium\", because 12 > 5 is checked last and replaces the first answer",
+            "tl": "\"Medium\", dahil huling chine-check ang 12 > 5 at pinapalitan ang una"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Heavy\", because 12 > 10 is true first and return stops the function",
+            "tl": "\"Heavy\", dahil unang true ang 12 > 10 at hihinto agad ang function"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Light\", because more than one check is true so it falls to the end",
+            "tl": "\"Light\", dahil higit sa isang check ang true kaya sa dulo ito babagsak"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Both 12 > 10 and 12 > 5 are true, but checks run top to bottom. The first check wins, returns \"Heavy\", and stops before reaching the second check.",
+        "tl": "Parehong true ang 12 > 10 at 12 > 5, pero mula taas pababa ang takbo ng checks. Panalo ang unang check, magre-return ng \"Heavy\", at hihinto bago umabot sa pangalawa."
+      }
+    },
+    {
+      "question": {
+        "en": "A phone checks battery in order: (1) level === 100 returns \"Full\", (2) level > 20 returns \"Okay\", otherwise \"Low\". What does it return when level is 50?",
+        "tl": "Nagche-check ng battery ang isang phone sa ganitong order: (1) level === 100 ay \"Full\", (2) level > 20 ay \"Okay\", kung wala ay \"Low\". Ano ang ire-return kapag 50 ang level?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Okay\", because 50 === 100 is false and 50 > 20 is true",
+            "tl": "\"Okay\", dahil false ang 50 === 100 at true ang 50 > 20"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Full\", because 50 is bigger than 20 so the first line wins",
+            "tl": "\"Full\", dahil mas malaki ang 50 sa 20 kaya unang linya ang panalo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Low\", because the first check failed so it skips the rest",
+            "tl": "\"Low\", dahil nag-false ang unang check kaya nilaktawan ang iba"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Check 1 (50 === 100) is false, so the computer moves down to check 2. Since 50 > 20 is true, it returns \"Okay\" and stops.",
+        "tl": "False ang check 1 (50 === 100), kaya bumababa ang computer sa check 2. Dahil true ang 50 > 20, magre-return ito ng \"Okay\" at hihinto na."
+      }
+    },
+    {
+      "question": {
+        "en": "A library app checks in order: (1) memberId === null returns \"Guest\", (2) lateDays > 0 returns \"Fine\", otherwise \"Clear\". What does it return when memberId is \"M-12\" and lateDays is 0?",
+        "tl": "Nagche-check ang isang library app sa ganitong order: (1) memberId === null ay \"Guest\", (2) lateDays > 0 ay \"Fine\", kung wala ay \"Clear\". Ano ang ire-return kapag \"M-12\" ang memberId at 0 ang lateDays?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Guest\", because 0 late days works like null",
+            "tl": "\"Guest\", dahil parang null din ang 0 late days"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Fine\", because 0 > 0 is true for any whole number",
+            "tl": "\"Fine\", dahil true ang 0 > 0 para sa buong number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Clear\", because both if checks are false here",
+            "tl": "\"Clear\", dahil false ang dalawang if check dito"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "\"M-12\" === null is false and 0 > 0 is false. When every if check is false, the function reaches the bottom line and returns \"Clear\".",
+        "tl": "False ang \"M-12\" === null at false din ang 0 > 0. Kapag false ang lahat ng if check, aabot ang function sa huling linya at magre-return ng \"Clear\"."
+      }
+    },
+    {
+      "question": {
+        "en": "A shop checks discounts in this order: (1) total >= 500 returns \"10% off\", (2) total >= 1000 returns \"25% off\", otherwise \"No discount\". A buyer spends 1200. What does it return?",
+        "tl": "Nagche-check ng discount ang isang shop sa ganitong order: (1) total >= 500 ay \"10% off\", (2) total >= 1000 ay \"25% off\", kung wala ay \"No discount\". Gumastos ng 1200 ang buyer. Ano ang ire-return?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"25% off\", because 1200 is bigger than 1000 so it wins",
+            "tl": "\"25% off\", dahil mas malaki ang 1200 sa 1000 kaya ito ang panalo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"10% off\", because 1200 >= 500 is true first and stops",
+            "tl": "\"10% off\", dahil unang true ang 1200 >= 500 at hihinto agad"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"No discount\", because both checks match so neither runs",
+            "tl": "\"No discount\", dahil parehong true ang checks kaya walang tatakbo"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Because total >= 500 comes first, 1200 >= 500 is true right away and returns \"10% off\". The function stops before it can ever check total >= 1000.",
+        "tl": "Dahil nauna ang total >= 500, true agad ang 1200 >= 500 at magre-return ng \"10% off\". Humihinto na ang function bago pa ma-check ang total >= 1000."
+      }
+    },
+    {
+      "question": {
+        "en": "A game gives \"Gold\" at 100 coins, \"Silver\" at 50 or more coins (coins >= 50), and \"Bronze\" below 50. Which check order works for a player with 100 coins?",
+        "tl": "Nagbibigay ang isang game ng \"Gold\" kapag 100 coins, \"Silver\" kapag 50 o higit pang coins (coins >= 50), at \"Bronze\" kapag mababa sa 50. Aling order ng checks ang tama para sa player na may 100 coins?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Check coins === 100 first, then check coins >= 50 second",
+            "tl": "Unahin ang check na coins === 100, tapos isunod ang coins >= 50"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Check coins >= 50 first, then check coins === 100 second",
+            "tl": "Unahin ang check na coins >= 50, tapos isunod ang coins === 100"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Put them in any order, because JavaScript picks the best one",
+            "tl": "Kahit anong order, dahil pipiliin ng JavaScript ang pinakamataas"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "At 100 coins, both coins === 100 and coins >= 50 are true. Putting the stricter check (coins === 100) first makes sure 100 coins returns \"Gold\" before coins >= 50 catches it.",
+        "tl": "Kapag 100 coins, parehong true ang coins === 100 at coins >= 50. Kapag inuna ang mas eksaktong check (coins === 100), siguradong \"Gold\" ang ire-return ng 100 coins bago pa ito masalo ng coins >= 50."
+      }
+    }
+  ],
   "check": [
     {
       "question": {
