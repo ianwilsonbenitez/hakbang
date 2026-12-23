@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "When pipsOn is 3, both pipsOn === 3 and pipsOn > 0 are true. Because the computer reads if checks from top to bottom, the FIRST true check wins. So the order of your checks changes the answer.",
-      "tl": "Kapag 3 ang pipsOn, parehong true ang pipsOn === 3 at pipsOn > 0. Dahil binabasa ng computer ang if checks mula taas pababa, ang UNANG true check ang panalo. Kaya nababago ng order ng checks ang sagot."
+      "en": "pipsOn counts a lesson's lit pips. When it is 3, both pipsOn === 3 and pipsOn > 0 are true. The computer checks from top to bottom, so the FIRST true check wins.",
+      "tl": "Binibilang ng pipsOn ang nakailaw na pips ng isang lesson. Kapag 3 ito, parehong true ang pipsOn === 3 at pipsOn > 0. Mula taas pababa mag-check ang computer, kaya ang UNANG true check ang panalo."
     },
     {
       "en": "When return \"finished\" runs, the function stops right there and skips every line below it. Even if a lower if check would also be true, the computer never reaches it.",
       "tl": "Kapag tumakbo ang return \"finished\", hihinto agad ang function at lalaktawan ang lahat ng linya sa ibaba nito. Kahit magiging true din ang mas mababang if check, hindi na ito maaabot ng computer."
     },
     {
-      "en": "In getNodeStatus(lessonId, pipsOn), lessonId is null (meaning no lesson yet) for \"comingSoon\", and pipsOn is 0 to 3 lit pips. When all three if checks are false, the final line returns \"notStarted\".",
-      "tl": "Sa getNodeStatus(lessonId, pipsOn), ang lessonId ay null (ibig sabihin wala pang lesson) para sa \"comingSoon\", at ang pipsOn ay 0 hanggang 3 pips na nakailaw. Kapag false ang lahat ng tatlong if check, \"notStarted\" ang ire-return ng huling linya."
+      "en": "null means nothing is there yet. In getNodeStatus(lessonId, pipsOn), a null lessonId returns \"comingSoon\". If all three checks are false, the last line returns \"notStarted\".",
+      "tl": "Ang ibig sabihin ng null ay wala pang laman. Sa getNodeStatus(lessonId, pipsOn), \"comingSoon\" ang ire-return kapag null ang lessonId. Kapag false ang tatlong check, \"notStarted\" ang ire-return ng huling linya."
     },
     {
-      "en": "Checking pipsOn === 3 before pipsOn > 0 lets 3 pips return \"finished\" first, and 1 or 2 pips return \"inProgress\". Like in Comparing numbers (0 > 0 is false), always put the stricter check first.",
-      "tl": "Kapag inuna ang pipsOn === 3 bago ang pipsOn > 0, \"finished\" muna ang ire-return ng 3 pips, at \"inProgress\" naman ang 1 o 2 pips. Gaya sa Comparing numbers (false ang 0 > 0), laging unahin ang mas eksaktong check."
+      "en": "So put the check that fewer numbers pass, pipsOn === 3, above pipsOn > 0. Then 3 pips returns \"finished\", and 1 or 2 pips return \"inProgress\".",
+      "tl": "Kaya ilagay sa itaas ng pipsOn > 0 ang check na mas kaunting number ang pumapasa, ang pipsOn === 3. \"finished\" ang ire-return ng 3 pips, at \"inProgress\" naman ang 1 o 2 pips."
     }
   ],
   "glossary": [

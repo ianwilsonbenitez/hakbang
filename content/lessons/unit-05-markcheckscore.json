@@ -16,16 +16,20 @@
   },
   "explain": [
     {
-      "en": "Every time you finish a 3-question check in Hakbang, a real function named markCheckScore (from src/lib/progress.ts) saves your best score from 0 to 3. In this lesson we look at a simplified version—the real function in progress.ts also counts your total attempts. The simplified version takes two inputs inside its round brackets ( ), separated by a comma: bestScore and newScore.",
-      "tl": "Tuwing natatapos mo ang 3-question check sa Hakbang, sine-save ng totoong function na markCheckScore (mula sa src/lib/progress.ts) ang best score mo mula 0 hanggang 3. Pinasimpleng version ang titingnan natin dito—binibilang din kasi ng totoong function sa progress.ts kung ilang attempts na ang nagawa mo. Ang pinasimpleng version ay tumatanggap ng dalawang input sa loob ng round brackets ( ), na pinaghihiwalay ng comma: bestScore at newScore."
+      "en": "Math.max(3, 1) gives 3, Math.max(2, 5) gives 5, and Math.max(4, 4) gives 4. Math.max compares two numbers separated by a comma inside round brackets ( ) and gives back the bigger one.",
+      "tl": "3 ang bigay ng Math.max(3, 1), 5 ang Math.max(2, 5), at 4 ang Math.max(4, 4). Kino-compare ng Math.max ang dalawang number na may comma sa loob ng round brackets ( ) at ibinabalik ang mas malaki."
     },
     {
-      "en": "The main helper in this lesson is Math.max(a, b). You place two numbers separated by a comma inside its round brackets ( ), and Math.max gives back the bigger number—or that same number when both are equal. For example, if you scored 3 yesterday and retake the quiz today scoring 1, Math.max(3, 1) picks 3 so a bad retake never lowers your saved score.",
-      "tl": "Ang pangunahing helper sa lesson na ito ay Math.max(a, b). Maglalagay ka ng dalawang number na pinaghihiwalay ng comma sa loob ng round brackets ( ) nito, at ibabalik ng Math.max ang mas malaking number—o parehong number kapag pantay sila. Halimbawa, kung 3 ang score mo kahapon at nag-retake ka ngayon na 1 lang ang score, pipiliin ng Math.max(3, 1) ang 3 para hindi kailanman mapababa ng mababang retake ang saved score mo."
+      "en": "Scored 3 yesterday and 1 today? Math.max(3, 1) keeps 3. Hakbang uses markCheckScore(bestScore, newScore) to keep your best check score (0 to 3), so a lower retake never lowers your saved score.",
+      "tl": "Naka-3 kahapon at 1 ngayon? Pinapanatili ng Math.max(3, 1) ang 3. Gumagamit ang Hakbang ng markCheckScore(bestScore, newScore) para itago ang best check score mo (0 hanggang 3), kaya hindi binababa ng mababang retake ang saved score mo."
     },
     {
-      "en": "Inside the function, return sends that chosen number back out as the final answer: return Math.max(bestScore, newScore); (the ; simply marks the end of the line). Compare this with Unit 4: Math.min does the opposite—it picks the smaller number and sets a ceiling so a count cannot go UP past 3, while Math.max keeps the best so your saved score cannot go DOWN.",
-      "tl": "Sa loob ng function, ang return ang nagpapadala pabalik ng napiling number bilang final answer: return Math.max(bestScore, newScore); (palatandaan lang ang ; na tapos na ang linya). I-compare ito sa Unit 4: kabaligtaran ang ginagawa ng Math.min—pinipili nito ang mas maliit na number at naglalagay ng ceiling para hindi umakyat lampas sa 3 ang bilang, habang pinapanatili naman ng Math.max ang best score para hindi bumaba ang saved score mo."
+      "en": "return Math.max(bestScore, newScore); sends that bigger score back out as the answer (the ; ends the line). Here we read a simplified two-input version; Hakbang's real function also counts how many times you tried.",
+      "tl": "Ipinapadala pabalik ng return Math.max(bestScore, newScore); ang mas malaking score bilang sagot (palatandaan lang ang ; na tapos na ang linya). Pinasimpleng version na may dalawang input ang binabasa natin dito; binibilang din ng totoong function sa Hakbang kung ilang beses kang sumubok."
+    },
+    {
+      "en": "Math.min(3, 1) gives 1, while Math.max(3, 1) gives 3. In the lesson A ceiling with Math.min, picking the smaller number keeps a count from going past its limit. Picking the bigger number keeps a best score from going DOWN.",
+      "tl": "1 ang bigay ng Math.min(3, 1), habang 3 naman ang Math.max(3, 1). Sa lesson na A ceiling with Math.min, ang pagpili ng mas maliit ang pumipigil na lumampas sa limit ang bilang. Ang pagpili ng mas malaki ang pumipigil na bumaba ang best score."
     }
   ],
   "glossary": [
@@ -118,6 +122,178 @@
       "tl": "Math.min ang gamit sa line 2, kaya ang mas maliit na score ang pinipili nito—mapapalitan tuloy ng retake na 1 ang saved score na 3. Dapat Math.max(bestScore, newScore) ang gamit para ang mas malaking score ang mapanatili."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "What number does Math.max(6, 11) give back?",
+        "tl": "Anong number ang ibabalik ng Math.max(6, 11)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6, because Math.max always returns the first number inside",
+            "tl": "6, dahil laging unang number sa loob ang balik ng Math.max"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "17, because Math.max adds both numbers inside ( )",
+            "tl": "17, dahil pinagsasama ng Math.max ang dalawang number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "11, because Math.max picks the bigger of the two numbers",
+            "tl": "11, dahil pinipili ng Math.max ang mas malaki sa dalawa"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Math.max(6, 11) compares 6 and 11 and gives back the bigger number, which is 11.",
+        "tl": "Kino-compare ng Math.max(6, 11) ang 6 at 11 at ibinabalik ang mas malaking number, na 11."
+      }
+    },
+    {
+      "question": {
+        "en": "A step tracker keeps your record with Math.max(bestSteps, todaySteps). What does Math.max(8500, 6200) give back?",
+        "tl": "Itinatago ng step tracker ang record mo gamit ang Math.max(bestSteps, todaySteps). Ano ang ibabalik ng Math.max(8500, 6200)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "8500, because Math.max keeps the bigger count",
+            "tl": "8500, dahil pinapanatili ng Math.max ang mas malaki"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "6200, because today's count replaces the old one",
+            "tl": "6200, dahil pinapalitan ng bilang ngayon ang dating record"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2300, because Math.max subtracts the two numbers",
+            "tl": "2300, dahil binabawas ng Math.max ang dalawang number"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Between 8500 and 6200, 8500 is bigger. Math.max(8500, 6200) returns 8500 so a quieter day never lowers your record.",
+        "tl": "Sa pagitan ng 8500 at 6200, mas malaki ang 8500. Nagre-return ng 8500 ang Math.max(8500, 6200) para hindi bumaba ang record mo."
+      }
+    },
+    {
+      "question": {
+        "en": "A bowling game saves your high score with Math.max(best, current). What does Math.max(75, 75) give back?",
+        "tl": "Sine-save ng bowling game ang high score mo gamit ang Math.max(best, current). Ano ang ibabalik ng Math.max(75, 75)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0, because a tie resets the saved high score to 0",
+            "tl": "0, dahil nagre-reset sa 0 ang saved score kapag pantay"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "75, because both numbers match so it returns 75",
+            "tl": "75, dahil pareho ang dalawa kaya 75 ang balik"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "150, because tied scores get added up together",
+            "tl": "150, dahil pinagsasama ang pantay na score"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "When both numbers are equal, Math.max gives back that same number. So Math.max(75, 75) gives 75.",
+        "tl": "Kapag magkapareho ang dalawang number, ibinabalik ng Math.max ang parehong number na iyon. Kaya 75 ang bigay ng Math.max(75, 75)."
+      }
+    },
+    {
+      "question": {
+        "en": "A tricycle charges at least 20 pesos using Math.max(fare, 20). If fare is 15, what does Math.max(15, 20) give back?",
+        "tl": "May minimum na 20 pesos ang tricycle gamit ang Math.max(fare, 20). Kung 15 ang fare, ano ang ibabalik ng Math.max(15, 20)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "20, because 20 is bigger than 15 so it stays at 20",
+            "tl": "20, dahil mas malaki ang 20 sa 15 kaya 20 ito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "15, because 15 is the smaller number in round brackets",
+            "tl": "15, dahil mas maliit ang 15 sa loob ng round brackets"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "35, because the minimum fee is added on top of 15",
+            "tl": "35, dahil idinadagdag ang 20 sa ibabaw ng 15"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Math.max(15, 20) compares 15 and 20 and picks the bigger number, 20, so the fare never drops below 20.",
+        "tl": "Kino-compare ng Math.max(15, 20) ang 15 at 20 at pinipili ang mas malaki, na 20, kaya hindi bababa sa 20 ang pamasahe."
+      }
+    },
+    {
+      "question": {
+        "en": "A runner wants to keep their longest distance so a short jog never lowers their record. longestKm is the record and todayKm is today's run. Which line does that?",
+        "tl": "Gusto ng runner na itago ang pinakamalayong takbo niya para hindi bumaba ang record kapag maikli lang ang jog. longestKm ang record at todayKm ang takbo ngayon. Aling linya ang tama?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Math.min(longestKm, todayKm)",
+            "tl": "Math.min(longestKm, todayKm)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "longestKm > todayKm ? todayKm : longestKm",
+            "tl": "longestKm > todayKm ? todayKm : longestKm"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Math.max(longestKm, todayKm)",
+            "tl": "Math.max(longestKm, todayKm)"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Math.max(longestKm, todayKm) picks the bigger distance, keeping the best record safe. Both other lines pick the smaller number.",
+        "tl": "Pinipili ng Math.max(longestKm, todayKm) ang mas malayong takbo kaya ligtas ang best record. Ang dalawang ibang linya ay pumipili ng mas maliit na number."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

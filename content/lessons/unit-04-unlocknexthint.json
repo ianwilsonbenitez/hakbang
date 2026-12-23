@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Every lesson exercise in Hakbang has 3 hints. Every time you tap \"Show next hint\", Hakbang runs a real function named unlockNextHint (from src/lib/exercise.ts) to update your hint count. In the code, const MAX_HINTS = 3 saves the fixed limit of 3 in a name that never changes.",
-      "tl": "Bawat exercise sa Hakbang ay may 3 hints. Tuwing pinipindot mo ang \"Show next hint\", nagpapatakbo ang Hakbang ng totoong function na unlockNextHint (mula sa src/lib/exercise.ts) para i-update ang bilang ng hints mo. Sa code, sine-save ng const MAX_HINTS = 3 ang fixed limit na 3 sa isang pangalan na hindi nagbabago."
+      "en": "Math.min(5, 3) gives 3, Math.min(2, 3) gives 2, and Math.min(3, 3) gives 3. Math.min compares two numbers inside its round brackets ( ) and gives back the smaller one.",
+      "tl": "3 ang bigay ng Math.min(5, 3), 2 ang Math.min(2, 3), at 3 ang Math.min(3, 3). Kino-compare ng Math.min ang dalawang number sa loob ng round brackets ( ) nito at ibinabalik ang mas maliit."
     },
     {
-      "en": "Inside the function, + adds two numbers together: hintsUsed + 1 adds 1 to the current count (for example, 0 + 1 gives 1). Without a limit, calling the function again at 3 would give 3 + 1, which is 4—even though there is no hint 4. Hakbang also disables the button at 3, and Math.min acts as a second safety net.",
-      "tl": "Sa loob ng function, pinagsasama ng + ang dalawang number: ang hintsUsed + 1 ay nagdadagdag ng 1 sa kasalukuyang bilang (halimbawa, 1 ang bigay ng 0 + 1). Kung walang limit, ang pagtawag ulit sa function kapag nasa 3 na ay magbibigay ng 3 + 1 na 4—kahit wala namang hint 4. Naka-disable na rin ang button kapag nasa 3 na, at ang Math.min ang pangalawang safety net."
+      "en": "Math.min(stars, 5) sets a ceiling of 5—a top limit a number can never go past. If stars is 4, it stays 4; if stars is 7, Math.min(7, 5) caps it at 5.",
+      "tl": "Naglalagay ng ceiling na 5 ang Math.min(stars, 5)—isang pinakamataas na limit na hindi pwedeng lampasan ng number. Kung 4 ang stars, 4 pa rin; kung 7 ang stars, nililimitahan ito ng Math.min(7, 5) sa 5."
     },
     {
-      "en": "To set a ceiling—a top limit a number can never go past—the code uses Math.min(a, b). Math.min compares two numbers inside its round brackets ( ) and gives back the smaller one (or that same number when both are equal): Math.min(2, 3) gives 2, Math.min(3, 3) gives 3, and Math.min(5, 3) gives 3.",
-      "tl": "Para maglagay ng ceiling—isang pinakamataas na limit na hindi kailanman malalampasan ng number—ginagamit ng code ang Math.min(a, b). Kino-compare ng Math.min ang dalawang number sa loob ng round brackets ( ) nito at ibinabalik ang mas maliit (o parehong number kapag pareho sila): 2 ang bigay ng Math.min(2, 3), 3 ang Math.min(3, 3), at 3 din ang Math.min(5, 3)."
+      "en": "const MAX_HINTS = 3 saves the fixed limit 3 in a name that never changes. Each time you tap \"Show next hint\", Hakbang runs unlockNextHint(hintsUsed) and adds 1 with hintsUsed + 1.",
+      "tl": "Sine-save ng const MAX_HINTS = 3 ang fixed limit na 3 sa isang pangalan na hindi nagbabago. Tuwing pinipindot mo ang \"Show next hint\", pinatatakbo ng Hakbang ang unlockNextHint(hintsUsed) at nagdadagdag ng 1 gamit ang hintsUsed + 1."
     },
     {
-      "en": "Putting both steps together, return Math.min(hintsUsed + 1, MAX_HINTS) adds 1 and caps the result at 3 so hintsUsed moves 0, 1, 2, 3 and stops at 3. Be careful not to mix up Math.min with Math.max(a, b), which picks the larger number instead (for example, Math.max(1, 3) goes straight to 3).",
-      "tl": "Kapag pinagsama ang dalawang step, ang return Math.min(hintsUsed + 1, MAX_HINTS) ay nagdadagdag ng 1 at nililimitahan ang resulta sa 3 kaya umaakyat ang hintsUsed mula 0, 1, 2, 3 at humihinto na sa 3. Huwag ipagpalit ang Math.min sa Math.max(a, b), na ang mas malaking number naman ang pinipili (halimbawa, diretso sa 3 ang Math.max(1, 3))."
+      "en": "return Math.min(hintsUsed + 1, MAX_HINTS) gives 1, then 2, then 3, and never more. When hintsUsed is already 3, Math.min(4, 3) still gives 3.",
+      "tl": "1, tapos 2, tapos 3 ang ibinibigay ng return Math.min(hintsUsed + 1, MAX_HINTS), at hindi na hihigit pa. Kapag 3 na ang hintsUsed, 3 pa rin ang bigay ng Math.min(4, 3)."
     }
   ],
   "glossary": [
@@ -121,13 +121,185 @@
       "en": "This function should unlock one more hint at a time (0 to 1, 1 to 2, 2 to 3) and never go past MAX_HINTS. Tap the line with the bug.",
       "tl": "Dapat magbukas ng tig-isang hint lang ang function na ito bawat pindot (0 papuntang 1, 1 papuntang 2, 2 papuntang 3) at hindi kailanman lumampas sa MAX_HINTS. Pindutin ang line na may bug."
     },
-    "code": "const MAX_HINTS = 3;\nfunction unlockNextHint(hintsUsed) {\n  return Math.max(hintsUsed + 1, MAX_HINTS);\n}",
+    "code": "const MAX_HINTS = 3;\nfunction unlockNextHint(hintsUsed) {\n  return hintsUsed + 1;\n}",
     "bugLine": 3,
     "why": {
-      "en": "Line 3 uses Math.max, which picks the larger number—so from 0 it goes straight to 3, and from 3 it goes up to 4. It should use Math.min(hintsUsed + 1, MAX_HINTS) to pick the smaller number and stop at 3.",
-      "tl": "Math.max ang gamit sa line 3, kaya ang mas malaking number ang pinipili nito—mula 0 ay diretso agad sa 3, at mula 3 ay aakyat pa sa 4. Dapat Math.min(hintsUsed + 1, MAX_HINTS) ang gamit para piliin ang mas maliit na number at huminto sa 3."
+      "en": "Line 3 only adds 1, so when hintsUsed is 3 it returns 4, past the ceiling. It should return Math.min(hintsUsed + 1, MAX_HINTS) so it stops at 3.",
+      "tl": "Nagdadagdag lang ng 1 ang line 3, kaya kapag 3 ang hintsUsed, 4 ang nire-return, lampas na sa ceiling. Dapat Math.min(hintsUsed + 1, MAX_HINTS) ang i-return para huminto sa 3."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "What number does Math.min(4, 9) give back?",
+        "tl": "Anong number ang ibabalik ng Math.min(4, 9)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "9, because Math.min always returns the bigger number here",
+            "tl": "9, dahil laging mas malaking number ang ibinabalik ng Math.min"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4, because Math.min picks the smaller of the two numbers",
+            "tl": "4, dahil pinipili ng Math.min ang mas maliit sa dalawa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "13, because Math.min adds the two numbers together",
+            "tl": "13, dahil pinagsasama ng Math.min ang dalawang number"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Math.min(4, 9) compares 4 and 9 and gives back the smaller number, which is 4.",
+        "tl": "Kino-compare ng Math.min(4, 9) ang 4 at 9 at ibinabalik ang mas maliit na number, na 4."
+      }
+    },
+    {
+      "question": {
+        "en": "A cafe caps loyalty points at 10 with Math.min(points, 10). What does Math.min(14, 10) give back?",
+        "tl": "Nililimitahan ng isang cafe ang loyalty points sa 10 gamit ang Math.min(points, 10). Ano ang ibabalik ng Math.min(14, 10)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "14, because the first number always wins here",
+            "tl": "14, dahil laging unang number ang panalo dito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4, because Math.min subtracts the two numbers inside",
+            "tl": "4, dahil binabawas ng Math.min ang dalawang number sa loob"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "10, because 10 is smaller and acts as the ceiling",
+            "tl": "10, dahil mas maliit ang 10 at ito ang ceiling"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Between 14 and 10, 10 is smaller. Math.min(14, 10) returns 10 so points never go past the ceiling.",
+        "tl": "Sa pagitan ng 14 at 10, mas maliit ang 10. Nagre-return ng 10 ang Math.min(14, 10) para hindi lumampas sa ceiling ang points."
+      }
+    },
+    {
+      "question": {
+        "en": "A volume slider caps sound at 6 with Math.min(volume, 6). What does Math.min(6, 6) give back?",
+        "tl": "Nililimitahan ng volume slider ang tunog sa 6 gamit ang Math.min(volume, 6). Ano ang ibabalik ng Math.min(6, 6)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6, because both numbers match so it returns 6",
+            "tl": "6, dahil pareho ang dalawang number kaya 6 ito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because neither number is smaller than 6",
+            "tl": "0, dahil walang mas maliit sa 6 sa dalawa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "12, because equal numbers get added up together",
+            "tl": "12, dahil pinagsasama ng Math.min ang parehong number"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "When both numbers are equal, Math.min gives back that same number. So Math.min(6, 6) gives 6.",
+        "tl": "Kapag magkapareho ang dalawang number, ibinabalik ng Math.min ang parehong number na iyon. Kaya 6 ang bigay ng Math.min(6, 6)."
+      }
+    },
+    {
+      "question": {
+        "en": "A cart limits each item to 4 with Math.min(quantity + 1, 4). If quantity is 2, what does it give back?",
+        "tl": "Nililimitahan ng cart ang bawat item sa 4 gamit ang Math.min(quantity + 1, 4). Kung 2 ang quantity, ano ang ibabalik nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "4, because the ceiling replaces any number under 4",
+            "tl": "4, dahil pinapalitan ng ceiling ang mas mababa sa 4"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3, because 2 + 1 is 3 and Math.min(3, 4) picks 3",
+            "tl": "3, dahil 2 + 1 ay 3 at 3 ang pili ng Math.min(3, 4)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2, because Math.min ignores the + 1 inside ( )",
+            "tl": "2, dahil hindi binibilang ng Math.min ang + 1 sa loob"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "First, quantity + 1 works out 2 + 1 = 3. Then Math.min(3, 4) compares 3 and 4 and picks the smaller number, 3.",
+        "tl": "Una, kinukuwenta ng quantity + 1 ang 2 + 1 = 3. Sunod, kino-compare ng Math.min(3, 4) ang 3 at 4 at pinipili ang mas maliit, na 3."
+      }
+    },
+    {
+      "question": {
+        "en": "A quiz allows up to 5 tries using Math.min(tries + 1, 5). If tries is already 5, what does it give back?",
+        "tl": "Hanggang 5 subok lang ang quiz gamit ang Math.min(tries + 1, 5). Kung nasa 5 na ang tries, ano ang ibabalik nito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6, because 5 + 1 runs after Math.min finishes",
+            "tl": "6, dahil pagkatapos pa ng Math.min tumatakbo ang 5 + 1"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1, because the counter resets back to 1 at the top",
+            "tl": "1, dahil bumabalik sa 1 ang bilang pagdating sa dulo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "5, because 5 + 1 is 6 and Math.min(6, 5) picks 5",
+            "tl": "5, dahil 5 + 1 ay 6 at 5 ang pili ng Math.min(6, 5)"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "First, 5 + 1 gives 6. Then Math.min(6, 5) picks the smaller number, 5, so tries stops at the ceiling.",
+        "tl": "Una, 6 ang bigay ng 5 + 1. Sunod, pinipili ng Math.min(6, 5) ang mas maliit na number, na 5, kaya humihinto sa ceiling ang tries."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

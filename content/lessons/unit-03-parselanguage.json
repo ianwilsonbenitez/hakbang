@@ -139,8 +139,8 @@
   "practice": [
     {
       "question": {
-        "en": "What value does this line give back when paid is true?  paid ? \"Receipt\" : \"Unpaid\"",
-        "tl": "Anong value ang ibibigay ng linyang ito kapag true ang paid?  paid ? \"Receipt\" : \"Unpaid\""
+        "en": "When paid is true, what does paid ? \"Receipt\" : \"Unpaid\" give back?",
+        "tl": "Kapag true ang paid, ano ang ibibigay ng paid ? \"Receipt\" : \"Unpaid\"?"
       },
       "options": [
         {
@@ -173,8 +173,8 @@
     },
     {
       "question": {
-        "en": "A jeepney fare check runs:  age >= 60 ? 10 : 13  What does it give back when age is 25?",
-        "tl": "Nagche-check ng pamasahe sa jeep:  age >= 60 ? 10 : 13  Ano ang ibibigay nito kapag 25 ang age?"
+        "en": "A jeepney fare uses age >= 60 ? 10 : 13. What does it give back when age is 25?",
+        "tl": "age >= 60 ? 10 : 13 ang gamit sa pamasahe sa jeep. Ano ang ibibigay nito kapag 25 ang age?"
       },
       "options": [
         {
@@ -207,8 +207,8 @@
     },
     {
       "question": {
-        "en": "A delivery form runs:  city === null ? \"Manila\" : city  What does it give back when city is null?",
-        "tl": "May check ang isang delivery form:  city === null ? \"Manila\" : city  Ano ang ibibigay nito kapag null ang city?"
+        "en": "A delivery form uses city === null ? \"Manila\" : city. What does it give back when city is null?",
+        "tl": "city === null ? \"Manila\" : city ang gamit ng isang delivery form. Ano ang ibibigay nito kapag null ang city?"
       },
       "options": [
         {
@@ -241,8 +241,8 @@
     },
     {
       "question": {
-        "en": "A promo check runs:  code === \"SAVE\" ? 50 : 0  What does it give back when code is \"save\"?",
-        "tl": "May promo check:  code === \"SAVE\" ? 50 : 0  Ano ang ibibigay nito kapag \"save\" ang code?"
+        "en": "A promo uses code === \"SAVE\" ? 50 : 0. What does it give back when code is \"save\"?",
+        "tl": "code === \"SAVE\" ? 50 : 0 ang gamit ng isang promo. Ano ang ibibigay nito kapag \"save\" ang code?"
       },
       "options": [
         {
