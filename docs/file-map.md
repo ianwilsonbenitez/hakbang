@@ -21,6 +21,7 @@ index.html → main.tsx → LanguageProvider → App ─┬─ TopBar           
                                                      ├─ TracerPanel    (Trace)
                                                      ├─ BugCheckPanel  (Debug)
                                                      ├─ ExercisePanel  (Build)
+                                                     ├─ LessonPracticePanel (Practice)
                                                      └─ CheckPanel     (Check)
 
 Where a lesson comes from:
@@ -37,7 +38,7 @@ Where progress goes:
 | `main.tsx` | Starts the app. Puts `App` inside `LanguageProvider` and draws it into the page. |
 | `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map, lesson or practice). Loads every lesson once with `loadLessonLibrary`. Saves progress only in a click handler, never on load. |
 | `SkillMapScreen.tsx` | The skill map: 4 columns of nodes, each with a status and 3 pips. Also the "Up next / Continue" card, the "Next" label, and the panel for the selected skill. |
-| `LessonScreen.tsx` | One lesson, one step at a time: Picture, Explain (with the task under it), Trace, Debug, Build, Check. Steps a lesson does not have are left out. Panels are hidden, not removed, so typed answers stay.
+| `LessonScreen.tsx` | One lesson, one step at a time: Picture, Explain (with the task under it), Trace, Debug, Build, Practice, Check. Steps a lesson does not have are left out. Panels are hidden, not removed, so typed answers stay.
 | `TracerPanel.tsx` | The code tracer: a guess first, then step through the code and watch the variables. |
 | `BugCheckPanel.tsx` | Tap the line with the bug, explain it in your own words, then compare with the model answer. |
 | `StepDots.tsx` | The dots at the top of a lesson, with "2 of 6". A finished step shows a check mark. |
@@ -46,6 +47,7 @@ Where progress goes:
 | `TopBar.tsx` | The app name, the language switch and the theme switch. |
 | `LessonInvalid.tsx` | What shows when a lesson file is broken: the list of problems. |
 | `ExercisePanel.tsx` | The guided exercise: code with a blank, a text box, and 3 hints that unlock in order. Reports the hints used when the answer is right. |
+| `LessonPracticePanel.tsx` | The warm-up before Check: tap an answer and the "why" shows right away. No score, nothing is saved. Not the word quiz (that is `PracticeScreen.tsx`). |
 | `CheckPanel.tsx` | The 3-question check, no hints, with the lesson's code shown above each question. The score and the "why" show at the end. A retry shuffles the options. |
 | `DiagramView.tsx` | Shows the lesson's SVG picture inline, so it follows the light / dark theme. Shows the alt text if the picture is missing or unsafe. |
 | `LanguageProvider.tsx` | Holds the current language (English / Taglish), saves it, and shares it with every component. |

@@ -4,6 +4,7 @@ import { CheckPanel } from './CheckPanel'
 import { DiagramView } from './DiagramView'
 import { ExercisePanel } from './ExercisePanel'
 import { useLanguage } from './language-context'
+import { LessonPracticePanel } from './LessonPracticePanel'
 import { StepDots } from './StepDots'
 import { TracerPanel } from './TracerPanel'
 import { allParagraphsShown, firstShownCount, showNextParagraph } from './lib/explain-reveal'
@@ -276,6 +277,11 @@ export function LessonScreen({
               solved={exerciseSolved}
               onSolved={onExerciseSolved}
             />
+          </div>
+        )}
+        {lesson.practice !== undefined && (
+          <div className={stepClass('practice')}>
+            <LessonPracticePanel questions={lesson.practice} />
           </div>
         )}
         <div className={stepClass('check')}>
