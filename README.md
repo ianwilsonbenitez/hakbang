@@ -66,11 +66,11 @@ React 19, TypeScript (strict), Vite, Tailwind CSS 4, Vitest. Deployed on Vercel.
 
 ## What I learned
 
-<!-- Ian's own answers, Dec 10, 2026. Lightly edited for English only. -->
+<!-- Ian's own answers, Dec 10, 2026. Lightly edited for English only. The last point was updated on Dec 24, 2026, with Ian's OK. -->
 
 - **I started from zero.** I did not know any programming language. Now I can read a short function and follow what each line does.
 - **Two AIs are better than one, but someone has to decide.** Claude builds the app and Gemini writes the lessons. Sometimes they contradict each other, but most of the time they agree, so having both catches more mistakes. My job is to be the "API" between them: I pass work from one to the other, compare their answers, and make the final call.
-- **I run every command myself.** Every git, test, build and deploy step is typed by me, and I read the output. I have not fixed a bug on my own yet. For now I focus on understanding what the code does, and Hakbang is the tool I am building to get there.
+- **I ran every command myself first.** Until December 23, 2026, I typed every git, test, build and deploy step and read the output. Now Claude runs them, and I decide what gets built. I have not fixed a bug on my own yet. For now I focus on understanding what the code does, and Hakbang is the tool I am building to get there.
 
 ## License
 

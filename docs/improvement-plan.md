@@ -93,7 +93,7 @@ This answers the Milestone 1 line "Ian can explain, without AI, what each main f
 22. **(done)** Skill map: dot-grid background, the selected-skill panel with its 3 steps and a "Continue lesson" button, and pip labels that can be read on a phone (`title` does not show on touch).
 23. **(done)** A node with no lesson says "Coming soon", not "Locked". Nothing unlocks it, so "Locked" is misleading.
 24. **(done)** Exercise panel: when already solved, show the accepted answer inside the code instead of an empty box.
-31. **"You are here" on the skill map** (Ian chose this small version, Dec 5, 2026). A "Continue where you left off" card at the top of the skill map with the next lesson's name and a Start button, and a "Next" highlight (indigo border and label) on that node. The next lesson is the first unfinished node in `SKILL_NODES` order. About 1 session. The bigger path redesign is item 32.
+31. **(done)** **"You are here" on the skill map** (Ian chose this small version, Dec 5, 2026). A "Continue where you left off" card at the top of the skill map with the next lesson's name and a Start button, and a "Next" highlight (indigo border and label) on that node. The next lesson is the first unfinished node in `SKILL_NODES` order. About 1 session. The bigger path redesign is item 32.
 
 ## Phase H. Content notes for Gemini (Ian passes these on)
 
@@ -127,7 +127,7 @@ Ian's real use of unit 10: the Explain text was hard at first, but it clicked on
 38. **Quick check after each Explain paragraph.** One tap-to-answer true/false question under a paragraph; the next paragraph opens after an answer (right or wrong, with a one-line why). Schema change: optional `quickCheck` per paragraph (Ian approves, both AIs told). About 2 sessions.
 39. **Tappable Picture.** Tap a part of the diagram (browser, server, box) to see its name and one-line meaning. Needs a way to name parts in the SVG (for example `data-part` ids) plus a short text list in the lesson. Schema change, Ian approves. About 2 sessions.
 40. **Moving pictures (animated, step-by-step diagrams).** Show how it works, like a short clip, but made of plain SVG and CSS: tap "Next" and the request arrow travels browser → server → database, a value drops into the variable box, the ▶ line moves. No video files, no library; works in both themes and both languages. Start with one diagram (unit 1) to see the effort. Ian decides after items 38–39. Real video clips are not planned: big files, hard to update, one clip per language.
-41. **Refresher course, before job applications (Ian asked Dec 9, 2026).** One "Refresher" card: about 10 mixed, no-hints questions taken from the `check` questions of finished lessons plus their "Words to know", in a new mix each time. At the end: the score, and a "Review these" list of the lessons with wrong answers, each with an Open button. No schema change, no new lesson files. Place after item 37 so it also covers the toolkit lessons. Real job posts (Ian pastes the "missing skills" from a job post check) can decide which lessons it favours. About 1–2 sessions.
+41. **(done)** **Refresher course, before job applications (Ian asked Dec 9, 2026).** One "Refresher" card: about 10 mixed, no-hints questions taken from the `check` questions of finished lessons plus their "Words to know", in a new mix each time. At the end: the score, and a "Review these" list of the lessons with wrong answers, each with an Open button. No schema change, no new lesson files. Place after item 37 so it also covers the toolkit lessons. Real job posts (Ian pastes the "missing skills" from a job post check) can decide which lessons it favours. About 1–2 sessions.
 
 **Order Ian chose (Dec 6, 2026):** 33 → 34 → 35 → 31 → 19 → 20 → 36 → 37. Items 38–40: Ian approved them in principle on Dec 6, 2026 ("magagawa yan, I'll approve it"); goal: the app keeps feeling new when he comes back. Place them after 37 unless Ian moves them; each schema change is still shown to Ian before it is made.
 
@@ -147,12 +147,12 @@ A (1–3) → B (4–7) → C (8–13) → D (14–15) → E (16–18, start ite
 
 From a PH job market scan (kept private, not in this repo) and plans by hakbang-architect and Gemini. Lessons are written by Gemini inside Hakbang. Real setups (n8n workflow, API keys, MCP server, RAG bot) are practice projects in separate repos, because n8n, webhooks and calling APIs from the app are outside v1. Each lesson adds one new idea, basic first.
 
-- K1. Objects `{ key: value }` and the dot (`order.total`).
-- K2. Lists `[ ]`: `[0]` and `.length`.
-- K3. Loops.
+- K1. **(done)** Objects `{ key: value }` and the dot (`order.total`).
+- K2. **(done)** Lists `[ ]`: `[0]` and `.length`.
+- K3. **(done)** Loops.
 - K4. What is JSON? (objects and lists as plain text that can travel).
 - K5. Waiting with `async` / `await`.
-- K6. Status codes (200, 400, 401, 500) and `try` / `catch`.
+- K6. Two lessons (Ian approved the split, Dec 24, 2026): status codes (200, 400, 401, 500), then `try` / `catch`.
 - K7. Secrets in `.env` (shared with the item 37 toolkit column).
 - K8. APIs, 3 lessons: GET vs POST; reading a JSON reply; API keys and headers.
 - K9. Webhooks: polling vs a doorbell.
@@ -168,10 +168,10 @@ Each session takes the next unfinished step here. Lessons (Gemini) and app work 
 
 Shortened on Dec 10, 2026 (Ian: "park na lang"): only job skills stay. Items 19, 20, 29, 32, 38–40, the Python bridge and the extra K8–K13 lessons are parked in `docs/later-ideas.md`, not deleted.
 
-1. Item 4: README "What I learned" (job-ready pass; Ian answers 3 questions in his own words) + check the Milestone 1 list.
-2. K1 → K2 → K3 (the missing JS basics).
+1. Item 4: README "What I learned" (job-ready pass; Ian answers 3 questions in his own words) **(done)** + check the Milestone 1 list (still open).
+2. **(done)** K1 → K2 → K3 (the missing JS basics).
    **Apply checkpoint:** after steps 1–2, Claude tells Ian he can start applying to junior roles. Learning continues in parallel.
 3. Item 36 (practice questions per lesson).
 4. Item 37 toolkit column, together with K4 → K7. Git and npm lessons come first: since Dec 23, 2026 Claude runs those commands, so Hakbang is where Ian learns them.
 5. K8 → K13, one lesson each.
-6. Item 41 refresher.
+6. **(done)** Item 41 refresher.
