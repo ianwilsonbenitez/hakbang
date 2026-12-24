@@ -89,7 +89,7 @@ Where progress goes:
 
 | File | What it is |
 | --- | --- |
-| `content/lessons/*.json` | 16 lessons, one file each. Format is in `docs/lesson-schema.md`. The unit number is not the order; `SKILL_NODES` is. |
+| `content/lessons/*.json` | 18 lessons, one file each. Format is in `docs/lesson-schema.md`. The unit number is not the order; `SKILL_NODES` is. |
 | `docs/diagrams/*.svg` | One picture per lesson. Uses `currentColor` so it follows the theme. |
 
 ## What is saved in the browser (localStorage)

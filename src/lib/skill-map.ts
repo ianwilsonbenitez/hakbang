@@ -126,9 +126,9 @@ export const SKILL_NODES: SkillNode[] = [
   },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
   // The tools behind every session (item 37). Git first, because the others build on commits.
-  { id: 'toolkit-git', column: 'toolkit', titleKey: 'nodeToolkitGit', lessonId: null },
+  { id: 'toolkit-git', column: 'toolkit', titleKey: 'nodeToolkitGit', lessonId: 'unit-14-git-commit' },
   { id: 'toolkit-github', column: 'toolkit', titleKey: 'nodeToolkitGithub', lessonId: null },
-  { id: 'toolkit-npm', column: 'toolkit', titleKey: 'nodeToolkitNpm', lessonId: null },
+  { id: 'toolkit-npm', column: 'toolkit', titleKey: 'nodeToolkitNpm', lessonId: 'unit-15-npm-scripts' },
   { id: 'toolkit-testing', column: 'toolkit', titleKey: 'nodeToolkitTesting', lessonId: null },
 ]
 
