@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-label="How JSON travels and becomes a JavaScript object: Step 1 shows plain JSON text { &quot;total&quot;: 250 } where every key needs double quotes and the dot gives undefined. An arrow labeled JSON.parse(jsonText) turns it into Step 2, a real JavaScript object { total: 250 } in order. A second arrow shows order.total giving 250. A bottom box notes that JSON also works for lists like [&quot;rice&quot;, &quot;egg&quot;].">
+  <title>How JSON travels and becomes a JavaScript object: Step 1 shows plain JSON text { "total": 250 } where every key needs double quotes and the dot gives undefined. An arrow labeled JSON.parse(jsonText) turns it into Step 2, a real JavaScript object { total: 250 } in order. A second arrow shows order.total giving 250. A bottom box notes that JSON also works for lists like ["rice", "egg"].</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Header -->
+    <text x="180" y="28" text-anchor="middle" font-size="15" font-weight="700">JSON: data that can travel</text>
+    <text x="180" y="46" text-anchor="middle" font-size="12" opacity="0.82">Plain text for files and servers</text>
+
+    <!-- Step 1: Plain JSON text -->
+    <rect x="20" y="58" width="320" height="84" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="180" y="80" text-anchor="middle" font-size="12" font-weight="600">1. JSON text (in a .json file or message)</text>
+    <text x="180" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">{ "total": 250 }</text>
+    <text x="180" y="128" text-anchor="middle" font-size="11.5" opacity="0.85">Keys need double quotes · dot gives undefined</text>
+
+    <!-- Arrow 1: JSON.parse -->
+    <line x1="80" y1="146" x2="80" y2="180" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="74,173 80,181 86,173" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="98" y="168" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">JSON.parse(jsonText)</text>
+
+    <!-- Step 2: Real JavaScript object -->
+    <rect x="20" y="186" width="320" height="84" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.95" stroke-width="2" />
+    <text x="180" y="208" text-anchor="middle" font-size="12" font-weight="600">2. Real JavaScript object (order)</text>
+    <text x="180" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">{ total: 250 }</text>
+    <text x="180" y="256" text-anchor="middle" font-size="11.5" opacity="0.85">Live box with slots · dot works now</text>
+
+    <!-- Arrow 2: Dot lookup -->
+    <line x1="80" y1="274" x2="80" y2="306" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <polyline points="74,299 80,307 86,299" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="98" y="295" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">order.total  →  250</text>
+
+    <!-- Bottom note: Lists in JSON -->
+    <rect x="20" y="314" width="320" height="62" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="180" y="338" text-anchor="middle" font-size="12" font-weight="600">JSON also works for lists:</text>
+    <text x="180" y="360" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">["rice", "egg"]</text>
+  </g>
+</svg>

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-16-what-is-json",
+  "unit": 16,
+  "title": {
+    "en": "JSON: data that can travel",
+    "tl": "JSON: data na pwedeng ipadala"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-16-what-is-json.svg",
+    "alt": {
+      "en": "Diagram showing how JSON travels and becomes an object: Step 1 is plain JSON text { \"total\": 250 } where keys need double quotes and the dot gives undefined. JSON.parse(jsonText) turns it into Step 2, a real JavaScript object { total: 250 } in order, so order.total gives 250. A bottom box notes that JSON also works for lists like [\"rice\", \"egg\"].",
+      "tl": "Diagram na nagpapakita kung paano naglalakbay ang JSON at nagiging object: Step 1 ang plain JSON text na { \"total\": 250 } kung saan kailangan ng double quotes sa keys at undefined ang bigay ng dot. Ginagawa itong Step 2 ng JSON.parse(jsonText), isang totoong JavaScript object na { total: 250 } sa order, kaya 250 ang order.total. Ipinapakita sa ibaba na gumagana rin ang JSON para sa lists gaya ng [\"rice\", \"egg\"]."
+    }
+  },
+  "explain": [
+    {
+      "en": "{ \"total\": 250 } or [\"rice\", \"egg\"] is JSON: an object or list written as plain text. Apps use JSON text to save data in a .json file or send it between a browser and a server.",
+      "tl": "JSON ang { \"total\": 250 } o [\"rice\", \"egg\"]: isang object o list na nakasulat bilang plain text. Gumagamit ang mga app ng JSON text para mag-save ng data sa .json file o magpadala nito sa pagitan ng browser at server."
+    },
+    {
+      "en": "In JSON, { \"total\": 250, \"paid\": true } puts double quotes around every key name, not just text values. Numbers like 250 and true/false stay without quotes, and forgetting quotes on a key breaks the JSON.",
+      "tl": "Sa JSON, nilalagyan ng double quotes sa { \"total\": 250, \"paid\": true } ang bawat key name, hindi lang ang text values. Walang quotes pa rin ang numbers gaya ng 250 at true/false, at masisira ang JSON kapag nakalimutan ang quotes sa key."
+    },
+    {
+      "en": "If jsonText holds { \"total\": 250 }, then jsonText.total gives undefined, not 250. Because JSON is still plain text and not an object yet, the dot cannot read slots inside it.",
+      "tl": "Kapag hawak ng jsonText ang { \"total\": 250 }, undefined ang ibibigay ng jsonText.total, hindi 250. Dahil plain text pa lang ang JSON at hindi pa object, hindi mababasa ng dot ang mga slot sa loob nito."
+    },
+    {
+      "en": "let order = JSON.parse(jsonText) turns JSON text back into a real object or list. After JSON.parse runs, the dot works again, so order.total gives back 250.",
+      "tl": "Ibinabalik ng let order = JSON.parse(jsonText) ang JSON text para maging totoong object o list. Pagkatapos tumakbo ng JSON.parse, gagana na ulit ang dot, kaya 250 ang ibibigay ng order.total."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "JSON",
+      "en": "A plain-text format for writing an object or a list so it can be saved in a file or sent between a browser and a server.",
+      "tl": "Isang plain-text format sa pagsulat ng object o list para mai-save sa file o maipadala sa pagitan ng browser at server."
+    },
+    {
+      "term": "JSON.parse",
+      "en": "A built-in JavaScript helper that turns plain-text data back into a usable object or list so the dot works on it.",
+      "tl": "Isang built-in na helper sa JavaScript na nagbabalik ng plain-text data para maging magagamit na object o list nang gumana ang dot."
+    },
+    {
+      "term": ".json file",
+      "en": "A saved document on a computer that holds an object or list as plain text, with double quotes around every key name.",
+      "tl": "Isang naka-save na dokumento sa computer na may lamang object o list bilang plain text, kung saan may double quotes ang bawat key name."
+    },
+    {
+      "term": "plain text",
+      "en": "Just characters written in a row, like a message on paper—not a live object that you can read with a dot.",
+      "tl": "Mga karakter lang na magkakasunod, parang sulat sa papel—hindi live na object na mababasa agad gamit ang dot."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "A booking app wants to send a customer's slot to the server as JSON. Which one is valid JSON?",
+      "tl": "Gusto ng isang booking app na magpadala ng slot ng customer sa server bilang JSON. Alin sa mga ito ang valid na JSON?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "{ seats: \"2\", \"confirmed\": true }",
+          "tl": "{ seats: \"2\", \"confirmed\": true }"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "{ \"seats\": 2, \"confirmed\": true }",
+          "tl": "{ \"seats\": 2, \"confirmed\": true }"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "{ \"seats\": 2, confirmed: \"true\" }",
+          "tl": "{ \"seats\": 2, confirmed: \"true\" }"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "In JSON, every key name must have double quotes, while numbers like 2 and true/false stay without quotes. Only { \"seats\": 2, \"confirmed\": true } puts double quotes on both key names.",
+      "tl": "Sa JSON, kailangan ng double quotes ang bawat key name, habang walang quotes ang numbers gaya ng 2 at true/false. Ang { \"seats\": 2, \"confirmed\": true } lang ang may double quotes sa parehong key name."
+    }
+  },
+  "exercise": {
+    "prompt": {
+      "en": "Fill in the blank to turn jsonText into a real object stored in sample, so line 3 can read sample.status.",
+      "tl": "Punan ang patlang para gawing totoong object ang jsonText sa loob ng sample, nang mabasa ng line 3 ang sample.status."
+    },
+    "code": "function getSampleStatus(jsonText) {\n  let sample = ____\n  return sample.status\n}",
+    "acceptedAnswers": [
+      "JSON.parse(jsonText)"
+    ],
+    "hints": [
+      {
+        "en": "Use the built-in helper that turns JSON text back into a JavaScript object.",
+        "tl": "Gamitin ang built-in helper na nagbabalik ng JSON text para maging JavaScript object."
+      },
+      {
+        "en": "Write JSON.parse with the input variable name inside round brackets ( ).",
+        "tl": "Isulat ang JSON.parse at ilagay ang input variable name sa loob ng round brackets ( )."
+      },
+      {
+        "en": "Type JSON.parse(jsonText) in the blank.",
+        "tl": "I-type ang JSON.parse(jsonText) sa patlang."
+      }
+    ]
+  },
+  "bugCheck": {
+    "prompt": {
+      "en": "This cafe-item.json file should save a drink's name, price, and whether it is available, so JSON.parse can read it without failing. Tap the line with the bug.",
+      "tl": "Dapat i-save ng cafe-item.json file na ito ang pangalan ng inumin, presyo, at kung available ito, para mabasa ito ng JSON.parse nang hindi nagfe-fail. Pindutin ang line na may bug."
+    },
+    "code": "{\n  \"item\": \"Iced Coffee\",\n  price: 120,\n  \"available\": true\n}",
+    "bugLine": 3,
+    "why": {
+      "en": "Line 3 writes the key price without double quotes, which makes JSON.parse fail on this file. Every key name in JSON needs double quotes, so line 3 should be \"price\": 120, instead.",
+      "tl": "Walang double quotes ang key na price sa line 3, kaya nagfe-fail ang JSON.parse sa file na ito. Kailangan ng double quotes ang bawat key name sa JSON, kaya dapat \"price\": 120, ang nakasulat sa line 3."
+    }
+  },
+  "practice": [
+    {
+      "question": {
+        "en": "A lab app wants to save a checklist object into a .json file. Why does it turn the object into JSON first?",
+        "tl": "Gusto ng isang lab app na i-save ang isang checklist object sa isang .json file. Bakit nito ginagawang JSON muna ang object?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Because a .json file stores plain text, and JSON writes data as text",
+            "tl": "Dahil plain text ang laman ng .json file, at text ang JSON"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Because JSON makes all the numbers inside the checklist run much faster",
+            "tl": "Dahil pinapabilis ng JSON ang takbo ng mga number sa checklist"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Because JSON automatically checks whether every number inside is above 0",
+            "tl": "Dahil kusa nitong chine-check kung lampas sa 0 ang bawat number"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "JSON writes an object or list as plain text so it can be saved in a .json file or sent between a browser and a server.",
+        "tl": "Isinusulat ng JSON ang object o list bilang plain text para mai-save ito sa .json file o maipadala sa pagitan ng browser at server."
+      }
+    },
+    {
+      "question": {
+        "en": "A store sends a list of three snacks to a server. Which one is valid JSON?",
+        "tl": "Nagpapadala ang isang tindahan ng list ng tatlong meryenda sa server. Alin dito ang valid na JSON?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "[chips, nuts, cake]",
+            "tl": "[chips, nuts, cake]"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "[\"chips\", \"nuts\", \"cake\"]",
+            "tl": "[\"chips\", \"nuts\", \"cake\"]"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "{ snacks: [\"chips\", \"nuts\"] }",
+            "tl": "{ snacks: [\"chips\", \"nuts\"] }"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "JSON can be a list or an object written as plain text, with double quotes around every text item and every key name. [\"chips\", \"nuts\", \"cake\"] follows those rules.",
+        "tl": "Pwedeng maging list o object ang JSON bilang plain text, na may double quotes sa bawat text item at key name. Sumusunod sa rules na ito ang [\"chips\", \"nuts\", \"cake\"]."
+      }
+    },
+    {
+      "question": {
+        "en": "A delivery app receives jsonText holding { \"fee\": 80, \"paid\": true }. Without running JSON.parse first, what does jsonText.fee give back?",
+        "tl": "Nakatanggap ang delivery app ng jsonText na may lamang { \"fee\": 80, \"paid\": true }. Kapag hindi muna pinatakbo ang JSON.parse, ano ang ibibigay ng jsonText.fee?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "80, because the dot always finds numbers inside text",
+            "tl": "80, dahil laging nakikita ng dot ang number sa text"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"80\", because JSON turns every number into text",
+            "tl": "\"80\", dahil ginagawang text ng JSON ang number"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "undefined, because the dot cannot read plain text",
+            "tl": "undefined, dahil hindi mabasa ng dot ang plain text"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Before JSON.parse runs, jsonText is still plain text and not an object yet, so jsonText.fee gives back undefined.",
+        "tl": "Bago tumakbo ang JSON.parse, plain text pa lang ang jsonText at hindi pa object, kaya undefined ang ibinabalik ng jsonText.fee."
+      }
+    },
+    {
+      "question": {
+        "en": "rawText holds { \"tubes\": 4, \"urgent\": false }. After let req = JSON.parse(rawText), what does req.tubes give back?",
+        "tl": "Hawak ng rawText ang { \"tubes\": 4, \"urgent\": false }. Pagkatapos ng let req = JSON.parse(rawText), ano ang ibibigay ng req.tubes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "undefined, because req is still plain JSON text",
+            "tl": "undefined, dahil plain JSON text pa rin ang req"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4, because JSON.parse turned rawText into an object",
+            "tl": "4, dahil ginawang object ng JSON.parse ang rawText"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"tubes\", because the dot returns the key name itself",
+            "tl": "\"tubes\", dahil ang key name mismo ang balik ng dot"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "JSON.parse(rawText) turns the JSON text into the object { tubes: 4, urgent: false }, so req.tubes reads the number 4.",
+        "tl": "Ginagawa ng JSON.parse(rawText) ang JSON text na object na { tubes: 4, urgent: false }, kaya binabasa ng req.tubes ang number na 4."
+      }
+    },
+    {
+      "question": {
+        "en": "savedText holds { \"level\": 5, \"coins\": 90 }. You want to turn savedText into a real object stored in player so player.coins works. Which line does that?",
+        "tl": "Hawak ng savedText ang { \"level\": 5, \"coins\": 90 }. Gusto mong gawing totoong object ang savedText sa loob ng player para gumana ang player.coins. Aling linya ang tama?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "let player = JSON.parse(savedText)",
+            "tl": "let player = JSON.parse(savedText)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "let player = savedText.parse(JSON)",
+            "tl": "let player = savedText.parse(JSON)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "let player = JSON.object(savedText)",
+            "tl": "let player = JSON.object(savedText)"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "JSON.parse(savedText) turns the JSON text into a real JavaScript object, and let player = stores it in player so player.coins gives 90.",
+        "tl": "Ginagawang totoong JavaScript object ng JSON.parse(savedText) ang JSON text, at itinatabi ito ng let player = sa player para magbigay ng 90 ang player.coins."
+      }
+    }
+  ],
+  "check": [
+    {
+      "question": {
+        "en": "Look at getDeliveryFee(jsonText) above. What does it return when jsonText holds { \"total\": 620 }?",
+        "tl": "Tingnan ang getDeliveryFee(jsonText) sa itaas. Ano ang ire-return nito kapag hawak ng jsonText ang { \"total\": 620 }?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "50, because JSON text always fails the >= 500 check",
+            "tl": "50, dahil laging fail ang JSON text sa >= 500 check"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because order.total is 620 and 620 >= 500",
+            "tl": "0, dahil 620 ang order.total at 620 >= 500"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "undefined, because JSON.parse removes the total slot",
+            "tl": "undefined, dahil tinatanggal ng JSON.parse ang total"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Line 2 turns { \"total\": 620 } into the object { total: 620 }. Then 620 >= 500 is true, so line 4 returns 0.",
+        "tl": "Ginagawa ng line 2 ang { \"total\": 620 } na object na { total: 620 }. True ang 620 >= 500, kaya 0 ang nire-return ng line 4."
+      }
+    },
+    {
+      "question": {
+        "en": "In getDeliveryFee(jsonText) above, what happens if you remove line 2 and write if (jsonText.total >= 500)?",
+        "tl": "Sa getDeliveryFee(jsonText) sa itaas, ano ang mangyayari kung tatanggalin ang line 2 at gagawing if (jsonText.total >= 500)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "jsonText.total gives undefined, because jsonText is still plain text",
+            "tl": "undefined ang jsonText.total, dahil plain text pa lang ang jsonText"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "jsonText.total still reads the number, because the dot reads JSON text",
+            "tl": "Mababasa pa rin ang number, dahil nakakabasa ng JSON text ang dot"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "jsonText.total returns \"total\", because the dot reads the quoted key name",
+            "tl": "\"total\" ang ibibigay nito, dahil binabasa ng dot ang key name na may quotes"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Without JSON.parse, jsonText is still plain text, not an object. The dot cannot read slots inside plain text, so jsonText.total gives undefined.",
+        "tl": "Kapag walang JSON.parse, plain text pa lang ang jsonText at hindi pa object. Hindi mababasa ng dot ang mga slot sa plain text, kaya undefined ang jsonText.total."
+      }
+    },
+    {
+      "question": {
+        "en": "A lab saves a sample record in sample.json. Which one is valid JSON?",
+        "tl": "Nagse-save ang isang lab ng sample record sa sample.json. Alin dito ang valid na JSON?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "{ code: \"S-09\", \"checked\": \"true\" }",
+            "tl": "{ code: \"S-09\", \"checked\": \"true\" }"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "{ \"code\": \"S-09\", checked: \"true\" }",
+            "tl": "{ \"code\": \"S-09\", checked: \"true\" }"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "{ \"code\": \"S-09\", \"checked\": true }",
+            "tl": "{ \"code\": \"S-09\", \"checked\": true }"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "In JSON, every key name must have double quotes, while true/false stays without quotes. Only { \"code\": \"S-09\", \"checked\": true } puts double quotes on both keys.",
+        "tl": "Sa JSON, kailangan ng double quotes ang bawat key name, habang walang quotes ang true/false. Ang { \"code\": \"S-09\", \"checked\": true } lang ang may double quotes sa parehong key."
+      }
+    }
+  ],
+  "tracer": {
+    "code": "function getDeliveryFee(jsonText) {\n  let order = JSON.parse(jsonText)\n  if (order.total >= 500) {\n    return 0\n  } else {\n    return 50\n  }\n}",
+    "predict": {
+      "question": {
+        "en": "Before stepping: jsonText holds { \"total\": 250 }. What number does getDeliveryFee return?",
+        "tl": "Bago i-step: hawak ng jsonText ang { \"total\": 250 }. Anong number ang ire-return ng getDeliveryFee?"
+      },
+      "answer": {
+        "en": "50, because JSON.parse turns the text into { total: 250 }, 250 >= 500 is false, so line 4 is skipped and line 6 returns 50.",
+        "tl": "50, dahil ginagawang { total: 250 } ng JSON.parse ang text, false ang 250 >= 500, kaya nilalaktawan ang line 4 at 50 ang ire-return ng line 6."
+      }
+    },
+    "steps": [
+      {
+        "line": 1,
+        "vars": {
+          "jsonText": "{ \"total\": 250 }"
+        },
+        "note": {
+          "en": "getDeliveryFee starts with jsonText holding plain JSON text: { \"total\": 250 }. It is still text, not an object yet.",
+          "tl": "Nagsimula ang getDeliveryFee na hawak ng jsonText ang plain JSON text: { \"total\": 250 }. Text pa lang ito, hindi pa object."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "jsonText": "{ \"total\": 250 }",
+          "order": "{ total: 250 }"
+        },
+        "note": {
+          "en": "Line 2 runs JSON.parse(jsonText) and stores the real object { total: 250 } inside order. Now the dot can read order.total.",
+          "tl": "Pinapatakbo ng line 2 ang JSON.parse(jsonText) at itinatabi ang totoong object na { total: 250 } sa order. Mababasa na ngayon ng dot ang order.total."
+        }
+      },
+      {
+        "line": 3,
+        "vars": {
+          "jsonText": "{ \"total\": 250 }",
+          "order": "{ total: 250 }"
+        },
+        "condition": "250 >= 500 → false",
+        "skippedLines": [
+          4
+        ],
+        "note": {
+          "en": "Line 3 reads order.total (250) and checks 250 >= 500. Because that is false, line 4 is skipped.",
+          "tl": "Binabasa ng line 3 ang order.total (250) at chine-check ang 250 >= 500. Dahil false ito, nilalaktawan ang line 4."
+        }
+      },
+      {
+        "line": 6,
+        "vars": {
+          "jsonText": "{ \"total\": 250 }",
+          "order": "{ total: 250 }"
+        },
+        "skippedLines": [
+          4
+        ],
+        "note": {
+          "en": "Inside else, line 6 runs and returns 50 as the delivery fee.",
+          "tl": "Sa loob ng else, tumatakbo ang line 6 at nagre-return ng 50 bilang delivery fee."
+        }
+      }
+    ]
+  }
+}
