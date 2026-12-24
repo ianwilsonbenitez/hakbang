@@ -28,8 +28,8 @@
       "tl": "Ang pagpindot ng \"Save\" ay nagpapadala ng request mula browser papuntang server. Ang \"Saved!\" na bumabalik ang response."
     },
     {
-      "en": "In code on the server, if (verified === true) runs the lines inside { } only when the check in round brackets ( ) is true. When it is false, those lines are skipped.",
-      "tl": "Sa code sa server, pinatatakbo ng if (verified === true) ang mga linya sa loob ng { } kapag true ang check sa loob ng round brackets ( ). Kapag false ito, nilalaktawan ang mga linyang iyon."
+      "en": "On the server, if (verified === true) runs { } only when the check in ( ) is true, and skips it when false. A ; at the end of a line simply marks the end of an instruction.",
+      "tl": "Sa server, pinatatakbo ng if (verified === true) ang { } kapag true ang check sa ( ), at nilalaktawan kapag false. Ang ; sa dulo ng linya ay palatandaan lang na tapos na ang isang instruction."
     }
   ],
   "glossary": [
@@ -145,6 +145,178 @@
       "tl": "Isang = lang ang gamit sa line 2, kaya pinapalitan nito ng true ang verified imbes na i-check ito. Dapat === ang gamit (if (verified === true)) para i-compare lang ang values nang hindi sila binabago."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "You open an online grocery app in Chrome on your phone and see buttons and product photos. Which part of the web app is Chrome?",
+        "tl": "Binuksan mo ang isang online grocery app sa Chrome ng phone mo at nakikita mo ang mga button at litrato. Aling bahagi ng web app ang Chrome?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The database, which keeps all permanent store records",
+            "tl": "Ang database, na nagtatago ng permanenteng records"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The server, which checks every order rule",
+            "tl": "Ang server, na nagche-check ng rules"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The browser, which shows screens and buttons",
+            "tl": "Ang browser, na nagpapakita ng screen at buttons"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Chrome is the browser on your device—it shows screens, forms, and buttons, and sends your actions to the server.",
+        "tl": "Ang Chrome ang browser sa device mo—nagpapakita ito ng screens, forms, at buttons, at nagpapadala ng ginawa mo sa server."
+      }
+    },
+    {
+      "question": {
+        "en": "In a clinic app, you type your name and tap \"Check Schedule\". What is the message sent from your phone to the server?",
+        "tl": "Sa isang clinic app, nag-type ka ng pangalan at pinindot ang \"Check Schedule\". Ano ang tawag sa mensaheng ipinadala ng phone mo papuntang server?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A request from the browser to the server",
+            "tl": "Isang request mula browser papuntang server"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A response from the server to the browser",
+            "tl": "Isang response mula server pabalik sa browser"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A database inside your phone screen",
+            "tl": "Isang database sa loob ng phone mo"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "When you tap a button to ask the server for data or to save something, the browser sends a request to the server.",
+        "tl": "Kapag pumindot ka ng button para humingi ng data o mag-save, nagpapadala ng request ang browser papunta sa server."
+      }
+    },
+    {
+      "question": {
+        "en": "A voucher app only allows a promo code once per user. Where must that rule be checked so nobody can cheat?",
+        "tl": "Isang beses lang pwedeng gamitin ng bawat user ang promo code sa voucher app. Saan dapat i-check ang rule na ito para walang makalusot?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only in the browser, by hiding buttons",
+            "tl": "Sa browser lang, sa pagtago ng button"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "On the server, before saving in the database",
+            "tl": "Sa server, bago ito i-save sa database"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "On your phone screen, without asking the server",
+            "tl": "Sa screen ng phone lang, nang walang server"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The browser does not enforce rules. The server must check whether the user already used the code before saving to the database.",
+        "tl": "Hindi ang browser ang nagpapatupad ng rules. Dapat i-check muna ng server kung nagamit na ng user ang code bago mag-save sa database."
+      }
+    },
+    {
+      "question": {
+        "en": "A librarian adds a new book on a desktop computer. Minutes later, a coworker sees that book on a tablet. Where is that book saved?",
+        "tl": "Nagdagdag ang librarian ng bagong libro sa desktop computer. Makalipas ang ilang minuto, nakita ito ng katrabaho niya sa tablet. Saan naka-save ang librong iyon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Inside the desktop's browser tabs only",
+            "tl": "Sa loob lang ng browser tab ng desktop"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Inside a request that never reached the server",
+            "tl": "Sa isang request na hindi pa umabot sa server"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Inside the shared database used by the server",
+            "tl": "Sa iisang shared database na gamit ng server"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "The server saved the book in the one shared database, so any other device asking the server sees the updated record.",
+        "tl": "Na-save ng server ang libro sa iisang shared database, kaya makikita agad ito ng ibang device kapag nagtanong sa server."
+      }
+    },
+    {
+      "question": {
+        "en": "A server checks if (isPaid === true). When the check is true it returns \"Ship order\", and when it is false it returns \"Wait for payment\". If isPaid is false, what is the response?",
+        "tl": "Chine-check ng server ang if (isPaid === true). Kapag true ang check, \"Ship order\" ang ire-return, at kapag false, \"Wait for payment\". Kung false ang isPaid, ano ang response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Wait for payment\", because false === true is false",
+            "tl": "\"Wait for payment\", dahil false ang false === true"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Ship order\", because if always runs before checking it",
+            "tl": "\"Ship order\", dahil laging tumatakbo muna ang if block"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because the server returns the === check",
+            "tl": "false, dahil ibinabalik ng server ang === check"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "false === true is false, so the server skips the if block and returns \"Wait for payment\" as the response.",
+        "tl": "False ang false === true, kaya nilalaktawan ng server ang if block at \"Wait for payment\" ang ire-return bilang response."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

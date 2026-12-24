@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Code is simply a list of step-by-step instructions written for a computer, much like a recipe for coffee or rice. Normally, the computer reads your instructions from TOP TO BOTTOM, one line at a time, in exact order—later lessons show ways to skip lines.",
-      "tl": "Ang code ay simpleng listahan ng sunod-sunod na instructions para sa computer, parang recipe ng kape o sinaing. Karaniwan, binabasa ng computer ang instructions mula TAAS PABABA, paisa-isang linya, sa eksaktong ayos—sa mga susunod na lesson, makikita mo kung paano nilalaktawan ang ilang linya."
+      "en": "Code is a list of step-by-step instructions for a computer, like a recipe for coffee or rice. The computer reads it from TOP TO BOTTOM, one line at a time. Later lessons show ways to skip lines.",
+      "tl": "Ang code ay listahan ng sunod-sunod na instructions para sa computer, parang recipe ng kape o sinaing. Binabasa ito ng computer mula TAAS PABABA, paisa-isang linya. Sa mga susunod na lesson, makikita mo kung paano nilalaktawan ang ilang linya."
     },
     {
-      "en": "Every line of code gets a line number starting at 1 (line 1, line 2, line 3, and so on), so you can point to an exact line—or spot a bug (a mistake in the steps). In Hakbang's code tracer, the ▶ arrow points at the line the computer is reading right now, normally moving down one line each time you step. The table next to the code shows what the computer is holding after the ▶ line has run—in this first tracer, the kitchen items are just a picture to help you see it before the next lesson.",
-      "tl": "May line number ang bawat linya ng code na nagsisimula sa 1 (line 1, line 2, line 3, at tuloy-tuloy), para madaling ituro ang eksaktong linya—o makahanap ng bug (mali sa mga hakbang). Sa code tracer ng Hakbang, itinuturo ng ▶ arrow ang linya na binabasa ng computer ngayon, na karaniwang bumababa nang paisa-isang linya bawat step mo. Ipinapakita ng table sa tabi ng code kung ano ang hawak ng computer pagkatapos tumakbo ng ▶ line—sa unang tracer na ito, picture lang ang mga gamit sa kusina para mas madali mong makita bago ang susunod na lesson."
+      "en": "In a 3-line recipe, the top line is line 1, then come line 2 and line 3. Line numbers start at 1 and help you point to a bug (a mistake), such as a step on the wrong line.",
+      "tl": "Sa isang 3-line na recipe, ang pinakataas ay line 1, sunod ang line 2 at line 3. Sa 1 nagsisimula ang line number, at tumutulong itong ituro ang bug (mali), gaya ng step na nasa maling linya."
+    },
+    {
+      "en": "In the tracer, a screen for walking through code, ▶ points at the current line. Tap Step to move it from line 1 to line 2. The table shows what the computer holds after that line runs.",
+      "tl": "Sa tracer, isang screen para isa-isahin ang code, nakaturo ang ▶ sa kasalukuyang linya. I-tap ang Step para lumipat ito mula line 1 papuntang line 2. Ipinapakita ng table ang hawak ng computer pagkatapos tumakbo ang linyang iyon."
     },
     {
       "en": "On Hakbang's skill map, each lesson has 3 small dots called pips that track your progress. Pip 1 (Level 1) means Understands, Pip 2 (Level 2) means Builds with AI, and Pip 3 (Level 3) means Debugs and explains alone.",
       "tl": "Sa skill map ng Hakbang, may 3 maliliit na tuldok na tinatawag na pips ang bawat lesson para makita ang progress mo. Ang Pip 1 (Level 1) ay Understands, ang Pip 2 (Level 2) ay Builds with AI, at ang Pip 3 (Level 3) ay Debugs and explains alone."
-    },
-    {
-      "en": "You do not need to memorize anything here. Each short lesson starts with a picture, explains one small idea in plain words, lets you step through lines in the tracer, and ends with a 3-question check so the idea sticks.",
-      "tl": "Hindi mo kailangang mag-memorize dito. Nagsisimula ang bawat maikling lesson sa isang picture, nagpapaliwanag ng isang maliit na ideya sa simpleng salita, hinahayaan kang i-step ang mga linya sa tracer, at nagtatapos sa 3-question check para tumatak ang ideya."
     }
   ],
   "glossary": [
@@ -105,6 +105,178 @@
       "tl": "Sinasabi ng line 1 na kainin na ang kanin kahit hindi pa nahuhugasan o naluluto ang bigas. Dahil mula taas pababa magbasa ang computer, dapat nasa pinakababa ang pagkain pagkatapos i-on ang rice cooker."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A short recipe has 4 lines: Wash hands, Slice mango, Put in bowl, Serve cold. What line number does \"Wash hands\" get?",
+        "tl": "May 4 linya ang isang maikling recipe: Wash hands, Slice mango, Put in bowl, Serve cold. Anong line number ang makukuha ng \"Wash hands\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Line 0, because computers always start line numbers at 0",
+            "tl": "Line 0, dahil laging sa 0 nagsisimula ang line number"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Line 4, because numbering starts at the bottom",
+            "tl": "Line 4, dahil mula sa ibaba ang bilang ng linya"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Line 1, because line numbers start at 1 from the top",
+            "tl": "Line 1, dahil sa 1 nagsisimula ang mga line number"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Line numbers count from the top starting at 1, so the first instruction (\"Wash hands\") is line 1.",
+        "tl": "Nagsisimula sa 1 ang bilang ng mga linya mula sa itaas, kaya line 1 ang unang instruction (\"Wash hands\")."
+      }
+    },
+    {
+      "question": {
+        "en": "A laundry list has line 1: Put clothes in tub, line 2: Add soap, line 3: Rinse with water. The ▶ arrow points to line 3. Which step is the computer reading now?",
+        "tl": "May listahan ng paglalaba: line 1: Put clothes in tub, line 2: Add soap, line 3: Rinse with water. Nakaturo ang ▶ arrow sa line 3. Aling step ang binabasa ng computer ngayon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Add soap, because ▶ points one line ahead of now",
+            "tl": "Add soap, dahil isang linya ang lamang ng ▶ arrow"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rinse with water, because ▶ marks the current line",
+            "tl": "Rinse with water, dahil nasa line 3 ang ▶ ngayon"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Put clothes in tub, because line 1 always stays active",
+            "tl": "Put clothes in tub, dahil laging bukas ang line 1 dito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The ▶ arrow always points at the current line the computer is reading, so line 3 (Rinse with water) is running now.",
+        "tl": "Laging nakaturo ang ▶ arrow sa kasalukuyang linyang binabasa ng computer, kaya line 3 (Rinse with water) ang tumatakbo ngayon."
+      }
+    },
+    {
+      "question": {
+        "en": "A parcel guide has line 1: Pack item, line 2: Tape box, line 3: Write address. The ▶ arrow is on line 1. After you tap Step once, where does ▶ move?",
+        "tl": "May gabay sa pag-pack: line 1: Pack item, line 2: Tape box, line 3: Write address. Nasa line 1 ang ▶ arrow. Pagkatapos ng isang Step, saan lilipat ang ▶?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Line 2 (Tape box), one line down from line 1",
+            "tl": "Line 2 (Tape box), isang linya pababa mula 1"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Line 3 (Write address), straight to the end",
+            "tl": "Line 3 (Write address), diretso na sa dulo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Line 1 (Pack item), staying on the first line",
+            "tl": "Line 1 (Pack item), mananatili sa unang linya"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Normally, the computer reads top to bottom one line at a time, so tapping Step moves ▶ from line 1 down to line 2 (Tape box).",
+        "tl": "Karaniwan, mula taas pababa at paisa-isang linya magbasa ang computer, kaya pagpindot ng Step ay lilipat ang ▶ mula line 1 pababa sa line 2 (Tape box)."
+      }
+    },
+    {
+      "question": {
+        "en": "A teeth-brushing list has line 1: Put paste on brush, line 2: Rinse mouth, line 3: Brush teeth. Which line is a bug because it is too early?",
+        "tl": "May listahan ng pagsisipilyo: line 1: Put paste on brush, line 2: Rinse mouth, line 3: Brush teeth. Aling linya ang bug dahil masyadong maaga?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Line 1 (Put paste on brush), because paste goes at the end",
+            "tl": "Line 1 (Put paste on brush), dahil sa huli nilalagay ito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Line 3 (Brush teeth), because brushing is first",
+            "tl": "Line 3 (Brush teeth), dahil dapat ito ang mauna"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Line 2 (Rinse mouth), because you rinse at the end",
+            "tl": "Line 2 (Rinse mouth), dahil sa huli ang pagmumog"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Rinsing your mouth before brushing is out of order. Because instructions run top to bottom, line 2 (Rinse mouth) belongs after line 3 (Brush teeth).",
+        "tl": "Mali ang ayos kung magmumumog muna bago magsipilyo. Dahil mula taas pababa ang takbo ng instructions, dapat pagkatapos ng line 3 (Brush teeth) ang line 2 (Rinse mouth)."
+      }
+    },
+    {
+      "question": {
+        "en": "A tea tracer has line 1: Heat water, line 2: Drop teabag in cup. The ▶ arrow just moved to line 2. What does the table next to the code show?",
+        "tl": "May tea tracer: line 1: Heat water, line 2: Drop teabag in cup. Kakalipat lang ng ▶ arrow sa line 2. Ano ang ipinapakita ng table sa tabi ng code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only the final cup after every line has finished",
+            "tl": "Ang huling resulta lang pagkatapos ng lahat ng linya"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "What the computer holds after line 2 has run",
+            "tl": "Ang hawak ng computer pagkatapos tumakbo ng line 2"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Which line number has a bug in the steps",
+            "tl": "Kung aling line number ang may bug sa mga step"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "At each step, the side table shows what the computer holds right after the ▶ line (here, line 2) has run.",
+        "tl": "Sa bawat step, ipinapakita ng table ang hawak ng computer pagkatapos tumakbo ang linya kung saan nakaturo ang ▶ (dito, line 2)."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

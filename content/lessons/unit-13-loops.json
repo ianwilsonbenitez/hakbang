@@ -20,12 +20,12 @@
       "tl": "Inuulit ng for (let i = 0; i < items.length; i++) { ... } ang mga linya sa loob ng { } nang isang beses sa bawat puwesto ng list. Imbes na isulat isa-isa ang items[0], items[1], items[2], binibisita ng loop ang bawat posisyon para sa iyo."
     },
     {
-      "en": "let i = 0; i < items.length; i++ has three parts separated by ;: start i at 0, keep going while i < items.length, and i++ adds 1 (like i = i + 1, where + adds and - subtracts).",
-      "tl": "May tatlong bahagi na pinaghihiwalay ng ; ang let i = 0; i < items.length; i++: magsimula ng i sa 0, magpatuloy habang i < items.length, at nagdadagdag ng 1 ang i++ (gaya ng i = i + 1, kung saan + ang dagdag at - ang bawas)."
+      "en": "The ; sign splits let i = 0; i < items.length; i++ into three parts. Start i at 0. Keep going while i < items.length. After each round, i++ adds 1 to i, the same as i = i + 1.",
+      "tl": "Hinahati ng ; sign ang let i = 0; i < items.length; i++ sa tatlong bahagi. Magsimula ang i sa 0. Magpatuloy habang i < items.length. Pagkatapos ng bawat ikot, nagdadagdag ng 1 sa i ang i++, gaya ng i = i + 1."
     },
     {
-      "en": "Inside the loop, prices[i] reads prices[0] on round 1 and prices[1] on round 2. Writing count = count + 1 means: take the old count, add 1, and store it back in count.",
-      "tl": "Sa loob ng loop, binabasa ng prices[i] ang prices[0] sa unang ikot at prices[1] sa pangalawang ikot. Ang ibig sabihin ng count = count + 1 ay: kunin ang dating count, magdagdag ng 1, at i-store ito pabalik sa count."
+      "en": "In the list prices = [120, 80], prices[i] reads prices[0], then prices[1], as i grows. Another variable, count, starts at 0. Writing count = count + 1 takes the old number, adds 1, and stores it back.",
+      "tl": "Sa list na prices = [120, 80], binabasa ng prices[i] ang prices[0], sunod ang prices[1], habang tumataas ang i. May isa pang variable, ang count, na nagsisimula sa 0. Kinukuha ng count = count + 1 ang dating number, nagdadagdag ng 1, at itinatabi pabalik."
     },
     {
       "en": "For a 2-item list [120, 80], valid indexes are 0 and 1, so the loop stops when i reaches 2 (2 < 2 is false). Using i <= prices.length wrongly runs one extra round at index 2, where nothing is stored.",
@@ -126,6 +126,178 @@
       "tl": "Nagsisimula sa let i = 1 ang line 3, kaya nilalaktawan nito ang items[0]—para sa [\"egg\", \"milk\", \"egg\"], maling 1 ang nire-return nito imbes na 2. Dapat let i = 0 ang simula para ma-check din ng loop ang unang item."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A list has 4 items: let colors = [\"Red\", \"Blue\", \"Gold\", \"Pink\"]. A loop runs for (let i = 0; i < colors.length; i++). Which values does i take inside the loop?",
+        "tl": "May 4 na item ang list: let colors = [\"Red\", \"Blue\", \"Gold\", \"Pink\"]. Tumatakbo ang for (let i = 0; i < colors.length; i++). Aling values ang makukuha ng i sa loob ng loop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1, 2, 3, 4, because length is 4",
+            "tl": "1, 2, 3, 4, dahil 4 ang length"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, 1, 2, 3, stopping when i reaches 4",
+            "tl": "0, 1, 2, 3, hihinto kapag 4 na ang i"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0, 1, 2, 3, 4, including index 4 at the end",
+            "tl": "0, 1, 2, 3, 4, kasama ang index 4 sa dulo"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "i starts at 0 and runs while i < 4, visiting 0, 1, 2, and 3, then stops when i becomes 4.",
+        "tl": "Nagsisimula ang i sa 0 at tumatakbo habang i < 4, dumadaan sa 0, 1, 2, at 3, tapos humihinto pagdating sa 4."
+      }
+    },
+    {
+      "question": {
+        "en": "A list has 3 numbers, so nums.length is 3. In for (let i = 0; i < nums.length; i++), what value of i makes i < nums.length turn false and stop the loop?",
+        "tl": "May 3 number ang list, kaya 3 ang nums.length. Sa for (let i = 0; i < nums.length; i++), anong value ng i ang nagpapa-false sa i < nums.length para huminto ang loop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3, because 3 < 3 is false so the loop stops",
+            "tl": "3, dahil false ang 3 < 3 kaya hihinto na"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2, because 2 is the last valid index in the list",
+            "tl": "2, dahil 2 ang pinakahuling valid index sa list"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0, because the loop checks 0 and stops",
+            "tl": "0, dahil chine-check ang 0 at hihinto"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "0 < 3, 1 < 3, and 2 < 3 are all true. When i++ raises i to 3, 3 < 3 is false and the loop stops.",
+        "tl": "True lahat ang 0 < 3, 1 < 3, at 2 < 3. Pagtaas ng i sa 3 dahil sa i++, false na ang 3 < 3 at humihinto ang loop."
+      }
+    },
+    {
+      "question": {
+        "en": "A counter starts at let count = 0. Inside a loop, count = count + 1 runs three times. What is inside count now?",
+        "tl": "Nagsimula ang counter sa let count = 0. Sa loob ng loop, tumakbo nang tatlong beses ang count = count + 1. Ano na ang laman ng count ngayon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1, because count = count + 1 always sets count to 1",
+            "tl": "1, dahil laging ginagawang 1 ng linyang ito ang count"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because count resets on every round",
+            "tl": "0, dahil nagre-reset ang count bawat ikot"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "3, because each round adds 1 to the old value",
+            "tl": "3, dahil dagdag ng 1 bawat ikot sa lumang count"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Each time count = count + 1 runs, it adds 1 to the old count: 0 → 1 → 2 → 3.",
+        "tl": "Tuwing tumatakbo ang count = count + 1, nagdadagdag ito ng 1 sa dating count: 0 → 1 → 2 → 3."
+      }
+    },
+    {
+      "question": {
+        "en": "A list holds let days = [\"Mon\", \"Wed\", \"Fri\"]. During the round when i is 1, what does days[i] read?",
+        "tl": "May list na let days = [\"Mon\", \"Wed\", \"Fri\"]. Sa ikot kung saan 1 ang i, ano ang binabasa ng days[i]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Mon\", because \"Mon\" is the first item in days",
+            "tl": "\"Mon\", dahil pinakaunang item sa days ang \"Mon\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Wed\", because days[1] reads index 1 here",
+            "tl": "\"Wed\", dahil index 1 ang binabasa ng days[1]"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1, because days[i] gives the counter i",
+            "tl": "1, dahil ang counter na i ang balik nito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "When i is 1, days[i] means days[1]. Since \"Mon\" is at [0] and \"Wed\" is at [1], days[1] gives \"Wed\".",
+        "tl": "Kapag 1 ang i, days[1] ang ibig sabihin ng days[i]. Dahil nasa [0] ang \"Mon\" at nasa [1] ang \"Wed\", \"Wed\" ang days[1]."
+      }
+    },
+    {
+      "question": {
+        "en": "A loop starts at for (let i = 1; i < fruits.length; i++) on fruits = [\"Mango\", \"Guava\", \"Pomelo\"]. Which item does the loop skip?",
+        "tl": "Nagsisimula ang loop sa for (let i = 1; i < fruits.length; i++) para sa fruits = [\"Mango\", \"Guava\", \"Pomelo\"]. Aling item ang nalaktawan ng loop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Pomelo\", because i < 3 stops before the last item",
+            "tl": "\"Pomelo\", dahil humihinto ang i < 3 bago sa dulo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "None, because index 1 is the first item",
+            "tl": "Wala, dahil index 1 ang unang item"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Mango\", because starting at 1 skips index 0",
+            "tl": "\"Mango\", dahil nilalaktawan ng 1 ang index 0"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "\"Mango\" sits at index 0. Starting at let i = 1 only visits [1] (\"Guava\") and [2] (\"Pomelo\"), skipping \"Mango\".",
+        "tl": "Nasa index 0 ang \"Mango\". Kapag nagsimula sa let i = 1, [1] (\"Guava\") at [2] (\"Pomelo\") lang ang mabibisita, kaya nalaktawan ang \"Mango\"."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

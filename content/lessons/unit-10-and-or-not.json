@@ -16,8 +16,8 @@
   },
   "explain": [
     {
-      "en": "In total >= 500 && isMember === true, both sides must be true. The symbol && means \"and\": the computer checks each side first, then gives true only for true && true. Any false side makes the whole check false.",
-      "tl": "Sa total >= 500 && isMember === true, dapat parehong true ang dalawang side. Ibig sabihin ng && ay \"and\": ine-check muna ang bawat side, tapos true lang ito kapag true && true. Kapag may kahit isang false, false ang buong check."
+      "en": "In total >= 500 && isMember === true, both sides must be true. The symbol && means \"and\": it gives true only for true && true. Any false side makes the whole check false.",
+      "tl": "Sa total >= 500 && isMember === true, dapat parehong true ang dalawang side. Ibig sabihin ng && ay \"and\": true lang ito kapag true && true. Kapag may kahit isang false, false ang buong check."
     },
     {
       "en": "In isSenior === true || hasAppointment === true, one true side is enough. The symbol || means \"or\": false || true still gives true. Only false || false gives false.",
@@ -56,8 +56,8 @@
   ],
   "task": {
     "question": {
-      "en": "An online shop voucher runs if (items >= 3 && total >= 600) { return \"Discount\" } else { return \"Regular\" }. A cart has items = 4 and total = 500. What does it return?",
-      "tl": "Nagpapatakbo ang isang online shop voucher ng if (items >= 3 && total >= 600) { return \"Discount\" } else { return \"Regular\" }. May items = 4 at total = 500 ang cart. Ano ang ire-return nito?"
+      "en": "An online shop gives \"Discount\" when items >= 3 && total >= 600 is true, and \"Regular\" when it is false. A cart has items = 4 and total = 500. What does it give?",
+      "tl": "Nagbibigay ang isang online shop ng \"Discount\" kapag true ang items >= 3 && total >= 600, at \"Regular\" kapag false. May items = 4 at total = 500 ang cart. Ano ang ibibigay nito?"
     },
     "options": [
       {
@@ -84,8 +84,8 @@
     ],
     "answer": "b",
     "why": {
-      "en": "4 >= 3 is true, but 500 >= 600 is false. Because && requires both sides to be true, true && false gives false, so the else block returns \"Regular\".",
-      "tl": "True ang 4 >= 3, pero false ang 500 >= 600. Dahil kailangan ng && na parehong true, false ang true && false, kaya \"Regular\" ang nire-return ng else block."
+      "en": "4 >= 3 is true, but 500 >= 600 is false. Because && requires both sides to be true, true && false gives false, so it gives \"Regular\".",
+      "tl": "True ang 4 >= 3, pero false ang 500 >= 600. Dahil kailangan ng && na parehong true, false ang true && false, kaya \"Regular\" ang ibibigay."
     }
   },
   "exercise": {
@@ -98,7 +98,11 @@
       "total >= 1000 && distance <= 5",
       "distance <= 5 && total >= 1000",
       "1000 <= total && 5 >= distance",
-      "5 >= distance && 1000 <= total"
+      "5 >= distance && 1000 <= total",
+      "total >= 1000 && 5 >= distance",
+      "5 >= distance && total >= 1000",
+      "1000 <= total && distance <= 5",
+      "distance <= 5 && 1000 <= total"
     ],
     "hints": [
       {
@@ -127,11 +131,183 @@
       "tl": "|| ang gamit sa line 2 imbes na &&, kaya ang sample na may volume 2 at hours 1 ay maling nagre-return ng \"Accept sample\" dahil true ang 1 <= 2. Dapat volume >= 5 && hours <= 2 ang nakasulat para parehong true ang kailangan."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A ride promo needs trips >= 5 && rating >= 4. A driver has trips = 8 and rating = 5. What does 8 >= 5 && 5 >= 4 give back?",
+        "tl": "Kailangan ng ride promo ang trips >= 5 && rating >= 4. May trips = 8 at rating = 5 ang driver. Ano ang ibinabalik ng 8 >= 5 && 5 >= 4?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "false, because 8 and 5 are not the same number",
+            "tl": "false, dahil hindi magkapareho ang 8 at 5 dito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because both sides are true for &&",
+            "tl": "true, dahil parehong true ang dalawa sa &&"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "8, because && returns the left number",
+            "tl": "8, dahil ang nasa kaliwa ang balik nito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "8 >= 5 is true and 5 >= 4 is true. Because both sides are true, true && true gives back true.",
+        "tl": "True ang 8 >= 5 at true ang 5 >= 4. Dahil parehong true ang dalawang side, true ang ibinabalik ng true && true."
+      }
+    },
+    {
+      "question": {
+        "en": "A clinic releases a report when paid === true && signed === true. When paid is false and signed is true, what does false && true give back?",
+        "tl": "Nagre-release ang clinic ng report kapag paid === true && signed === true. Kapag false ang paid at true ang signed, ano ang ibinabalik ng false && true?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "true, because one true side is enough for &&",
+            "tl": "true, dahil sapat na ang isang true sa &&"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because signed is true on the right side",
+            "tl": "true, dahil true naman ang signed sa kanan nito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because && needs both sides to be true",
+            "tl": "false, dahil kailangan ng && na parehong true"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "With &&, both sides must be true. Any false side makes the whole check false, so false && true gives false.",
+        "tl": "Sa &&, dapat parehong true ang dalawang side. Kapag may kahit isang false, false na ang buong check, kaya false ang false && true."
+      }
+    },
+    {
+      "question": {
+        "en": "A store gives free iced tea when isBirthday === true || bill >= 800. A guest has isBirthday = false and bill = 450. What does false || false give back?",
+        "tl": "May libreng iced tea ang store kapag isBirthday === true || bill >= 800. Ang guest ay may isBirthday = false at bill = 450. Ano ang ibinabalik ng false || false?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "false, because neither side is true for ||",
+            "tl": "false, dahil walang true sa dalawa sa ||"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because || always gives back true",
+            "tl": "true, dahil laging true ang balik ng ||"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "true, because both false values match each other",
+            "tl": "true, dahil magkapareho ang dalawang false"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "With ||, at least one side must be true. When both sides are false, false || false gives back false.",
+        "tl": "Sa ||, kailangan ng kahit isang true. Kapag parehong false ang dalawang side, false ang ibinabalik ng false || false."
+      }
+    },
+    {
+      "question": {
+        "en": "A gate app checks !isFull before letting a car enter. When isFull is true, what does !true give back?",
+        "tl": "Nagche-check ang gate app ng !isFull bago magpapasok ng kotse. Kapag true ang isFull, ano ang ibinabalik ng !true?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "true, because ! leaves true unchanged",
+            "tl": "true, dahil pinapanatili ng ! ang true"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "false, because ! flips true over to false",
+            "tl": "false, dahil binabaligtad ng ! ang true"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0, because ! turns a true value into a number",
+            "tl": "0, dahil ginagawang number ng ! ang true dito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The ! symbol flips a single true/false value. Flipping true gives back false.",
+        "tl": "Binabaligtad ng ! ang isang true/false value. Kapag binaligtad ang true, nagiging false ito."
+      }
+    },
+    {
+      "question": {
+        "en": "A gym lets someone join a class if they have a pass OR paid the walk-in fee. hasPass and paidFee hold true or false. Which check matches that rule?",
+        "tl": "Pinapayagan ng gym na sumali sa klase ang may pass O nagbayad ng walk-in fee. true o false ang laman ng hasPass at paidFee. Aling check ang tugma sa rule na ito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "hasPass && paidFee",
+            "tl": "hasPass && paidFee"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "!hasPass && !paidFee",
+            "tl": "!hasPass && !paidFee"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "hasPass || paidFee",
+            "tl": "hasPass || paidFee"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Use || when either rule is enough. hasPass || paidFee is true when hasPass is true, paidFee is true, or both.",
+        "tl": "Gamitin ang || kapag sapat na ang kahit alin sa dalawang rule. True ang hasPass || paidFee kapag true ang hasPass, true ang paidFee, o pareho."
+      }
+    }
+  ],
   "check": [
     {
       "question": {
-        "en": "A lab meter runs if (battery >= 20 && isCalibrated === true) { return \"Ready\" } else { return \"Check meter\" }. When battery is 80 and isCalibrated is false, what does it return?",
-        "tl": "Nagpapatakbo ang isang lab meter ng if (battery >= 20 && isCalibrated === true) { return \"Ready\" } else { return \"Check meter\" }. Kapag 80 ang battery at false ang isCalibrated, ano ang ire-return nito?"
+        "en": "A lab meter shows \"Ready\" when battery >= 20 && isCalibrated === true is true, and \"Check meter\" when it is false. When battery is 80 and isCalibrated is false, what does it show?",
+        "tl": "Nagpapakita ang isang lab meter ng \"Ready\" kapag true ang battery >= 20 && isCalibrated === true, at \"Check meter\" kapag false. Kapag 80 ang battery at false ang isCalibrated, ano ang ipapakita nito?"
       },
       "options": [
         {
@@ -158,14 +334,14 @@
       ],
       "answer": "c",
       "why": {
-        "en": "80 >= 20 is true and false === true is false. With &&, true && false gives false, so the else block returns \"Check meter\".",
-        "tl": "True ang 80 >= 20 at false ang false === true. Sa &&, false ang true && false, kaya \"Check meter\" ang nire-return ng else block."
+        "en": "80 >= 20 is true and false === true is false. With &&, true && false gives false, so it shows \"Check meter\".",
+        "tl": "True ang 80 >= 20 at false ang false === true. Sa &&, false ang true && false, kaya \"Check meter\" ang ipapakita."
       }
     },
     {
       "question": {
-        "en": "A mall parking booth checks if (isMember === true || receipt >= 500) { return \"Free\" } else { return \"Pay\" }. A shopper has isMember = false and receipt = 650. What does it return?",
-        "tl": "Nagche-check ang mall parking booth ng if (isMember === true || receipt >= 500) { return \"Free\" } else { return \"Pay\" }. Ang shopper ay may isMember = false at receipt = 650. Ano ang ire-return nito?"
+        "en": "A mall parking booth gives \"Free\" when isMember === true || receipt >= 500 is true, and \"Pay\" when it is false. A shopper has isMember = false and receipt = 650. What does it give?",
+        "tl": "Nagbibigay ang mall parking booth ng \"Free\" kapag true ang isMember === true || receipt >= 500, at \"Pay\" kapag false. Ang shopper ay may isMember = false at receipt = 650. Ano ang ibibigay nito?"
       },
       "options": [
         {
@@ -192,14 +368,14 @@
       ],
       "answer": "a",
       "why": {
-        "en": "false === true is false, and 650 >= 500 is true. Because || only needs at least one side to be true, false || true gives true and returns \"Free\".",
-        "tl": "False ang false === true, at true ang 650 >= 500. Dahil sapat na sa || ang kahit isang true, true ang false || true kaya \"Free\" ang nire-return."
+        "en": "false === true is false, and 650 >= 500 is true. Because || only needs at least one side to be true, false || true gives true and gives \"Free\".",
+        "tl": "False ang false === true, at true ang 650 >= 500. Dahil sapat na sa || ang kahit isang true, true ang false || true kaya \"Free\" ang ibibigay."
       }
     },
     {
       "question": {
-        "en": "A lab portal checks if (!isSubmitted) { return \"Send reminder\" } else { return \"Done\" }. When isSubmitted is false, what does it return?",
-        "tl": "Nagche-check ang isang lab portal ng if (!isSubmitted) { return \"Send reminder\" } else { return \"Done\" }. Kapag false ang isSubmitted, ano ang ire-return nito?"
+        "en": "A lab portal shows \"Send reminder\" when !isSubmitted is true, and \"Done\" when it is false. When isSubmitted is false, what does it show?",
+        "tl": "Nagpapakita ang isang lab portal ng \"Send reminder\" kapag true ang !isSubmitted, at \"Done\" kapag false. Kapag false ang isSubmitted, ano ang ipapakita nito?"
       },
       "options": [
         {
@@ -226,8 +402,8 @@
       ],
       "answer": "b",
       "why": {
-        "en": "The ! symbol flips false to true, so !isSubmitted becomes !false → true. The if block runs and returns \"Send reminder\".",
-        "tl": "Binabaligtad ng ! ang false papuntang true, kaya nagiging !false → true ang !isSubmitted. Tumatakbo ang if block at nagre-return ng \"Send reminder\"."
+        "en": "The ! symbol flips false to true, so !isSubmitted becomes !false → true, showing \"Send reminder\".",
+        "tl": "Binabaligtad ng ! ang false papuntang true, kaya nagiging !false → true ang !isSubmitted at \"Send reminder\" ang ipapakita."
       }
     }
   ],

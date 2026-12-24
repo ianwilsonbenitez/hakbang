@@ -51,8 +51,8 @@
   ],
   "task": {
     "question": {
-      "en": "A cafe loyalty app checks rewards from top to bottom: first if (stamps === 10) { return \"Free Meal\"; } and next if (stamps > 4) { return \"Free Drink\"; }. A regular customer has stamps = 10. What does the function return?",
-      "tl": "Nagche-check ng rewards mula taas pababa ang isang cafe loyalty app: una ang if (stamps === 10) { return \"Free Meal\"; } at sunod ang if (stamps > 4) { return \"Free Drink\"; }. May stamps = 10 ang isang suki. Ano ang ire-return ng function?"
+      "en": "A cafe loyalty app checks rewards from top to bottom: (1) stamps === 10 returns \"Free Meal\", (2) stamps > 4 returns \"Free Drink\". A regular customer has stamps = 10. What does it return?",
+      "tl": "Nagche-check ng rewards mula taas pababa ang isang cafe loyalty app: (1) stamps === 10 ay nagre-return ng \"Free Meal\", (2) stamps > 4 ay \"Free Drink\". May stamps = 10 ang isang suki. Ano ang ire-return nito?"
     },
     "options": [
       {
@@ -65,8 +65,8 @@
       {
         "id": "b",
         "text": {
-          "en": "\"Free Meal\", because stamps === 10 wins first and return stops the function",
-          "tl": "\"Free Meal\", dahil unang panalo ang stamps === 10 at hihinto na sa return"
+          "en": "\"Free Meal\", because stamps === 10 wins first and stops",
+          "tl": "\"Free Meal\", dahil unang panalo ang stamps === 10 at hihinto"
         }
       },
       {
@@ -295,8 +295,8 @@
   "check": [
     {
       "question": {
-        "en": "getNodeStatus(lessonId, pipsOn) checks in this order: (1) lessonId === null returns \"comingSoon\"; (2) pipsOn === 3 returns \"finished\"; (3) pipsOn > 0 returns \"inProgress\"; otherwise \"notStarted\". What does getNodeStatus(\"unit-04\", 0) return?",
-        "tl": "Nagche-check ang getNodeStatus(lessonId, pipsOn) sa ganitong pagkakasunod: (1) lessonId === null ay nagre-return ng \"comingSoon\"; (2) pipsOn === 3 ay \"finished\"; (3) pipsOn > 0 ay \"inProgress\"; kung wala sa tatlo, \"notStarted\". Ano ang ire-return ng getNodeStatus(\"unit-04\", 0)?"
+        "en": "Look at getNodeStatus(lessonId, pipsOn) above. What does getNodeStatus(\"unit-04\", 0) return?",
+        "tl": "Tingnan ang getNodeStatus(lessonId, pipsOn) sa itaas. Ano ang ire-return ng getNodeStatus(\"unit-04\", 0)?"
       },
       "options": [
         {
@@ -329,8 +329,8 @@
     },
     {
       "question": {
-        "en": "Using the same order—(1) lessonId === null → \"comingSoon\", (2) pipsOn === 3 → \"finished\", (3) pipsOn > 0 → \"inProgress\", otherwise \"notStarted\"—what does getNodeStatus(\"unit-02\", 2) return?",
-        "tl": "Gamit ang parehong pagkakasunod—(1) lessonId === null → \"comingSoon\", (2) pipsOn === 3 → \"finished\", (3) pipsOn > 0 → \"inProgress\", kung wala ay \"notStarted\"—ano ang ire-return ng getNodeStatus(\"unit-02\", 2)?"
+        "en": "Look at getNodeStatus(lessonId, pipsOn) above. What does getNodeStatus(\"unit-02\", 2) return?",
+        "tl": "Tingnan ang getNodeStatus(lessonId, pipsOn) sa itaas. Ano ang ire-return ng getNodeStatus(\"unit-02\", 2)?"
       },
       "options": [
         {
