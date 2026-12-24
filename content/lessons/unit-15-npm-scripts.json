@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-15-npm-scripts",
+  "unit": 15,
+  "title": {
+    "en": "npm: running the project",
+    "tl": "npm: pagpapatakbo ng project"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-15-npm-scripts.svg",
+    "alt": {
+      "en": "Three saved npm commands typed in the terminal: 1 npm run dev opens a test copy on your own computer, 2 npm test runs automatic checks without needing the word run, and 3 npm run build makes the final files for the browser.",
+      "tl": "Tatlong naka-save na npm commands na tina-type sa terminal: 1 nagbubukas ang npm run dev ng test copy sa sarili mong computer, 2 nagpapatakbo ang npm test ng automatic checks kahit walang salitang run, at 3 gumagawa ang npm run build ng final files para sa browser."
+    }
+  },
+  "explain": [
+    {
+      "en": "npm is a project runner—like a remote control where each button starts a saved job by its short name. You run these jobs by typing short text commands inside a terminal (a text-only command window).",
+      "tl": "Ang npm ay isang project runner—parang remote control kung saan bawat button ay nagpapatakbo ng naka-save na trabaho gamit ang maikling pangalan nito. Pinatatakbo mo ito sa pag-type ng text commands sa terminal (isang text-only command window)."
+    },
+    {
+      "en": "Without saved command names, developers had to remember long, tricky tool commands every time they tested or prepared an app. With npm, the project saves each long command under a short name so anyone can run it the same way.",
+      "tl": "Kung walang naka-save na command names, kailangan pang tandaan ng developers ang mahahaba at mahihirap na utos tuwing magte-test o maghahanda ng app. Sa npm, naka-save ang bawat mahabang utos sa maikling pangalan para pare-pareho itong mapatakbo."
+    },
+    {
+      "en": "Before a new Hakbang lesson is saved, npm test runs the project's automatic checks. They catch mistakes, such as a broken lesson file.",
+      "tl": "Bago i-save ang bagong Hakbang lesson, pinatatakbo ng npm test ang automatic checks ng project. Nahuhuli ng mga ito ang mga mali, gaya ng sirang lesson file."
+    },
+    {
+      "en": "npm run plus a saved name starts that job: npm run dev opens a test copy on your computer, npm test (a shortcut without run) runs the automatic checks, and npm run build makes the final browser files.",
+      "tl": "Ang npm run na may kasunod na pangalan ay nagpapatakbo ng naka-save na trabaho: nagbubukas ang npm run dev ng test copy sa computer mo, nagpapatakbo ang npm test (shortcut na walang run) ng automatic checks, at gumagawa ang npm run build ng final browser files."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "terminal",
+      "en": "A text-only window where you type short instructions directly for your computer to run.",
+      "tl": "Isang text-only window kung saan nagta-type ka ng maiikling utos para patakbuhin ng computer."
+    },
+    {
+      "term": "npm run",
+      "en": "The starter phrase typed before a saved job name, such as dev or build, to launch it.",
+      "tl": "Ang panimulang salita na tina-type bago ang pangalan ng naka-save na trabaho, gaya ng dev o build, para simulan ito."
+    },
+    {
+      "term": "npm run dev",
+      "en": "Starts a test copy of the app on your own computer and shows its address, which you open in the browser.",
+      "tl": "Nagsisimula ng test copy ng app sa sarili mong computer at ipinapakita ang address nito, na bubuksan mo sa browser."
+    },
+    {
+      "term": "npm test",
+      "en": "Starts the project's automatic checks without needing the word run.",
+      "tl": "Nagpapatakbo ng automatic checks ng project nang hindi na kailangan ang salitang run."
+    },
+    {
+      "term": "npm run build",
+      "en": "Creates the final app files ready for the browser.",
+      "tl": "Gumagawa ng final app files na handa para sa browser."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "You changed a color on a page and want to open a test copy of the app on your own computer to look at it. Which command should you run?",
+      "tl": "May binago kang kulay sa isang page at gusto mong magbukas ng test copy ng app sa sarili mong computer para tingnan ito. Aling command ang dapat i-run?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "npm run dev, to open a test copy on your computer",
+          "tl": "npm run dev, para magbukas ng test copy sa computer"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "npm test, to open the live app screen on your computer",
+          "tl": "npm test, para buksan agad ang app screen sa computer mo"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "npm run build, to run automatic checks on files",
+          "tl": "npm run build, para mag-check agad ng mga file"
+        }
+      }
+    ],
+    "answer": "a",
+    "why": {
+      "en": "npm run dev opens a test copy of the app on your own computer so you can see your changes right away.",
+      "tl": "Nagbubukas ang npm run dev ng test copy ng app sa sarili mong computer para makita mo agad ang binago mo."
+    }
+  },
+  "practice": [
+    {
+      "question": {
+        "en": "In the terminal, what happens when you type npm run followed by a saved name like dev or build?",
+        "tl": "Sa terminal, ano ang nangyayari kapag nag-type ka ng npm run na may kasunod na naka-save na pangalan gaya ng dev o build?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It deletes the project files inside that folder",
+            "tl": "Binubura nito ang project files sa folder"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It saves a new photo snapshot in your folder history",
+            "tl": "Nagse-save ito ng bagong snapshot sa history mo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It starts the long command saved under that name",
+            "tl": "Pinatatakbo ang utos na naka-save sa pangalan"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "npm run looks up the short name saved in the project and starts the command stored under that name.",
+        "tl": "Hinahanap ng npm run ang maikling pangalang naka-save sa project at pinatatakbo ang utos sa ilalim nito."
+      }
+    },
+    {
+      "question": {
+        "en": "You changed how the app adds up quiz points. Which command can tell you if that change broke something?",
+        "tl": "Binago mo kung paano binibilang ng app ang quiz points. Aling command ang makapagsasabi kung may nasira dahil sa pagbabagong iyon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "npm run dev, because dev runs every check automatically",
+            "tl": "npm run dev, dahil lahat ng check ang pinatatakbo nito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "npm test, because it runs the automatic checks",
+            "tl": "npm test, dahil ito ang may automatic checks"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "npm run build, because it makes the final browser files",
+            "tl": "npm run build, dahil gumagawa ito ng final browser files"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "npm test runs the project's automatic checks to catch mistakes or broken files.",
+        "tl": "Pinatatakbo ng npm test ang automatic checks ng project para mahuli ang mali o sirang files."
+      }
+    },
+    {
+      "question": {
+        "en": "Your app looks great on your computer and passed all checks. Now you want to make the final files for the browser. Which command should you run?",
+        "tl": "Maayos na ang app sa computer mo at pasado na sa checks. Ngayon, gusto mong gawin ang final files para sa browser. Aling command ang dapat i-run?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "npm run build, to make the final browser files",
+            "tl": "npm run build, para gawin ang final browser files"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "npm run dev, to pack the final files for release",
+            "tl": "npm run dev, para ihanda ang final files sa release"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "npm test, to create the final browser copy",
+            "tl": "npm test, para gumawa ng final browser copy"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "npm run build creates the final files ready for the browser.",
+        "tl": "Gumagawa ang npm run build ng final files na handa para sa browser."
+      }
+    },
+    {
+      "question": {
+        "en": "Compare npm run dev, npm test, and npm run build. Why is the word \"run\" missing in npm test?",
+        "tl": "I-compare ang npm run dev, npm test, at npm run build. Bakit walang salitang \"run\" sa npm test?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Because npm test never runs anything on your computer",
+            "tl": "Dahil walang pinatatakbo ang npm test sa computer mo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Because someone forgot to type the word run",
+            "tl": "Dahil may nakalimot lang mag-type ng run"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Because test is a shortcut that works without run",
+            "tl": "Dahil shortcut ang test na gumagana nang walang run"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "test is a special built-in shortcut in npm that works without typing the word run.",
+        "tl": "Espesyal na shortcut sa npm ang test na gumagana kahit hindi i-type ang salitang run."
+      }
+    },
+    {
+      "question": {
+        "en": "You want to (1) preview a test copy on your computer, (2) run the automatic checks, and (3) make the final browser files. Which order of commands matches those three steps?",
+        "tl": "Gusto mong (1) magbukas ng test copy sa computer mo, (2) magpatakbo ng automatic checks, at (3) gumawa ng final browser files. Aling order ng commands ang tugma sa tatlong step?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "npm run build, then npm test, then npm run dev",
+            "tl": "npm run build, sunod npm test, sunod npm run dev"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "npm run dev, then npm test, then npm run build",
+            "tl": "npm run dev, sunod npm test, sunod npm run build"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "npm test, then npm run build, then npm run dev",
+            "tl": "npm test, sunod npm run build, sunod npm run dev"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "npm run dev opens the test copy on your computer, npm test runs the automatic checks, and npm run build makes the final browser files.",
+        "tl": "Nagbubukas ang npm run dev ng test copy sa computer mo, nagpapatakbo ang npm test ng automatic checks, at gumagawa ang npm run build ng final browser files."
+      }
+    }
+  ],
+  "check": [
+    {
+      "question": {
+        "en": "A developer fixes a button label and wants to open a test copy on their own computer before running checks. Which command opens that test copy?",
+        "tl": "Inayos ng developer ang isang button label at gusto niyang magbukas ng test copy sa sarili niyang computer bago mag-check. Aling command ang magbubukas ng test copy?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "npm run build, to preview changes fast",
+            "tl": "npm run build, para mag-preview mabilis"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "npm test, which opens the app on your computer screen",
+            "tl": "npm test, na nagbubukas ng app sa screen ng computer mo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "npm run dev, to open a test copy on your computer",
+            "tl": "npm run dev, para sa test copy sa computer mo"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "npm run dev opens a test copy of the project on your own computer so you can preview your changes.",
+        "tl": "Nagbubukas ang npm run dev ng test copy ng project sa sarili mong computer para makita ang mga binago mo."
+      }
+    },
+    {
+      "question": {
+        "en": "In Hakbang, you want to run the automatic checks to catch any broken lesson file before saving a version. Which command should you run?",
+        "tl": "Sa Hakbang, gusto mong patakbuhin ang automatic checks para mahuli ang sirang lesson file bago mag-save ng version. Aling command ang dapat i-run?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "npm test, which runs the automatic checks",
+            "tl": "npm test, na nagpapatakbo ng automatic checks"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "npm run build, which only opens a test screen on your computer",
+            "tl": "npm run build, na nagbubukas lang ng test screen sa computer"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "npm run dev, which skips the checks",
+            "tl": "npm run dev, na nilalaktawan ang checks"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "npm test runs the project's automatic checks so you can catch mistakes before saving a version.",
+        "tl": "Pinatatakbo ng npm test ang automatic checks ng project para mahuli ang mga mali bago mag-save ng version."
+      }
+    },
+    {
+      "question": {
+        "en": "After npm test passes, you run npm run build in the terminal. What does npm run build do?",
+        "tl": "Pagkatapos pumasa ng npm test, ni-run mo ang npm run build sa terminal. Ano ang ginagawa ng npm run build?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It opens a temporary test copy while you edit files",
+            "tl": "Nagbubukas ito ng pansamantalang test copy habang nag-e-edit"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It makes the final files ready for the browser",
+            "tl": "Gumagawa ito ng final files na handa para sa browser"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It runs the automatic checks a second time",
+            "tl": "Pinatatakbo nito ulit ang automatic checks"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "npm run build prepares and creates the final files that the browser can load.",
+        "tl": "Inihahanda at ginagawa ng npm run build ang final files na pwedeng i-load ng browser."
+      }
+    }
+  ]
+}

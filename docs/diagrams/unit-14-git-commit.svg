@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Three terminal steps to save one version with Git: Step 1 git status shows which files changed, Step 2 git add with a file name chooses the files to include, Step 3 git commit -m saves the chosen files with a short message into project history.">
+  <title>Three terminal steps to save one version with Git: Step 1 git status shows which files changed, Step 2 git add with a file name chooses the files to include, Step 3 git commit -m saves the chosen files with a short message into project history.</title>
+  <g fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" style="font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0">
+    <!-- Header -->
+    <text x="180" y="28" text-anchor="middle" font-size="15" font-weight="700">Saving one version with Git</text>
+    <text x="180" y="46" text-anchor="middle" font-size="12" opacity="0.82">3 commands typed in the terminal</text>
+
+    <!-- Step 1: git status -->
+    <rect x="24" y="62" width="312" height="54" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="40" y="84" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">1. git status</text>
+    <text x="40" y="103" text-anchor="start" font-size="12" opacity="0.88">See which files changed</text>
+
+    <!-- Arrow 1 -->
+    <line x1="180" y1="120" x2="180" y2="140" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="175,134 180,141 185,134" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Step 2: git add -->
+    <rect x="24" y="146" width="312" height="54" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="40" y="168" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">2. git add lesson.json</text>
+    <text x="40" y="187" text-anchor="start" font-size="12" opacity="0.88">Choose a file (type its name)</text>
+
+    <!-- Arrow 2 -->
+    <line x1="180" y1="204" x2="180" y2="224" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="175,218 180,225 185,218" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Step 3: git commit -m "..." -->
+    <rect x="24" y="230" width="312" height="54" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.75" />
+    <text x="40" y="252" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">3. git commit -m "..."</text>
+    <text x="40" y="271" text-anchor="start" font-size="12" opacity="0.88">Save chosen files + message</text>
+
+    <!-- Arrow 3 -->
+    <line x1="180" y1="288" x2="180" y2="304" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <polyline points="175,298 180,305 185,298" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Result Box -->
+    <rect x="24" y="310" width="312" height="38" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="180" y="334" text-anchor="middle" font-size="12.5" font-weight="600">One saved version in project history</text>
+  </g>
+</svg>

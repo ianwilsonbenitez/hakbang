@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-14-git-commit",
+  "unit": 14,
+  "title": {
+    "en": "Git: saving every version",
+    "tl": "Git: pag-save ng bawat version"
+  },
+  "minutes": 10,
+  "diagram": {
+    "file": "docs/diagrams/unit-14-git-commit.svg",
+    "alt": {
+      "en": "Three terminal steps to save one version with Git: Step 1 git status shows which files changed, Step 2 git add with a file name chooses the files to include, Step 3 git commit -m saves the chosen files with a short message into project history.",
+      "tl": "Tatlong terminal step para mag-save ng isang version gamit ang Git: Step 1 ipinapakita ng git status kung aling files ang nabago, Step 2 pinipili ng git add na may file name ang isasamang files, Step 3 sine-save ng git commit -m ang napiling files na may maikling message sa project history."
+    }
+  },
+  "explain": [
+    {
+      "en": "Git is a save-history tool for project files—like a photo album where each commit is one saved snapshot with a short note. You talk to Git by typing short text commands inside a terminal (a text-only command window).",
+      "tl": "Ang Git ay isang save-history tool para sa project files—parang photo album kung saan bawat commit ay isang saved snapshot na may maikling note. Kinakausap mo ang Git sa pag-type ng text commands sa terminal (isang text-only command window)."
+    },
+    {
+      "en": "Without Git, people saved messy copies like report-final.doc and report-final-v2.doc, and still lost track of what broke. Git keeps every committed version in order inside the same folder, so you always know what changed and when.",
+      "tl": "Kung walang Git, nagse-save ang mga tao ng magulong kopya gaya ng report-final.doc at report-final-v2.doc, at nalilito pa rin kung ano ang nasira. Tinatago ng Git ang bawat na-commit na version nang sunod-sunod sa parehong folder, para alam mo kung ano ang nagbago at kung kailan."
+    },
+    {
+      "en": "After each Hakbang lesson is checked, a command like git commit -m \"content: add loops lesson\" saves that lesson as one version in your project history. The -m \"...\" part attaches your short message explaining what changed.",
+      "tl": "Pagkatapos ma-check ang bawat Hakbang lesson, ang command na gaya ng git commit -m \"content: add loops lesson\" ang nagse-save nito bilang isang version sa project history mo. Ang -m \"...\" ang naglalagay ng maikling message tungkol sa binago."
+    },
+    {
+      "en": "Saving a version takes three terminal steps: git status shows which files changed, git add lesson.json chooses that file (you type the file name after git add), and git commit -m \"...\" saves the chosen files with a message.",
+      "tl": "Tatlong terminal step ang pag-save ng version: ipinapakita ng git status ang mga nabagong file, pinipili ng git add lesson.json ang file na iyon (tina-type ang file name pagkatapos ng git add), at sine-save ng git commit -m \"...\" ang napiling files na may message."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "terminal",
+      "en": "A text-only window where you type short instructions directly for your computer to run.",
+      "tl": "Isang text-only window kung saan nagta-type ka ng maiikling utos para patakbuhin ng computer."
+    },
+    {
+      "term": "command",
+      "en": "A short text instruction typed in the terminal, such as git status.",
+      "tl": "Isang maikling text na utos na tina-type sa terminal, gaya ng git status."
+    },
+    {
+      "term": "commit",
+      "en": "One saved version of chosen project files, stored in history together with a short message.",
+      "tl": "Isang saved version ng napiling project files, na naka-store sa history kasama ang maikling message."
+    },
+    {
+      "term": "git status",
+      "en": "The check that lists which project files have been changed or are ready to save.",
+      "tl": "Ang check na naglilista kung aling project files ang nabago o handa nang i-save."
+    },
+    {
+      "term": "git add",
+      "en": "The step that picks which changed files will go into the next saved version.",
+      "tl": "Ang step na pumipili kung aling mga nabagong file ang isasama sa susunod na saved version."
+    }
+  ],
+  "task": {
+    "question": {
+      "en": "You just edited two lesson files and want to check which files changed before saving anything. Which command should you run in the terminal?",
+      "tl": "Kaka-edit mo lang ng dalawang lesson file at gusto mong tingnan kung aling files ang nabago bago mag-save. Aling command ang dapat i-run sa terminal?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "git commit -m \"check files\", to inspect changes",
+          "tl": "git commit -m \"check files\", para mag-check"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "git status, to see which files have changed",
+          "tl": "git status, para makita ang nabagong files"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "git add, to save every file right away",
+          "tl": "git add, para i-save agad ang lahat"
+        }
+      }
+    ],
+    "answer": "b",
+    "why": {
+      "en": "git status lists which files changed without saving or modifying anything, so it is the right first check.",
+      "tl": "Inililista ng git status kung aling files ang nabago nang hindi nagse-save o nagbabago ng kahit ano, kaya ito ang tamang unang check."
+    }
+  },
+  "practice": [
+    {
+      "question": {
+        "en": "Where do you type commands like git status when working on a project?",
+        "tl": "Saan mo tina-type ang commands gaya ng git status kapag nagtatrabaho sa isang project?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Inside a terminal, a text-only command window",
+            "tl": "Sa loob ng terminal, isang text-only command window"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Inside a browser address bar next to website links",
+            "tl": "Sa browser address bar kasama ng mga website address"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Inside a photo viewer on your computer",
+            "tl": "Sa loob ng photo viewer ng computer mo"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Git commands are typed inside a terminal—the text-only command window where you run short text commands.",
+        "tl": "Tina-type ang Git commands sa loob ng terminal—ang text-only command window kung saan pinatatakbo ang maiikling text commands."
+      }
+    },
+    {
+      "question": {
+        "en": "You edited two files in your folder, notes.txt and menu.txt, but you want to save only menu.txt in this version. Which command chooses menu.txt?",
+        "tl": "Nag-edit ka ng dalawang file sa folder mo, notes.txt at menu.txt, pero gusto mong i-save ang menu.txt lang sa version na ito. Aling command ang pipili sa menu.txt?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "git status, which only shows the changed files",
+            "tl": "git status, na nagpapakita lang ng nabagong files"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "git add notes.txt, which chooses notes.txt",
+            "tl": "git add notes.txt, na pumipili sa notes.txt"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "git add menu.txt, which chooses menu.txt",
+            "tl": "git add menu.txt, na pumipili sa menu.txt"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "You type the file name after git add, so git add menu.txt chooses menu.txt for your next commit.",
+        "tl": "Tina-type mo ang file name pagkatapos ng git add, kaya pinipili ng git add menu.txt ang menu.txt para sa susunod mong commit."
+      }
+    },
+    {
+      "question": {
+        "en": "In the command git commit -m \"fix menu price\", what is the job of -m \"fix menu price\"?",
+        "tl": "Sa command na git commit -m \"fix menu price\", ano ang trabaho ng -m \"fix menu price\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It renames your project folder to fix menu price",
+            "tl": "Pinapalitan nito ng fix menu price ang folder name"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It adds a short message to the saved version",
+            "tl": "Naglalagay ito ng maikling message sa version"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It deletes the older file named menu price",
+            "tl": "Binubura nito ang lumang file na menu price"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The -m \"...\" part attaches a short message explaining what changed in that saved version.",
+        "tl": "Naglalagay ang -m \"...\" ng maikling message na nagpapaliwanag kung ano ang binago sa saved version na iyon."
+      }
+    },
+    {
+      "question": {
+        "en": "Before using Git, a shop owner saved price-list.txt, price-list-new.txt, and price-list-final2.txt. How does Git solve this?",
+        "tl": "Bago gumamit ng Git, nag-save ang shop owner ng price-list.txt, price-list-new.txt, at price-list-final2.txt. Paano ito inaayos ng Git?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It keeps every saved version in order in one folder",
+            "tl": "Tinatago nito ang bawat version nang sunod-sunod sa iisang folder"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It locks your files so nobody can edit them again",
+            "tl": "Nila-lock nito ang files para hindi na ma-edit"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It deletes all older versions as soon as you save new text",
+            "tl": "Binubura nito ang lahat ng lumang version tuwing may bago"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Git stores every saved version in order inside the same folder, so you do not need messy extra file copies.",
+        "tl": "Tinatago ng Git ang bawat saved version nang sunod-sunod sa iisang folder, kaya hindi na kailangan ng maraming magulong kopya ng file."
+      }
+    },
+    {
+      "question": {
+        "en": "You finished editing a file and want to check your changes, choose the file, and save a new version. What is the right order of commands?",
+        "tl": "Tapos ka nang mag-edit ng file at gusto mong i-check ang binago, piliin ang file, at mag-save ng bagong version. Alin ang tamang pagkakasunod ng commands?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "git commit -m \"...\", then git add, then git status",
+            "tl": "git commit -m \"...\", sunod git add, sunod git status"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "git add, then git status, then git commit -m \"...\"",
+            "tl": "git add, sunod git status, sunod git commit -m \"...\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "git status, then git add, then git commit -m \"...\"",
+            "tl": "git status, sunod git add, sunod git commit -m \"...\""
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "First check what changed with git status, next choose the files with git add, and finally save the version with git commit -m \"...\".",
+        "tl": "Una, tingnan ang binago gamit ang git status, sunod piliin ang files gamit ang git add, at panghuli i-save ang version gamit ang git commit -m \"...\"."
+      }
+    }
+  ],
+  "check": [
+    {
+      "question": {
+        "en": "You checked changes with git status and already chose your edited file with git add. Which command now saves it as one version with the note \"add tea menu\"?",
+        "tl": "Na-check mo na ang binago gamit ang git status at napili na ang edited file gamit ang git add. Aling command ang magse-save nito bilang isang version na may note na \"add tea menu\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "git status, to check the note before you save it",
+            "tl": "git status, para i-check ang note bago mag-save"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "git commit -m \"add tea menu\", to save one version",
+            "tl": "git commit -m \"add tea menu\", para mag-save ng version"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "git add, to save every file in the folder permanently",
+            "tl": "git add, para permanenteng i-save ang bawat file sa folder"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "git commit -m \"add tea menu\" saves the chosen file as one version in your project history and attaches your short message.",
+        "tl": "Sine-save ng git commit -m \"add tea menu\" ang napiling file bilang isang version sa project history mo kasama ang maikling message."
+      }
+    },
+    {
+      "question": {
+        "en": "You chose schedule.txt with git add, but you have NOT run git commit -m \"...\" yet. Is your new version saved in Git history already?",
+        "tl": "Pinili mo ang schedule.txt gamit ang git add, pero HINDI mo pa ni-run ang git commit -m \"...\". Naka-save na ba sa Git history ang bagong version mo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, because git add saves a version without needing a message",
+            "tl": "Oo, dahil nagse-save na ng version ang git add kahit walang message"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, because saving the file makes a commit",
+            "tl": "Oo, dahil gumagawa ng commit ang pag-save ng file"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, git add only chooses the file until git commit runs",
+            "tl": "Hindi pa, pumipili lang ang git add bago ang git commit"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "git add only chooses which files to include. The version is not saved into history until you run git commit -m \"...\".",
+        "tl": "Pumipili lang ang git add ng mga isasamang file. Hindi pa nase-save ang version sa history hanggang hindi mo ni-run ang git commit -m \"...\"."
+      }
+    },
+    {
+      "question": {
+        "en": "Before making a commit, you run git status in the terminal. What does git status do to your files?",
+        "tl": "Bago mag-commit, ni-run mo ang git status sa terminal. Ano ang ginagawa ng git status sa files mo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It only shows which files changed without changing them",
+            "tl": "Ipinapakita lang ang nabagong files nang walang binabago"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It automatically saves every edited file into a brand new commit",
+            "tl": "Awtomatiko nitong sine-save ang bawat edited file bilang bagong commit"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It undoes your last edit and resets the folder",
+            "tl": "Binabawi nito ang huling edit mo sa folder"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "git status is a safe check: it lists which files changed without editing, deleting, or committing anything.",
+        "tl": "Ligtas na check lang ang git status: inililista nito kung aling files ang nabago nang walang binabago, binubura, o kino-commit."
+      }
+    }
+  ]
+}
