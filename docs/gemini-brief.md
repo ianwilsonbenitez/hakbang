@@ -88,6 +88,38 @@ The `task` and `check` questions of `unit-10-and-or-not.json` and `unit-11-objec
 
 Add `practice` (rule 14) to `unit-00a-values-and-variables.json`, `unit-01-how-web-apps-work.json`, `unit-12-lists.json` and `unit-13-loops.json`. Change nothing else, except in `unit-13-loops.json`: `explain` paragraph 2 squeezes in `+` and `-` (keep only that `i++` adds 1 to `i`), and paragraph 3 uses `prices` and `count` before saying what they are.
 
+## Task 5. First toolkit lessons: Git and npm (plan item 37)
+
+**Why:** since Dec 23, 2026 Claude runs the git and npm commands, so Hakbang is where Ian learns what they do. The skill map already has a "Your real toolkit" row waiting for these lessons.
+
+One lesson per session, Git first. The file names below are final.
+
+| Lesson | New file | Diagram | `unit` | Title (`en`) |
+| --- | --- | --- | --- | --- |
+| 5A | `unit-14-git-commit.json` | `docs/diagrams/unit-14-git-commit.svg` | 14 | Git: saving every version |
+| 5B | `unit-15-npm-scripts.json` | `docs/diagrams/unit-15-npm-scripts.svg` | 15 | npm: running the project |
+
+**The one new idea**
+
+- **5A:** a commit is one saved version of your files, with a message. `git status` shows what changed, `git add` chooses the files, `git commit -m "..."` saves them as one version. Do not teach `git push` or GitHub here; they get their own lesson.
+- **5B:** `npm run` followed by a name starts a command that the project has already saved under that name. Use three: `npm run dev` (opens a test copy on your own computer), `npm test` (runs the automatic checks; `test` works without the word `run`) and `npm run build` (makes the final files for the browser). Do not teach installing packages here.
+
+**The four `explain` paragraphs, in this order**
+
+1. **What it is:** the tool in one plain sentence, with an everyday comparison.
+2. **Why it exists:** the problem people had without it.
+3. **You already did this:** a real command from this project, and what it did.
+4. **How it fits:** where it sits in the steps, the same as in the diagram.
+
+**What the file holds**
+
+- `diagram`, `explain`, `glossary`, `task`, `practice` (5) and `check` (3).
+- Leave out `exercise`, `bugCheck` and `tracer`. In the self-check, lines 7 and 8 and the hints then do not apply; say so instead of counting them.
+- Without a tracer, the Check step shows **no code**. So every `check` question must also stand on its own: put the command inside the question.
+- Ask about situations ("You changed 2 files but want to save only one. Which command chooses it?"), not about spelling a command from memory.
+- Explain that a command is typed in the terminal, and what a terminal is, before the first command appears.
+- Use only the commands named above. A made-up command or option is a must fix.
+
 ## What to hand back to Ian after each task
 
 1. The file(s) you changed, and for each one: "Self-check: 13 of 13", the word count of each `explain` paragraph, and what the self-check made you fix. If a line is still a no, say which one and why.
