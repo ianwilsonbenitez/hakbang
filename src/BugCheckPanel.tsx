@@ -102,7 +102,7 @@ export function BugCheckPanel({
               key={lineNumber}
               type="button"
               disabled={!isSearching}
-              aria-label={`${t.bugCheckLineLabel} ${lineNumber}`}
+              aria-label={`${t.bugCheckLineLabel} ${lineNumber}: ${text.trim()}`}
               onClick={() => tapLine(lineNumber)}
               className={lineClass(lineNumber)}
             >

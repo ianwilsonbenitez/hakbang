@@ -89,7 +89,7 @@ export function TracerPanel({ tracer }: TracerPanelProps) {
               className={
                 'flex min-h-9 flex-wrap items-center gap-x-3 px-3 font-mono text-[15px] ' +
                 (isCurrent ? 'bg-surface-raised ' : '') +
-                (isSkipped ? 'opacity-50' : '')
+                (isSkipped ? 'text-text-subtle' : '')
               }
             >
               <span aria-hidden="true" className="w-4 shrink-0 text-accent">
