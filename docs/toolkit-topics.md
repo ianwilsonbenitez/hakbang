@@ -52,4 +52,6 @@ Each lesson teaches it like school: **what it is**, **why it exists**, **you alr
 | 2026-12-23 | Permission rules (allow / deny) | A list of what an AI agent may and may not run | `.claude/settings.json` |
 | 2026-12-24 | Working directory | The folder a command starts from; the wrong one can make a command fail | Tests failed from `e:\` but passed from `E:\` |
 | 2026-12-24 | Reusable component | One piece of the screen, written once and used in many places | `CodeLines` in Check and Refresher |
+| 2026-12-24 | Audit script | A small program that checks every screen by itself and reports the problems | Found the scroll problem in 122 of 198 moves |
+| 2026-12-24 | Before and after measurement | Measuring the same thing before and after a fix, to prove the fix worked | 122 bad moves became 0 |
 | 2026-12-24 | Contrast ratio (4.5:1) | How clearly text stands out from its background | "Coming soon" cards were too faint |

@@ -120,6 +120,35 @@ One lesson per session, Git first. The file names below are final.
 - Explain that a command is typed in the terminal, and what a terminal is, before the first command appears.
 - Use only the commands named above. A made-up command or option is a must fix.
 
+## Task 6. Job-ready lessons: JSON, waiting, errors, secrets (plan items K4 to K7)
+
+**Do not start this task until Ian names it.** One lesson per session, in this order, because each one uses the lesson before it.
+
+| Lesson | New file | `unit` | Title (`en`) | The one new idea |
+| --- | --- | --- | --- | --- |
+| 6A | `unit-16-what-is-json.json` | 16 | JSON: data that can travel | JSON is an object or a list written as plain text, so it can be saved in a file or sent to a server. |
+| 6B | `unit-17-async-await.json` | 17 | Waiting with async and await | Some work takes time. `await` makes the function wait for the result before its next line runs. |
+| 6C | `unit-18-status-codes.json` | 18 | Status codes: how a server answers | The server sends a number with every reply: 200 worked, 400 bad request, 401 not logged in, 500 the server broke. |
+| 6D | `unit-19-try-catch.json` | 19 | When something fails: try and catch | Code in `try` runs first. If it fails, the computer jumps to `catch` instead of stopping. |
+| 6E | `unit-20-secrets-env.json` | 20 | Secrets and the .env file | A password or key stays in a `.env` file that is never committed. |
+
+Each lesson has a diagram in `docs/diagrams/` with the same name as its file.
+
+**What the learner knows by then:** every JavaScript lesson on the map, and the Git lesson (5A). Not known yet: `fetch`, `JSON.parse`, promises, `new Error`, `throw`. Do not use them without one plain sentence first, and never more than one per lesson.
+
+**Watch out for these facts**
+
+- **6A:** in JSON the names need double quotes: `{ "total": 250 }`. JSON is text, so the dot does not work on it until the computer turns it back into an object. Good bug check: a name without quotes in a `.json` text.
+- **6B:** `await` works inside a function marked `async`. It pauses only that function, not the whole app. Without `await` the variable holds "a result that is still coming", not the value. Good bug check: a missing `await`. Use a made-up function such as `getPrice()`, and say in the text that it takes about one second.
+- **6C:** 401 means "we do not know who you are" (log in first). Do not teach 403 or 404 in the same lesson. Reuse `if` and `===`: `if (status === 200)`. No `fetch`.
+- **6D:** when a line in `try` fails, the lines after it inside `try` do not run. Show this in the tracer with `skippedLines`. If nothing fails, `catch` is skipped. A status such as 400 does not make `catch` run by itself; do not say that it does.
+- **6E:** `.gitignore` is the list of files Git leaves out. A key that was already committed must be replaced, because old versions keep it. A key in browser code can be read by anyone, even when it came from a `.env` file. Use fake keys only, such as `API_KEY=example-only`.
+
+**What each file holds**
+
+- 6A, 6B, 6C and 6D: all parts, with `exercise`, `bugCheck`, `tracer` and `practice` (5).
+- 6E: `diagram`, `explain`, `glossary`, `task`, `practice` (5) and `check` (3) only, like the lessons in Task 5.
+
 ## What to hand back to Ian after each task
 
 1. The file(s) you changed, and for each one: "Self-check: 13 of 13", the word count of each `explain` paragraph, and what the self-check made you fix. If a line is still a no, say which one and why.

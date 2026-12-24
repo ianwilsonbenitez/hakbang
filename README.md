@@ -15,6 +15,7 @@ A visual, self-paced web app that teaches the skills junior AI-assisted develope
 - **Independent check**: three questions with no hints. The score is saved.
 - **Find the bug**: tap the buggy line, then explain why in your own words.
 - **Practice mode**: quick questions built from each lesson's "Words to know".
+- **Refresher**: up to 10 mixed questions from finished lessons, then a list of the lessons to review.
 - **Continue card**: the skill map shows the next lesson, so you can pick up where you left off.
 - **Saved progress** in the browser, with Export / Import of a JSON backup.
 - One English / Taglish switch for the whole app, and light and dark themes.
@@ -57,7 +58,7 @@ This project is built by one person together with two AI assistants, each with i
 | `src/` and config files | Claude Code |
 | `content/lessons/`, `docs/diagrams/` | Gemini |
 
-The shared rules live in [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and `docs/`. The owner runs every git, test, build and deploy command by hand, so each step is learned and not just generated.
+The shared rules live in [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and `docs/`. Until December 23, 2026 the owner ran every git, test, build and deploy command by hand. Since then Claude Code runs them, but only after lint, tests and build pass and a separate review agent has read the change. The owner decides what gets built.
 
 ## Stack
 
