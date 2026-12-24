@@ -48,6 +48,7 @@ export const en = {
   nodeCeilingWithMathMin: 'A ceiling with Math.min',
   nodeBestWithMathMax: 'Keeping the best with Math.max',
   nodeCheckingListWithSome: 'Checking a list with .some',
+  nodeWhatIsJson: 'JSON: data that can travel',
   nodeIfAndElse: 'Choosing with if / else',
   nodeComparingNumbers: 'Comparing numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',

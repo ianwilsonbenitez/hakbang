@@ -29,8 +29,8 @@ function progressWith(entry: Progress['lessons'][string]): Progress {
 }
 
 describe('SKILL_NODES', () => {
-  it('has exactly 21 nodes', () => {
-    expect(SKILL_NODES).toHaveLength(21)
+  it('has exactly 22 nodes', () => {
+    expect(SKILL_NODES).toHaveLength(22)
   })
 
   it('gives every node its own id', () => {
@@ -149,6 +149,7 @@ describe('getNodesInColumn', () => {
       'ceiling-with-math-min',
       'best-with-math-max',
       'checking-a-list-with-some',
+      'what-is-json',
     ])
   })
 

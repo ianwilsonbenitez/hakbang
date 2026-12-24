@@ -59,7 +59,7 @@ Do this after writing, in the same session. Open the saved file again and read i
 
 Task 1 (fix Unit 1), Task 2 (Unit 0 as two lessons) and Task 3 (six lessons from Hakbang's own functions) are done. So are the lessons on if / else, comparisons, && || !, objects, lists and loops.
 
-Task 4 (all four batches) and Task 5 (Git and npm) were finished on Dec 24, 2026. They stay below as examples; do not redo them.
+Task 4 (all four batches) and Task 5 (Git and npm) were finished on Dec 24, 2026. They stay below as examples; do not redo them. Lesson 6A (JSON) of Task 6 is done too.
 
 ## Task 4. Make the later lessons easy to follow (rest of plan item 34)
 

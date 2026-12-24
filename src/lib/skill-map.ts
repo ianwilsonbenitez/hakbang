@@ -124,6 +124,13 @@ export const SKILL_NODES: SkillNode[] = [
     titleKey: 'nodeCheckingListWithSome',
     lessonId: 'unit-06-isacceptedanswer',
   },
+  // After objects, lists and the dot, because JSON is an object or a list written as text.
+  {
+    id: 'what-is-json',
+    column: 'javascript',
+    titleKey: 'nodeWhatIsJson',
+    lessonId: 'unit-16-what-is-json',
+  },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
   // The tools behind every session (item 37). Git first, because the others build on commits.
   { id: 'toolkit-git', column: 'toolkit', titleKey: 'nodeToolkitGit', lessonId: 'unit-14-git-commit' },

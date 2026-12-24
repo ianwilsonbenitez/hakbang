@@ -150,7 +150,7 @@ From a PH job market scan (kept private, not in this repo) and plans by hakbang-
 - K1. **(done)** Objects `{ key: value }` and the dot (`order.total`).
 - K2. **(done)** Lists `[ ]`: `[0]` and `.length`.
 - K3. **(done)** Loops.
-- K4. What is JSON? (objects and lists as plain text that can travel).
+- K4. **(done)** What is JSON? (objects and lists as plain text that can travel).
 - K5. Waiting with `async` / `await`.
 - K6. Two lessons (Ian approved the split, Dec 24, 2026): status codes (200, 400, 401, 500), then `try` / `catch`.
 - K7. Secrets in `.env` (shared with the item 37 toolkit column).

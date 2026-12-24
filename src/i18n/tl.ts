@@ -50,6 +50,7 @@ export const tl: typeof en = {
   nodeCeilingWithMathMin: 'Ceiling gamit ang Math.min',
   nodeBestWithMathMax: 'Pag-keep ng best gamit ang Math.max',
   nodeCheckingListWithSome: 'Pag-check ng list gamit ang .some',
+  nodeWhatIsJson: 'JSON: data na pwedeng ipadala',
   nodeIfAndElse: 'Pagpili gamit ang if / else',
   nodeComparingNumbers: 'Pag-compare ng numbers',
   nodeAndOrNot: 'And, or, not (&& || !)',
