@@ -115,7 +115,7 @@ Ian's real use of unit 10: the Explain text was hard at first, but it clicked on
 33. **(done)** **Explain one paragraph at a time.** Show the first paragraph with a "Next" button that reveals the next one; the task appears after the last paragraph. App only, no schema change. About 1 session.
 34. **(done)** **Rewrite the dense paragraphs (Gemini).** Rule: one new idea per paragraph, example first, about 2 sentences. Start with units 10, 6, 1 and 0A, then the rest. Claude gives Ian one paste-ready Gemini prompt and adds the rule to the lesson-checker so new lessons follow it. No schema change (`explain` already allows up to 4 paragraphs; if 4 is too few, that is a schema change, Ian approves).
 35. **(done)** **Practice mode from "Words to know".** Quick questions built from each lesson's glossary (which word matches this meaning?), for lessons already started. No schema change. About 1–2 sessions.
-36. **(app part done, Dec 23, 2026; Gemini writes the questions in Task 4 of `docs/gemini-brief.md`)** **More practice questions per lesson.** A new optional `practice` list in each lesson, shaped like `check` questions, with new examples of the same idea. Schema change: Ian approves, both AIs are told. About 2 sessions.
+36. **(done)** **More practice questions per lesson.** A new optional `practice` list in each lesson, shaped like `check` questions, with new examples of the same idea. Schema change: Ian approves, both AIs are told. About 2 sessions.
 
 37. **"Your real toolkit" lessons (Gemini, Ian asked Dec 6, 2026).** A new skill map column for tools and terms Ian already uses without knowing their names. Each lesson teaches like a school class:
     1. **What it is**: the product or idea in one plain sentence (for example "GitHub is a website that keeps a copy of your code online, with every saved version").
@@ -171,7 +171,7 @@ Shortened on Dec 10, 2026 (Ian: "park na lang"): only job skills stay. Items 19,
 1. Item 4: README "What I learned" (job-ready pass; Ian answers 3 questions in his own words) **(done)** + check the Milestone 1 list (still open).
 2. **(done)** K1 → K2 → K3 (the missing JS basics).
    **Apply checkpoint:** after steps 1–2, Claude tells Ian he can start applying to junior roles. Learning continues in parallel.
-3. Item 36 (practice questions per lesson).
+3. **(done)** Item 36 (practice questions per lesson).
 4. Item 37 toolkit column, together with K4 → K7. Git and npm lessons come first: since Dec 23, 2026 Claude runs those commands, so Hakbang is where Ian learns them.
 5. K8 → K13, one lesson each.
 6. **(done)** Item 41 refresher.
