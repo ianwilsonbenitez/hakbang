@@ -57,6 +57,12 @@ function App() {
   // Kept here, not in RefresherScreen, so the list is still on the map after opening one of its lessons.
   const [reviewList, setReviewList] = useState<ReviewItem[]>([])
 
+  // Every screen starts at its top. Without this, a phone keeps the old scroll position.
+  function openView(newView: View) {
+    setView(newView)
+    window.scrollTo(0, 0)
+  }
+
   // Saves only here, when the learner does something. Never on load, so a load can never overwrite saved data.
   function handleTaskPassed(lessonId: string) {
     const updated = markTaskPassed(progress, lessonId)
@@ -125,7 +131,7 @@ function App() {
         onBugCheckPassed={(wrongTaps) => handleBugCheckPassed(lesson.id, wrongTaps)}
         bugCheckExplained={progress.lessons[lesson.id]?.bugCheckExplained === true}
         onBugCheckExplained={() => handleBugCheckExplained(lesson.id)}
-        onClose={() => setView({ name: 'map' })}
+        onClose={() => openView({ name: 'map' })}
       />
     )
   }
@@ -142,30 +148,30 @@ function App() {
             <SkillMapScreen
               progress={progress}
               partsByLessonId={partsByLessonId}
-              onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
+              onOpenLesson={(lessonId) => openView({ name: 'lesson', lessonId })}
             />
-            <PracticeCard words={practiceWords} onStart={() => setView({ name: 'practice' })} />
+            <PracticeCard words={practiceWords} onStart={() => openView({ name: 'practice' })} />
             <RefresherCard
               lessons={validLessons}
               progress={progress}
               reviewList={reviewList}
-              onStart={() => setView({ name: 'refresher' })}
-              onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
+              onStart={() => openView({ name: 'refresher' })}
+              onOpenLesson={(lessonId) => openView({ name: 'lesson', lessonId })}
             />
             <BackupPanel progress={progress} onImport={handleImport} />
           </>
         ) : view.name === 'practice' ? (
           <>
-            <button type="button" onClick={() => setView({ name: 'map' })} className={buttonClass}>
+            <button type="button" onClick={() => openView({ name: 'map' })} className={buttonClass}>
               {t.backToMap}
             </button>
             <div className="mt-6">
-              <PracticeScreen words={practiceWords} onClose={() => setView({ name: 'map' })} />
+              <PracticeScreen words={practiceWords} onClose={() => openView({ name: 'map' })} />
             </div>
           </>
         ) : view.name === 'refresher' ? (
           <>
-            <button type="button" onClick={() => setView({ name: 'map' })} className={buttonClass}>
+            <button type="button" onClick={() => openView({ name: 'map' })} className={buttonClass}>
               {t.backToMap}
             </button>
             <div className="mt-6">
@@ -173,14 +179,14 @@ function App() {
                 lessons={validLessons}
                 progress={progress}
                 onFinished={setReviewList}
-                onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
-                onClose={() => setView({ name: 'map' })}
+                onOpenLesson={(lessonId) => openView({ name: 'lesson', lessonId })}
+                onClose={() => openView({ name: 'map' })}
               />
             </div>
           </>
         ) : (
           <>
-            <button type="button" onClick={() => setView({ name: 'map' })} className={buttonClass}>
+            <button type="button" onClick={() => openView({ name: 'map' })} className={buttonClass}>
               {t.backToMap}
             </button>
             <div className="mt-6">

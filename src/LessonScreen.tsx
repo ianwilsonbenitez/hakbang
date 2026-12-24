@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BugCheckPanel } from './BugCheckPanel'
 import { CheckPanel } from './CheckPanel'
 import { DiagramView } from './DiagramView'
@@ -212,6 +212,18 @@ export function LessonScreen({
     debug: t.stepDebug,
   }
 
+  const sectionRef = useRef<HTMLElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+
+  // Next and Back sit under the step, so on a phone the new step would open in its middle.
+  // Go to the top of the lesson, and move focus so the next Tab starts from the new step.
+  function goToStep(newStep: LessonStep) {
+    setStep(newStep)
+    const section = sectionRef.current
+    if (section !== null && section.getBoundingClientRect().top < 0) section.scrollIntoView()
+    contentRef.current?.focus({ preventScroll: true })
+  }
+
   // Each panel sits in its own wrapper that is hidden, not removed, so opened hints,
   // typed answers and the tracer position survive a step change.
   function stepClass(lessonStep: LessonStep): string {
@@ -219,7 +231,7 @@ export function LessonScreen({
   }
 
   return (
-    <section>
+    <section ref={sectionRef}>
       <p className="font-mono text-xs uppercase tracking-wider text-text-subtle">
         {t.unitLabel} {lesson.unit} · {lesson.minutes} {t.minutesShort}
       </p>
@@ -251,7 +263,13 @@ export function LessonScreen({
         onSelect={setStep}
       />
 
-      <div className="mt-6">
+      <div
+        ref={contentRef}
+        tabIndex={-1}
+        role="group"
+        aria-label={stepLabels[step]}
+        className="mt-6 outline-hidden"
+      >
         {step === 'picture' && <PictureStep lesson={lesson} />}
         {step === 'explain' && (
           <ExplainStep
@@ -310,14 +328,14 @@ export function LessonScreen({
         <button
           type="button"
           disabled={step === 'picture'}
-          onClick={() => setStep(previousStep(steps, step))}
+          onClick={() => goToStep(previousStep(steps, step))}
           className={secondaryButtonClass}
         >
           {t.back}
         </button>
         <button
           type="button"
-          onClick={() => (isLastStep ? onClose() : setStep(nextStep(steps, step)))}
+          onClick={() => (isLastStep ? onClose() : goToStep(nextStep(steps, step)))}
           className={secondaryButtonClass}
         >
           {isLastStep ? t.backToMap : t.next}
