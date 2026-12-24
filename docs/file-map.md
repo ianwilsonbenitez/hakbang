@@ -13,6 +13,7 @@ Two kinds of code files:
 index.html → main.tsx → LanguageProvider → App ─┬─ TopBar           (language and theme switches)
                                                 ├─ SkillMapScreen   (the map, "Up next" card)
                                                 ├─ PracticeScreen   (word quiz)
+                                                ├─ RefresherScreen  (mixed questions)
                                                 ├─ BackupPanel      (Export / Import)
                                                 └─ LessonScreen     (one lesson, step by step)
                                                      ├─ StepDots       (dots and "2 of 6")
@@ -36,13 +37,15 @@ Where progress goes:
 | File | What it does |
 | --- | --- |
 | `main.tsx` | Starts the app. Puts `App` inside `LanguageProvider` and draws it into the page. |
-| `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map, lesson or practice). Loads every lesson once with `loadLessonLibrary`. Saves progress only in a click handler, never on load. |
+| `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map, lesson, practice or refresher). Loads every lesson once with `loadLessonLibrary`. Saves progress only in a click handler, never on load. |
 | `SkillMapScreen.tsx` | The skill map: 4 columns of nodes with the Toolkit row under them, each with a status and 3 pips. Also the "Up next / Continue" card, the "Next" label, and the panel for the selected skill. |
 | `LessonScreen.tsx` | One lesson, one step at a time: Picture, Explain (with the task under it), Trace, Debug, Build, Practice, Check. Steps a lesson does not have are left out. Panels are hidden, not removed, so typed answers stay.
 | `TracerPanel.tsx` | The code tracer: a guess first, then step through the code and watch the variables. |
 | `BugCheckPanel.tsx` | Tap the line with the bug, explain it in your own words, then compare with the model answer. |
 | `StepDots.tsx` | The dots at the top of a lesson, with "2 of 6". A finished step shows a check mark. |
 | `PracticeScreen.tsx` | The word quiz from "Words to know", and its card on the map. Nothing is saved. |
+| `RefresherScreen.tsx` | The refresher: up to 10 mixed questions from finished lessons, then the score and the "Review these" list. Also its card on the map. Nothing is saved. |
+| `CodeLines.tsx` | A lesson's code with line numbers, shown above a question in Check and in the refresher. |
 | `BackupPanel.tsx` | Export and Import of the progress file, with a warning before replacing. |
 | `TopBar.tsx` | The app name, the language switch and the theme switch. |
 | `LessonInvalid.tsx` | What shows when a lesson file is broken: the list of problems. |
@@ -69,6 +72,7 @@ Where progress goes:
 | `tracer.ts` | The tracer rules: next / previous step, skipped lines, and "a guess is needed first". |
 | `bug-check.ts` | The bug check rules: is this the bug line, count wrong taps once per line, and is the explanation long enough. |
 | `practice.ts` | Builds the word quiz, and avoids wrong options that could also be right. |
+| `refresher.ts` | Builds the refresher round (7 check questions and 3 words, from as many finished lessons as it can) and the "Review these" list. |
 | `shuffle.ts` | Mixes a list into a random order without changing the original. |
 | `backup.ts` | Names and writes the backup file, and checks a file before Import. |
 | `progress.ts` | Saved progress: `parseProgress` (checks untrusted data), `loadProgress`, `saveProgress`, and one `mark...` function for each thing the learner does. Each makes a new object and never edits the old one. Keeps the best score, the fewest hints and the fewest wrong taps. |

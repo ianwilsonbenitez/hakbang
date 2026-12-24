@@ -7,6 +7,8 @@ import { PracticeCard, PracticeScreen } from './PracticeScreen'
 import { collectPracticeWords } from './lib/practice'
 import { listBundledLessonFiles, loadLessonLibrary } from './lib/lesson-library'
 import { getLessonParts } from './lib/skill-map'
+import { RefresherCard, RefresherScreen } from './RefresherScreen'
+import type { ReviewItem } from './lib/refresher'
 import { SkillMapScreen } from './SkillMapScreen'
 import { TopBar } from './TopBar'
 import {
@@ -32,10 +34,10 @@ const partsByLessonId = Object.fromEntries(
   ),
 )
 
-// Every valid lesson, for the word practice.
+// Every valid lesson, for the word practice and the refresher.
 const validLessons = Object.values(library).flatMap((result) => (result.ok ? [result.lesson] : []))
 
-type View = { name: 'map' } | { name: 'lesson'; lessonId: string } | { name: 'practice' }
+type View = { name: 'map' } | { name: 'lesson'; lessonId: string } | { name: 'practice' } | { name: 'refresher' }
 
 const buttonClass =
   'min-h-11 rounded-md border border-border-strong bg-surface px-4 font-semibold text-accent'
@@ -52,6 +54,8 @@ function App() {
 
   const [progress, setProgress] = useState(() => loadProgress(localStorage))
   const [view, setView] = useState<View>({ name: 'map' })
+  // Kept here, not in RefresherScreen, so the list is still on the map after opening one of its lessons.
+  const [reviewList, setReviewList] = useState<ReviewItem[]>([])
 
   // Saves only here, when the learner does something. Never on load, so a load can never overwrite saved data.
   function handleTaskPassed(lessonId: string) {
@@ -88,6 +92,8 @@ function App() {
   function handleImport(imported: Progress) {
     setProgress(imported)
     saveProgress(localStorage, imported)
+    // The old list came from the progress that was just replaced.
+    setReviewList([])
   }
 
   // A plain function and not a component, so typed answers in the lesson are not lost on each re-render.
@@ -139,6 +145,13 @@ function App() {
               onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
             />
             <PracticeCard words={practiceWords} onStart={() => setView({ name: 'practice' })} />
+            <RefresherCard
+              lessons={validLessons}
+              progress={progress}
+              reviewList={reviewList}
+              onStart={() => setView({ name: 'refresher' })}
+              onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
+            />
             <BackupPanel progress={progress} onImport={handleImport} />
           </>
         ) : view.name === 'practice' ? (
@@ -148,6 +161,21 @@ function App() {
             </button>
             <div className="mt-6">
               <PracticeScreen words={practiceWords} onClose={() => setView({ name: 'map' })} />
+            </div>
+          </>
+        ) : view.name === 'refresher' ? (
+          <>
+            <button type="button" onClick={() => setView({ name: 'map' })} className={buttonClass}>
+              {t.backToMap}
+            </button>
+            <div className="mt-6">
+              <RefresherScreen
+                lessons={validLessons}
+                progress={progress}
+                onFinished={setReviewList}
+                onOpenLesson={(lessonId) => setView({ name: 'lesson', lessonId })}
+                onClose={() => setView({ name: 'map' })}
+              />
             </div>
           </>
         ) : (
