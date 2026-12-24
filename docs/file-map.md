@@ -37,7 +37,7 @@ Where progress goes:
 | --- | --- |
 | `main.tsx` | Starts the app. Puts `App` inside `LanguageProvider` and draws it into the page. |
 | `App.tsx` | The top component. Holds the theme, the saved progress and which screen is open (map, lesson or practice). Loads every lesson once with `loadLessonLibrary`. Saves progress only in a click handler, never on load. |
-| `SkillMapScreen.tsx` | The skill map: 4 columns of nodes, each with a status and 3 pips. Also the "Up next / Continue" card, the "Next" label, and the panel for the selected skill. |
+| `SkillMapScreen.tsx` | The skill map: 4 columns of nodes with the Toolkit row under them, each with a status and 3 pips. Also the "Up next / Continue" card, the "Next" label, and the panel for the selected skill. |
 | `LessonScreen.tsx` | One lesson, one step at a time: Picture, Explain (with the task under it), Trace, Debug, Build, Practice, Check. Steps a lesson does not have are left out. Panels are hidden, not removed, so typed answers stay.
 | `TracerPanel.tsx` | The code tracer: a guess first, then step through the code and watch the variables. |
 | `BugCheckPanel.tsx` | Tap the line with the bug, explain it in your own words, then compare with the model answer. |

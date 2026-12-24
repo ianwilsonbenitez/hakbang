@@ -36,7 +36,7 @@ Text must meet 4.5:1 contrast on its background. Colours that must be told apart
 
 ## The 5 approved screens
 
-1. **Skill map** — sidebar (Skill map, Lessons, Review, Progress & backup; "Review now" card; weekly hours box, no streaks). Nodes in 4 columns (Foundations, JavaScript, Debugging, React); each node shows 3 mastery pips. Right panel: selected skill, its 3 steps, "Continue lesson" and "Open in code tracer".
+1. **Skill map** — sidebar (Skill map, Lessons, Review, Progress & backup; "Review now" card; weekly hours box, no streaks). Nodes in 4 columns (Foundations, JavaScript, Debugging, React), with a full-width "Your real toolkit" row under them (Ian approved, Dec 24, 2026); each node shows 3 mastery pips. Right panel: selected skill, its 3 steps, "Continue lesson" and "Open in code tracer".
 2. **Code tracer** — code on the left with line numbers, ▶ on the current line, inline notes (`days = 18`, `false, skipped`), skipped lines faded; Reset / Previous / Step; step dots. Right: "VARIABLE WATCH — What the computer remembers" (Taglish: "Ang tanda ng computer"), the condition worked out (`18 <= 30 → true`), plain explanation, and a "predict first" question before stepping.
 3. **Lesson (focus mode)** — no sidebar. Top bar: close, unit name, steps Picture · Explain · Try it, language and theme switches. Diagram first, then plain explanation, then one small task.
 4. **Exercise** — left (indigo): guided exercise with a blank to fill and 3 hints unlocking in order, "Hints used: x of 3". Right (amber): "Bug check · no hints", tap the buggy line, explain why in a text box.

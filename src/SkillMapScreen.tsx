@@ -272,11 +272,11 @@ export function SkillMapScreen({ progress, partsByLessonId, onOpenLesson }: Skil
           {SKILL_COLUMNS.map((column) => {
             const nodes = getNodesInColumn(column.id)
             return (
-              <div key={column.id} className="min-w-0">
+              <div key={column.id} className={column.wide ? 'min-w-0 sm:col-span-2' : 'min-w-0'}>
                 <h3 className="font-mono text-xs uppercase tracking-wider text-text-subtle">
                   {t[column.titleKey]}
                 </h3>
-                <div className="mt-3 space-y-3">
+                <div className={'mt-3 grid grid-cols-1 gap-3 ' + (column.wide ? 'sm:grid-cols-2' : '')}>
                   {nodes.length === 0 ? (
                     <p className="text-sm text-text-subtle">{t.columnEmpty}</p>
                   ) : (

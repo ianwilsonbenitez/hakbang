@@ -4,7 +4,7 @@ import type { LessonParts, Mastery } from './mastery'
 import type { Progress } from './progress'
 import { getMastery, isFinished } from './mastery'
 
-export type SkillColumn = 'foundations' | 'javascript' | 'debugging' | 'react'
+export type SkillColumn = 'foundations' | 'javascript' | 'debugging' | 'react' | 'toolkit'
 
 export type NodeStatus = 'comingSoon' | 'notStarted' | 'inProgress' | 'finished'
 
@@ -125,14 +125,21 @@ export const SKILL_NODES: SkillNode[] = [
     lessonId: 'unit-06-isacceptedanswer',
   },
   { id: 'spot-the-bug', column: 'debugging', titleKey: 'nodeSpotTheBug', lessonId: null },
+  // The tools behind every session (item 37). Git first, because the others build on commits.
+  { id: 'toolkit-git', column: 'toolkit', titleKey: 'nodeToolkitGit', lessonId: null },
+  { id: 'toolkit-github', column: 'toolkit', titleKey: 'nodeToolkitGithub', lessonId: null },
+  { id: 'toolkit-npm', column: 'toolkit', titleKey: 'nodeToolkitNpm', lessonId: null },
+  { id: 'toolkit-testing', column: 'toolkit', titleKey: 'nodeToolkitTesting', lessonId: null },
 ]
 
-// The four columns, left to right (top to bottom on a phone).
-export const SKILL_COLUMNS: { id: SkillColumn; titleKey: keyof typeof en }[] = [
+// The four columns, left to right (top to bottom on a phone), then the toolkit.
+// `wide` puts a column in its own full-width row under the others.
+export const SKILL_COLUMNS: { id: SkillColumn; titleKey: keyof typeof en; wide?: boolean }[] = [
   { id: 'foundations', titleKey: 'columnFoundations' },
   { id: 'javascript', titleKey: 'columnJavascript' },
   { id: 'debugging', titleKey: 'columnDebugging' },
   { id: 'react', titleKey: 'columnReact' },
+  { id: 'toolkit', titleKey: 'columnToolkit', wide: true },
 ]
 
 export function getNodesInColumn(column: SkillColumn): SkillNode[] {

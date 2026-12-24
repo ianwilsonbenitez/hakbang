@@ -29,8 +29,8 @@ function progressWith(entry: Progress['lessons'][string]): Progress {
 }
 
 describe('SKILL_NODES', () => {
-  it('has exactly fourteen nodes', () => {
-    expect(SKILL_NODES).toHaveLength(17)
+  it('has exactly 21 nodes', () => {
+    expect(SKILL_NODES).toHaveLength(21)
   })
 
   it('gives every node its own id', () => {
@@ -95,13 +95,19 @@ describe('getNodeStatus', () => {
 })
 
 describe('SKILL_COLUMNS', () => {
-  it('has the four columns in the approved order', () => {
+  it('has the four columns in the approved order, then the toolkit', () => {
     expect(SKILL_COLUMNS.map((column) => column.id)).toEqual([
       'foundations',
       'javascript',
       'debugging',
       'react',
+      'toolkit',
     ])
+  })
+
+  it('gives only the toolkit its own full-width row', () => {
+    const wide = SKILL_COLUMNS.filter((column) => column.wide)
+    expect(wide.map((column) => column.id)).toEqual(['toolkit'])
   })
 
   it('has a title in both languages for every column', () => {
