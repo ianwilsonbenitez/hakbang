@@ -124,6 +124,178 @@
       "tl": "Malaking S ang gamit sa player.Score sa line 2, kaya hindi ito tugma sa lowercase na key na score sa { name: \"Kai\", score: 120 }. Dapat player.score >= 100 ang nakasulat para mabasa ang 120 at mag-return ng \"New record\"."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A bakery stores let cake = { flavor: \"Ube\", price: 420 }. What does cake.price give back?",
+        "tl": "Naka-save sa isang bakery ang let cake = { flavor: \"Ube\", price: 420 }. Ano ang ibinabalik ng cake.price?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "420, because price is the slot holding 420",
+            "tl": "420, dahil 420 ang laman ng slot na price"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Ube\", because the dot reads the first slot",
+            "tl": "\"Ube\", dahil laging unang slot ang binabasa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"price\", because the dot gives the key",
+            "tl": "\"price\", dahil ang key ang ibinabalik"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "cake.price looks up the key price inside cake and gives back its value, 420.",
+        "tl": "Hinahanap ng cake.price ang key na price sa loob ng cake at ibinabalik ang value nito, na 420."
+      }
+    },
+    {
+      "question": {
+        "en": "A library stores let book = { title: \"Noli\", available: false }. What does book.available give back?",
+        "tl": "Naka-save sa isang library ang let book = { title: \"Noli\", available: false }. Ano ang ibinabalik ng book.available?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Noli\", because title is stored in the box",
+            "tl": "\"Noli\", dahil nakatabi ang title sa kahon"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because the book object already exists",
+            "tl": "true, dahil may laman na ang book object na ito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because available holds false inside",
+            "tl": "false, dahil false ang laman ng slot na ito"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Inside book, the key available holds false, so book.available gives back false.",
+        "tl": "Sa loob ng book, false ang laman ng key na available, kaya false ang ibinabalik ng book.available."
+      }
+    },
+    {
+      "question": {
+        "en": "A delivery box is let parcel = { weight: 8, fragile: true }. What does parcel.weight >= 5 give back?",
+        "tl": "May delivery box na let parcel = { weight: 8, fragile: true }. Ano ang ibinabalik ng parcel.weight >= 5?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "8, because parcel.weight stops before >=",
+            "tl": "8, dahil humihinto ito sa parcel.weight"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because parcel.weight is 8 and 8 >= 5",
+            "tl": "true, dahil 8 ang parcel.weight at 8 >= 5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because you cannot compare a dot value",
+            "tl": "false, dahil hindi pwedeng i-compare ang dot value"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "First, parcel.weight reads 8. Then 8 >= 5 is checked and gives back true.",
+        "tl": "Una, binabasa ng parcel.weight ang 8. Pagkatapos, chine-check ang 8 >= 5 at nagbibigay ng true."
+      }
+    },
+    {
+      "question": {
+        "en": "A rider object is let rider = { name: \"Ben\", trips: 14 }. Why will rider.Trips fail to find 14?",
+        "tl": "May rider object na let rider = { name: \"Ben\", trips: 14 }. Bakit hindi makikita ng rider.Trips ang 14?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Trips has a capital T, not a small t like trips",
+            "tl": "Malaking T ang Trips, dapat eksakto ang titik"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Trips is a number, so it cannot use a dot",
+            "tl": "Number ang trips, kaya bawal gamitan ng dot"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Trips is the second slot, so it needs two dots here",
+            "tl": "Pangalawang slot ang trips, kaya dalawang dot dapat"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Dot lookup must match small and capital letters exactly. Because the key is trips (lowercase t), rider.Trips will not find it.",
+        "tl": "Dapat eksakto ang maliit at malaking titik sa dot lookup. Dahil lowercase t ang trips, hindi ito makikita ng rider.Trips."
+      }
+    },
+    {
+      "question": {
+        "en": "A room object is { floor: 3, clean: true } stored in room. Which check asks whether the room is clean?",
+        "tl": "May room object na { floor: 3, clean: true } sa variable na room. Aling check ang nagtatanong kung malinis ang room?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "clean.room === true",
+            "tl": "clean.room === true"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "room.floor === clean",
+            "tl": "room.floor === clean"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "room.clean === true",
+            "tl": "room.clean === true"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Put the object name (room) first, then a dot, then the key name (clean), then === true: room.clean === true.",
+        "tl": "Ilagay muna ang pangalan ng object (room), sunod ang dot, tapos ang key name (clean), at === true: room.clean === true."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

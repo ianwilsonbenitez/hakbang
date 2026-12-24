@@ -56,8 +56,8 @@
   ],
   "task": {
     "question": {
-      "en": "A commuter app stores routes = [\"Divisoria\", \"Cubao\", \"Monumento\"] and runs routes.some((route) => route === \"Cubao\") to check if at least one jeep goes to Cubao. What does it give back?",
-      "tl": "Naka-save sa isang commuter app ang routes = [\"Divisoria\", \"Cubao\", \"Monumento\"] at pinatakbo nito ang routes.some((route) => route === \"Cubao\") para i-check kung may kahit isang jeep pa-Cubao. Ano ang ibinabalik nito?"
+      "en": "routes holds [\"Divisoria\", \"Cubao\", \"Monumento\"]. What does routes.some((route) => route === \"Cubao\") give back?",
+      "tl": "Hawak ng routes ang [\"Divisoria\", \"Cubao\", \"Monumento\"]. Ano ang ibinabalik ng routes.some((route) => route === \"Cubao\")?"
     },
     "options": [
       {
@@ -125,6 +125,178 @@
       "tl": "Kino-compare ng line 2 ang answer sa sarili nito (answer === answer), na laging true—kaya kahit maling sagot ay tinatanggap basta may laman ang list. Dapat accepted === answer ang nakasulat para ma-check ang bawat item sa list laban sa sagot ng learner."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "days holds [\"Mon\", \"Tue\", \"Wed\"]. What does days.some((day) => day === \"Mon\") give back?",
+        "tl": "Hawak ng days ang [\"Mon\", \"Tue\", \"Wed\"]. Ano ang ibinabalik ng days.some((day) => day === \"Mon\")?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Mon\", because .some gives back the item",
+            "tl": "\"Mon\", dahil item ang balik ng .some"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "true, because \"Mon\" is a match in the list",
+            "tl": "true, dahil tugma ang \"Mon\" sa list na ito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because \"Tue\" and \"Wed\" do not match Mon",
+            "tl": "false, dahil hindi lahat ng item ay tugma dito"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": ".some checks the first item \"Mon\" === \"Mon\" (true), stops right away, and gives back true.",
+        "tl": "Chine-check ng .some ang unang item na \"Mon\" === \"Mon\" (true), humihinto agad, at nagbabalik ng true."
+      }
+    },
+    {
+      "question": {
+        "en": "scores holds [40, 55, 90]. What does scores.some((score) => score >= 80) give back?",
+        "tl": "Hawak ng scores ang [40, 55, 90]. Ano ang ibinabalik ng scores.some((score) => score >= 80)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "true, because 90 >= 80 is true on item 3",
+            "tl": "true, dahil true ang 90 >= 80 sa item 3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "false, because 40 >= 80 failed right at start",
+            "tl": "false, dahil nag-false ang 40 >= 80 sa una"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "90, because 90 is the passing score",
+            "tl": "90, dahil 90 ang pasadong score"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": ".some checks 40 (false), 55 (false), then 90 (true). Because at least one score passed, .some gives back true.",
+        "tl": "Chine-check ng .some ang 40 (false), 55 (false), tapos 90 (true). Dahil may kahit isang score na pumasa, true ang ibinabalik ng .some."
+      }
+    },
+    {
+      "question": {
+        "en": "prices holds [120, 150, 200]. What does prices.some((price) => price < 100) give back?",
+        "tl": "Hawak ng prices ang [120, 150, 200]. Ano ang ibinabalik ng prices.some((price) => price < 100)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "true, because the list is not empty",
+            "tl": "true, dahil may tatlong item sa prices"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because zero items in prices are under 100",
+            "tl": "0, dahil walang item sa prices na mababa sa 100"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "false, because no item is smaller than 100",
+            "tl": "false, dahil walang item na mababa sa 100"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "120 < 100, 150 < 100, and 200 < 100 are all false. With zero matches by the end of the list, .some returns false.",
+        "tl": "False lahat ang 120 < 100, 150 < 100, at 200 < 100. Dahil walang tumugma hanggang dulo ng list, false ang ibinabalik ng .some."
+      }
+    },
+    {
+      "question": {
+        "en": "In colors.some((color) => color === \"red\"), what does the name color hold each time the arrow runs?",
+        "tl": "Sa colors.some((color) => color === \"red\"), ano ang hawak ng pangalang color tuwing tumatakbo ang arrow?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The whole colors list all at once",
+            "tl": "Ang buong list ng colors nang sabay"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One single item from colors at a time",
+            "tl": "Isang item lang mula sa colors sa bawat ikot"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The final true or false answer from .some",
+            "tl": "Ang huling true o false na sagot mula sa .some"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The name inside ( ) before => holds one item from the list at a time as .some steps through it.",
+        "tl": "Ang pangalan sa loob ng ( ) bago ang => ay humahawak ng isang item mula sa list sa bawat ikot ng .some."
+      }
+    },
+    {
+      "question": {
+        "en": "A list codes holds [\"A1\", \"B2\"], and typed holds the user's input. Which check asks whether typed matches at least one item in codes?",
+        "tl": "Hawak ng list na codes ang [\"A1\", \"B2\"], at hawak ng typed ang input ng user. Aling check ang nagtatanong kung tugma ang typed sa kahit isang item sa codes?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "codes.some((code) => code === typed)",
+            "tl": "codes.some((code) => code === typed)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "codes.some((code) => typed === typed)",
+            "tl": "codes.some((code) => typed === typed)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "codes.some((code) => code === code)",
+            "tl": "codes.some((code) => code === code)"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "code === typed compares each list item against typed. Comparing typed === typed or code === code would always give true.",
+        "tl": "Kino-compare ng code === typed ang bawat item sa list laban sa typed. Laging true naman ang typed === typed at code === code."
+      }
+    }
+  ],
   "check": [
     {
       "question": {
@@ -142,8 +314,8 @@
         {
           "id": "b",
           "text": {
-            "en": "true, because .some keeps going and matches the second item \"correct\"",
-            "tl": "true, dahil nagpapatuloy ang .some at tumutugma sa pangalawang item na \"correct\""
+            "en": "true, because .some matches item 2 (\"correct\")",
+            "tl": "true, dahil tumutugma ang .some sa item 2 (\"correct\")"
           }
         },
         {
@@ -196,8 +368,8 @@
     },
     {
       "question": {
-        "en": "A shop checks sizes = [\"S\", \"M\", \"L\"] using sizes.some((size) => size === \"M\"). What kind of value does .some always give back?",
-        "tl": "Nag-check ang isang shop sa sizes = [\"S\", \"M\", \"L\"] gamit ang sizes.some((size) => size === \"M\"). Anong klaseng value ang laging ibinabalik ng .some?"
+        "en": "sizes holds [\"S\", \"M\", \"L\"]. What kind of value does sizes.some((size) => size === \"M\") always give back?",
+        "tl": "Hawak ng sizes ang [\"S\", \"M\", \"L\"]. Anong klaseng value ang laging ibinabalik ng sizes.some((size) => size === \"M\")?"
       },
       "options": [
         {
@@ -217,8 +389,8 @@
         {
           "id": "c",
           "text": {
-            "en": "Either true or false",
-            "tl": "Alinman sa true o false"
+            "en": "Either true or false, showing whether at least one matched",
+            "tl": "Alinman sa true o false, kung may kahit isang tumugma"
           }
         }
       ],

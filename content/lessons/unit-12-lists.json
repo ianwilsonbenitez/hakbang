@@ -130,6 +130,178 @@
       "tl": "Binabasa ng line 5 ang items[items.length], na lagpas ng isang puwesto sa dulo—para sa 3 item sa posisyon 0, 1, at 2, walang nakatabi sa items[3], kaya undefined (salitang ibig sabihin ay \"walang laman doon\") ang ibinabalik ng computer. Dapat return items[items.length - 1] ang nakasulat para mabasa ang pinakahuling item."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A jeepney route stores let stops = [\"Cubao\", \"Ortigas\", \"Makati\"]. What does stops[0] give back?",
+        "tl": "Naka-save sa jeepney route ang let stops = [\"Cubao\", \"Ortigas\", \"Makati\"]. Ano ang ibinabalik ng stops[0]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Cubao\", because indexes start counting at 0",
+            "tl": "\"Cubao\", dahil sa 0 nagsisimula ang indexes"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Ortigas\", because 0 skips past the first spot",
+            "tl": "\"Ortigas\", dahil nilalaktawan ng 0 ang una rito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0, because [0] returns the index number",
+            "tl": "0, dahil ang index number ang balik ng [0]"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "List indexes always start at 0, so stops[0] reads the very first item, \"Cubao\".",
+        "tl": "Laging nagsisimula sa 0 ang list indexes, kaya ang unang item na \"Cubao\" ang binabasa ng stops[0]."
+      }
+    },
+    {
+      "question": {
+        "en": "A cafe menu has let drinks = [\"Tea\", \"Latte\", \"Mocha\", \"Juice\"]. What does drinks[2] give back?",
+        "tl": "May cafe menu na let drinks = [\"Tea\", \"Latte\", \"Mocha\", \"Juice\"]. Ano ang ibinabalik ng drinks[2]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Latte\", because \"Latte\" is the second item",
+            "tl": "\"Latte\", dahil pangalawang item ang \"Latte\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Juice\", because index 2 always means the last item",
+            "tl": "\"Juice\", dahil laging huling item ang index 2 dito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Mocha\", because positions count 0, 1, then 2",
+            "tl": "\"Mocha\", dahil 0, 1, tapos 2 ang bilang ng index"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "\"Tea\" is at [0], \"Latte\" is at [1], and \"Mocha\" is at [2]. So drinks[2] gives back \"Mocha\".",
+        "tl": "Nasa [0] ang \"Tea\", nasa [1] ang \"Latte\", at nasa [2] ang \"Mocha\". Kaya \"Mocha\" ang ibinabalik ng drinks[2]."
+      }
+    },
+    {
+      "question": {
+        "en": "A new user has let tasks = []. What does tasks.length give back?",
+        "tl": "May bagong user na may let tasks = []. Ano ang ibinabalik ng tasks.length?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1, because [] still counts as one item",
+            "tl": "1, dahil binibilang na 1 ang []"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because zero items are stored inside []",
+            "tl": "0, dahil walang item sa loob ng [] na ito"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "undefined, because empty lists have no length",
+            "tl": "undefined, dahil walang length ang empty list"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": ".length counts how many items are in a list. An empty list [] has 0 items, so tasks.length gives 0.",
+        "tl": "Binibilang ng .length kung ilang item ang nasa list. 0 ang laman ng empty list na [], kaya 0 ang ibinabalik ng tasks.length."
+      }
+    },
+    {
+      "question": {
+        "en": "A list holds let pets = [\"Dog\", \"Cat\"]. What does pets[2] give back?",
+        "tl": "May list na let pets = [\"Dog\", \"Cat\"]. Ano ang ibinabalik ng pets[2]?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "undefined, because nothing is stored at index 2",
+            "tl": "undefined, dahil walang nakatabi sa index 2"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Cat\", because index 2 is the second item",
+            "tl": "\"Cat\", dahil pangalawang item ang \"Cat\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Dog\", because reading past the end wraps to index 0",
+            "tl": "\"Dog\", dahil bumabalik sa index 0 kapag lumampas"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "The two items sit at [0] (\"Dog\") and [1] (\"Cat\"). Position [2] is past the end where nothing is stored, so pets[2] gives undefined.",
+        "tl": "Nasa [0] (\"Dog\") at [1] (\"Cat\") lang ang dalawang item. Lampas na sa dulo ang [2] at walang nakatabi doon, kaya undefined ang pets[2]."
+      }
+    },
+    {
+      "question": {
+        "en": "A list holds let scores = [10, 25, 40, 55]. Which line reads the last item (55)?",
+        "tl": "May list na let scores = [10, 25, 40, 55]. Aling linya ang nagbabasa ng pinakahuling item (55)?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "scores[4], because there are 4 items",
+            "tl": "scores[4], dahil may 4 na item dito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "scores[scores.length], because length is 4",
+            "tl": "scores[scores.length], dahil 4 ang length"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "scores[scores.length - 1], at index 3",
+            "tl": "scores[scores.length - 1], sa index 3"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "scores.length is 4, and 4 - 1 is 3. Because indexes are 0, 1, 2, 3, scores[scores.length - 1] reads scores[3], which is 55.",
+        "tl": "4 ang scores.length, at 3 ang 4 - 1. Dahil 0, 1, 2, 3 ang indexes, binabasa ng scores[scores.length - 1] ang scores[3], na 55."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

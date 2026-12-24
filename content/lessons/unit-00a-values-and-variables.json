@@ -115,6 +115,178 @@
       "tl": "Walang double quotation marks ang Pending sa line 2, kaya hinahanap ito ng computer bilang variable name imbes na itabi bilang text. Dapat nakapaloob sa double quotation marks ang text: let status = \"Pending\"."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A cafe app runs let tableNumber = 9. What is stored inside tableNumber, and what kind of value is it?",
+        "tl": "Pinatakbo ng isang cafe app ang let tableNumber = 9. Ano ang nakalagay sa tableNumber, at anong klase ng value ito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The text \"9\", because every value is text",
+            "tl": "Ang text na \"9\", dahil text lahat ito"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The number 9, with plain digits and no quotes",
+            "tl": "Ang number na 9, na walang quotation marks"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The word let, because let is always stored first",
+            "tl": "Ang salitang let, dahil ito ang unang nakasulat"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "The = symbol stores 9 (a number, written as plain digits with no quotes) inside the variable tableNumber.",
+        "tl": "Itinatabi ng = ang 9 (isang number, plain digits at walang quotes) sa loob ng variable na tableNumber."
+      }
+    },
+    {
+      "question": {
+        "en": "A bus app runs let routeCode = \"42\". What kind of value is \"42\"?",
+        "tl": "Pinatakbo ng isang bus app ang let routeCode = \"42\". Anong klase ng value ang \"42\"?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A number, because 42 is made of two digits",
+            "tl": "Number, dahil gawa sa dalawang digit ang 42"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A true/false value, because quotes mark a switch",
+            "tl": "True/false value, dahil may double quotes sa gilid"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Text, because anything in double quotes is text",
+            "tl": "Text, dahil nasa loob ng double quotes ang 42"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "Putting double quotation marks around digits turns \"42\" into text, not a number.",
+        "tl": "Kapag nilagyan ng double quotation marks ang digits, nagiging text ang \"42\", hindi number."
+      }
+    },
+    {
+      "question": {
+        "en": "A rider app wants to store the word Arrived as text in a box named deliveryState. Which line works without an error?",
+        "tl": "Gusto ng rider app na itabi ang salitang Arrived bilang text sa kahong deliveryState. Aling linya ang gagana nang walang error?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "let deliveryState = \"Arrived\"",
+            "tl": "let deliveryState = \"Arrived\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "let deliveryState = Arrived",
+            "tl": "let deliveryState = Arrived"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "let \"deliveryState\" = \"Arrived\"",
+            "tl": "let \"deliveryState\" = \"Arrived\""
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "The variable name deliveryState has no quotes, while the text value \"Arrived\" must be wrapped in double quotation marks.",
+        "tl": "Walang quotes ang variable name na deliveryState, habang dapat nasa loob ng double quotation marks ang text value na \"Arrived\"."
+      }
+    },
+    {
+      "question": {
+        "en": "A clinic app wants to create a new box named isClosed and store false as a true/false value. Which line does that?",
+        "tl": "Gusto ng clinic app na gumawa ng bagong kahon na isClosed at itabi ang false bilang true/false value. Aling linya ang tama?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "let isClosed = \"false\"",
+            "tl": "let isClosed = \"false\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "let isClosed = false",
+            "tl": "let isClosed = false"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "isClosed = false",
+            "tl": "isClosed = false"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Use let to create the new variable isClosed, and write lowercase false with no quotes for a true/false value.",
+        "tl": "Gamitin ang let para gumawa ng bagong variable na isClosed, at isulat ang lowercase na false nang walang quotes para sa true/false value."
+      }
+    },
+    {
+      "question": {
+        "en": "A store runs line 1: let stock = 20, then line 2: stock = 12. What is inside stock now?",
+        "tl": "Pinatakbo ng store ang line 1: let stock = 20, sunod ang line 2: stock = 12. Ano na ang laman ng stock ngayon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "20, because a box keeps its first value forever",
+            "tl": "20, dahil nananatili ang unang value sa kahon"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both 20 and 12 inside the same box",
+            "tl": "Parehong 20 at 12 sa iisang kahon"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "12, because = replaces the old 20 with 12",
+            "tl": "12, dahil pinalitan ng = ang 20 ng 12"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "A variable holds only one value at a time. Line 2 uses = without let to replace 20 with 12.",
+        "tl": "Isang value lang ang hawak ng variable sa isang pagkakataon. Ginamit ng line 2 ang = nang walang let para palitan ng 12 ang 20."
+      }
+    }
+  ],
   "check": [
     {
       "question": {

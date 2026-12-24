@@ -16,20 +16,20 @@
   },
   "explain": [
     {
-      "en": "Many programs need to choose between two actions—like greeting a user in Taglish or in English. In JavaScript, if and else create a fork in the road where the computer picks ONE of two paths, and never runs both.",
-      "tl": "Maraming program ang kailangang pumili sa pagitan ng dalawang action—gaya ng pagbati sa user sa Taglish o sa English. Sa JavaScript, gumagawa ang if at else ng sanga sa daan kung saan ISA lang sa dalawang path ang pinipili ng computer, at hindi kailanman sabay."
+      "en": "Should an app greet you with \"Kumusta\" or \"Hello\"? In JavaScript, if and else make a fork in the road: the computer picks ONE of two paths, and never runs both.",
+      "tl": "\"Kumusta\" ba o \"Hello\" ang ibabati ng app? Sa JavaScript, gumagawa ang if at else ng sanga sa daan: ISA lang sa dalawang path ang pinipili ng computer, at hindi kailanman sabay."
     },
     {
-      "en": "Right after if, we write a condition inside round brackets ( )—a check that gives back true or false, such as language === \"tl\" (remember === from Unit 2 compares two values, like numbers or text, to see if they match). Right after the condition, curly braces { } wrap a block of code lines that belong together.",
-      "tl": "Pagkatapos ng if, nagsusulat tayo ng condition sa loob ng round brackets ( )—isang check na nagbibigay ng true o false, gaya ng language === \"tl\" (tandaan na ang === mula Unit 2 ay nagko-compare ng dalawang value, gaya ng number o text, kung magkapareho sila). Pagkatapos ng condition, binabalot ng curly braces { } ang isang block ng mga linya ng code na magkakasama."
+      "en": "In if (language === \"tl\"), language === \"tl\" is the condition—a true-or-false check in round brackets ( ), using === from Comparing with ===. Next, { } wraps a block of lines that run or skip together.",
+      "tl": "Sa if (language === \"tl\"), ang language === \"tl\" ang condition—isang true-or-false check sa loob ng round brackets ( ), gamit ang === mula sa Comparing with ===. Kasunod nito, binabalot ng { } ang isang block ng mga linya na sabay tumatakbo o nilalaktawan."
     },
     {
-      "en": "When the condition in if ( ) is true, the computer runs the lines inside the if block and completely skips the else block. When the condition is false, the computer skips the if block and runs the else block instead.",
-      "tl": "Kapag true ang condition sa loob ng if ( ), pinatatakbo ng computer ang mga linya sa loob ng if block at nilalaktawan nang buo ang else block. Kapag false naman ang condition, nilalaktawan ng computer ang if block at ang else block ang pinatatakbo nito."
+      "en": "When language === \"tl\" is true, the computer runs the if block and skips the else block. When language === \"tl\" is false, it skips the if block and runs the else block instead.",
+      "tl": "Kapag true ang language === \"tl\", pinatatakbo ng computer ang if block at nilalaktawan ang else block. Kapag false ang language === \"tl\", nilalaktawan nito ang if block at ang else block ang pinatatakbo."
     },
     {
-      "en": "For example, in greet(language), if (language === \"tl\") { return \"Kumusta\" } else { return \"Hello\" } gives back \"Kumusta\" for \"tl\", and \"Hello\" for any other value. Every time the function runs, exactly one block runs—and return hands that answer back right away.",
-      "tl": "Halimbawa, sa greet(language), ang if (language === \"tl\") { return \"Kumusta\" } else { return \"Hello\" } ay nagbabalik ng \"Kumusta\" para sa \"tl\", at \"Hello\" para sa kahit anong ibang value. Tuwing tumatakbo ang function, eksaktong isang block lang ang tatakbo—at agad na ibinabalik ng return ang sagot."
+      "en": "In greet(language), passing \"tl\" runs the if block and returns \"Kumusta\". Passing \"en\" or any other value makes the condition false, so else catches it and returns \"Hello\".",
+      "tl": "Sa greet(language), kapag \"tl\" ang ipinasa, tumatakbo ang if block at nagre-return ng \"Kumusta\". Kapag \"en\" o ibang value, false ang condition, kaya sinasalo ito ng else at nagre-return ng \"Hello\"."
     }
   ],
   "glossary": [
@@ -56,8 +56,8 @@
   ],
   "task": {
     "question": {
-      "en": "A neighborhood shop has this function: function getDeliveryFee(area) { if (area === \"local\") { return 30 } else { return 80 } }. A customer orders from \"provincial\". What does getDeliveryFee(\"provincial\") return?",
-      "tl": "May ganitong function ang isang tindahan: function getDeliveryFee(area) { if (area === \"local\") { return 30 } else { return 80 } }. Umorder ang customer mula sa \"provincial\". Ano ang ire-return ng getDeliveryFee(\"provincial\")?"
+      "en": "A neighborhood shop uses if (area === \"local\") to return 30, and else to return 80. A customer orders from \"provincial\". What does it return?",
+      "tl": "Gumagamit ang isang tindahan ng if (area === \"local\") para mag-return ng 30, at else para sa 80. Umorder ang customer mula sa \"provincial\". Ano ang ire-return nito?"
     },
     "options": [
       {
@@ -124,6 +124,178 @@
       "tl": "Nagre-return ng \"Welcome\" ang line 5 sa loob ng else block, kaya \"Welcome\" pa rin ang sagot kahit hindi \"open\" ang status. Dapat return \"Closed\" ang nakasulat para tamang mensahe ang ibalik ng false path."
     }
   },
+  "practice": [
+    {
+      "question": {
+        "en": "A theme check uses if (mode === \"dark\") to return \"Black\", and else to return \"White\". What does it return when mode is \"dark\"?",
+        "tl": "Gumagamit ang theme check ng if (mode === \"dark\") para mag-return ng \"Black\", at else para sa \"White\". Ano ang ire-return kapag \"dark\" ang mode?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Black\", because the condition is true and else is skipped",
+            "tl": "\"Black\", dahil true ang condition at nilalaktawan ang else"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"White\", because else always runs last in the function",
+            "tl": "\"White\", dahil laging else ang huling tatakbo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Black\" and \"White\", because both blocks run from top to bottom",
+            "tl": "\"Black\" at \"White\", dahil parehong block ang tumatakbo sunod"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "Because \"dark\" === \"dark\" is true, the computer runs only the if block and returns \"Black\", skipping else.",
+        "tl": "Dahil true ang \"dark\" === \"dark\", if block lang ang pinatatakbo ng computer at \"Black\" ang nire-return, nilalaktawan ang else."
+      }
+    },
+    {
+      "question": {
+        "en": "A bakery check uses if (day === \"Sunday\") to return \"Closed\", and else to return \"Open\". What does it return when day is \"Monday\"?",
+        "tl": "Gumagamit ang bakery check ng if (day === \"Sunday\") para mag-return ng \"Closed\", at else para sa \"Open\". Ano ang ire-return kapag \"Monday\" ang day?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Closed\", because the if block always runs before checking",
+            "tl": "\"Closed\", dahil laging nauunang tumakbo ang if block muna"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "false, because if / else returns the result of === directly",
+            "tl": "false, dahil ibinabalik ng if / else ang resulta ng === agad"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Open\", because the condition is false so else runs",
+            "tl": "\"Open\", dahil false ang condition kaya else ang tatakbo"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "\"Monday\" === \"Sunday\" is false. The computer skips the if block and runs the else block, returning \"Open\".",
+        "tl": "False ang \"Monday\" === \"Sunday\". Nilalaktawan ng computer ang if block at pinatatakbo ang else block, kaya \"Open\" ang nire-return."
+      }
+    },
+    {
+      "question": {
+        "en": "A raffle check uses if (ticket === 7) to return \"Winner\", and else to return \"Try again\". When ticket is 7, which block gets skipped?",
+        "tl": "Gumagamit ang raffle check ng if (ticket === 7) para mag-return ng \"Winner\", at else para sa \"Try again\". Kapag 7 ang ticket, aling block ang nilalaktawan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The if block, because 7 === 7 makes the computer jump to else",
+            "tl": "Ang if block, dahil pinapatalon ng 7 === 7 ang computer sa else"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The else block, because 7 === 7 is true so only if runs",
+            "tl": "Ang else block, dahil true ang 7 === 7 kaya if lang"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Neither block, because both if and else run for a match",
+            "tl": "Wala, dahil parehong tumatakbo ang if at else kapag tugma"
+          }
+        }
+      ],
+      "answer": "b",
+      "why": {
+        "en": "Because 7 === 7 is true, the if block runs and the else block is completely skipped.",
+        "tl": "Dahil true ang 7 === 7, ang if block ang tumatakbo at nilalaktawan nang buo ang else block."
+      }
+    },
+    {
+      "question": {
+        "en": "A door lock uses if (isLocked === true) to return \"Stay out\", and else to return \"Come in\". What does it return when isLocked is false?",
+        "tl": "Gumagamit ang door lock ng if (isLocked === true) para mag-return ng \"Stay out\", at else para sa \"Come in\". Ano ang ire-return kapag false ang isLocked?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Stay out\", because true is written inside the round brackets",
+            "tl": "\"Stay out\", dahil may nakasulat na true sa loob ng round brackets"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing, because false stops the function before else",
+            "tl": "Wala, dahil pinapahinto ng false ang function bago ang else"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Come in\", because false === true is false so else runs",
+            "tl": "\"Come in\", dahil false ang false === true kaya else ito"
+          }
+        }
+      ],
+      "answer": "c",
+      "why": {
+        "en": "When isLocked is false, false === true is false. The if block is skipped and else returns \"Come in\".",
+        "tl": "Kapag false ang isLocked, false ang false === true. Nilalaktawan ang if block at \"Come in\" ang nire-return ng else."
+      }
+    },
+    {
+      "question": {
+        "en": "A cinema app checks if (seat === \"VIP\") for \"Front row\", and else for \"Regular\". What does it return when seat is \"Balcony\"?",
+        "tl": "Nagche-check ang cinema app ng if (seat === \"VIP\") para sa \"Front row\", at else para sa \"Regular\". Ano ang ire-return kapag \"Balcony\" ang seat?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"Regular\", because else catches every value that is not \"VIP\"",
+            "tl": "\"Regular\", dahil sinasalo ng else ang lahat ng hindi \"VIP\""
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Front row\", because \"Balcony\" is text so it passes the if check",
+            "tl": "\"Front row\", dahil text ang \"Balcony\" kaya papasa ito sa if check"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Balcony\", because else returns the input on a miss",
+            "tl": "\"Balcony\", dahil ibinabalik ng else ang input"
+          }
+        }
+      ],
+      "answer": "a",
+      "why": {
+        "en": "\"Balcony\" === \"VIP\" is false. The else block catches any value that fails the if condition and returns \"Regular\".",
+        "tl": "False ang \"Balcony\" === \"VIP\". Sinasalo ng else block ang kahit anong value na nag-false sa if condition at nagre-return ng \"Regular\"."
+      }
+    }
+  ],
   "check": [
     {
       "question": {
