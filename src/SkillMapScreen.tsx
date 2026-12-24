@@ -46,7 +46,7 @@ function nodeClass(status: NodeStatus, selected: boolean, isNext: boolean = fals
   const ring = selected ? 'ring-2 ring-accent ring-offset-4 ring-offset-surface ' : ''
   if (status === 'finished') return base + ring + 'border-success bg-surface-raised'
   if (status === 'inProgress' || isNext) return base + ring + 'border-accent bg-surface-raised'
-  if (status === 'comingSoon') return base + 'border-border bg-surface opacity-70'
+  if (status === 'comingSoon') return base + 'border-border bg-surface'
   return base + ring + 'border-border-strong bg-surface'
 }
 
